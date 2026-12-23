@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CommandVault.Api/CommandVault.Api.csproj" />
+    <Project Path="src/CommandVault.Core/CommandVault.Core.csproj" />
+    <Project Path="src/CommandVault.Infrastructure/CommandVault.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CommandVault.Tests/CommandVault.Tests.csproj" />
+  </Folder>
+</Solution>
