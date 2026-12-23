@@ -15,5 +15,14 @@ services:
     ports:
       - "${VAULT_PORT:-8080}:80"
 
+  # Sparar en kopia av databasen varje dag i mappen backups
+  backup:
+    build: ./sqlite-backup
+    restart: unless-stopped
+    init: true # så att skriptet stannar direkt vid docker compose down
+    volumes:
+      - vault-data:/data
+      - ./backups:/backups
+
 volumes:
   vault-data:
