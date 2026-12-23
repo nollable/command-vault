@@ -199,6 +199,193 @@
           "whenToUse": "När du får \"running scripts is disabled\""
         }
       ]
+    },
+    {
+      "title": "Byta mapp",
+      "tags": ["set-location"],
+      "commands": [
+        {
+          "template": "Set-Location {{mapp}}",
+          "whenToUse": "Fungerar även som cd",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilken mapp du står i",
+      "tags": ["get-location"],
+      "commands": [
+        {
+          "template": "Get-Location"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en mapp",
+      "tags": ["new-item"],
+      "commands": [
+        {
+          "template": "New-Item -ItemType Directory {{mapp}}",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en tom fil",
+      "tags": ["new-item"],
+      "commands": [
+        {
+          "template": "New-Item -ItemType File {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kopiera en fil eller mapp",
+      "tags": ["copy-item"],
+      "commands": [
+        {
+          "template": "Copy-Item {{fil}} {{mål}}",
+          "whenToUse": "En fil",
+          "warning": "Skriver över målet utan att fråga.",
+          "parameters": {
+            "fil": null,
+            "mål": null
+          }
+        },
+        {
+          "template": "Copy-Item {{mapp}} {{mål}} -Recurse",
+          "whenToUse": "En mapp med innehåll",
+          "parameters": {
+            "mapp": null,
+            "mål": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Flytta eller byta namn",
+      "tags": ["move-item"],
+      "commands": [
+        {
+          "template": "Move-Item {{från}} {{till}}",
+          "parameters": {
+            "från": null,
+            "till": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en fil",
+      "tags": ["remove-item"],
+      "commands": [
+        {
+          "template": "Remove-Item {{fil}}",
+          "warning": "Raderar direkt, det går inte via papperskorgen.",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Visa innehållet i en fil",
+      "tags": ["get-content"],
+      "commands": [
+        {
+          "template": "Get-Content {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skriva text till en fil",
+      "tags": ["add-content", "set-content"],
+      "commands": [
+        {
+          "template": "Add-Content {{fil}} \"{{text}}\"",
+          "whenToUse": "Lägg till sist i filen",
+          "parameters": {
+            "fil": null,
+            "text": null
+          }
+        },
+        {
+          "template": "Set-Content {{fil}} \"{{text}}\"",
+          "whenToUse": "Ersätt hela innehållet",
+          "warning": "Allt som fanns i filen försvinner.",
+          "parameters": {
+            "fil": null,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Räkna rader",
+      "tags": ["measure-object"],
+      "commands": [
+        {
+          "template": "(Get-Content {{fil}} | Measure-Object -Line).Lines",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Få hjälp om ett kommando",
+      "tags": ["get-help", "get-command"],
+      "commands": [
+        {
+          "template": "Get-Help {{kommando}} -Examples",
+          "whenToUse": "Med exempel",
+          "parameters": {
+            "kommando": null
+          }
+        },
+        {
+          "template": "Get-Command *{{text}}*",
+          "whenToUse": "Du minns bara en del av namnet",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Installera ett program",
+      "tags": ["winget"],
+      "commands": [
+        {
+          "template": "winget install {{paket}}",
+          "whenToUse": "Windows",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra ett skript",
+      "tags": ["ps1"],
+      "commands": [
+        {
+          "template": ".\\{{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
     }
   ]
 }

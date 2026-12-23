@@ -151,6 +151,113 @@
           }
         }
       ]
+    },
+    {
+      "title": "Köra ett projekt",
+      "tags": ["run", "starta"],
+      "commands": [
+        {
+          "template": "dotnet run",
+          "whenToUse": "Från projektets mapp"
+        },
+        {
+          "template": "dotnet run --project {{projekt}}",
+          "whenToUse": "Från en annan mapp",
+          "parameters": {
+            "projekt": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bygga ett .NET-projekt",
+      "tags": ["build", "kompilera"],
+      "commands": [
+        {
+          "template": "dotnet build"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en lösning",
+      "tags": ["sln", "solution", "ny"],
+      "commands": [
+        {
+          "template": "dotnet new sln -n {{namn}}",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hämta alla NuGet-paket",
+      "tags": ["restore", "nuget"],
+      "commands": [
+        {
+          "template": "dotnet restore"
+        }
+      ]
+    },
+    {
+      "title": "Ta bort ett NuGet-paket",
+      "tags": ["remove", "nuget"],
+      "commands": [
+        {
+          "template": "dotnet remove package {{paket}}",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se gamla NuGet-paket",
+      "tags": ["outdated", "uppdatera"],
+      "commands": [
+        {
+          "template": "dotnet list package --outdated"
+        }
+      ]
+    },
+    {
+      "title": "Städa ett .NET-projekt",
+      "tags": ["clean", "bin", "obj", "konstiga fel"],
+      "commands": [
+        {
+          "template": "dotnet clean"
+        }
+      ]
+    },
+    {
+      "title": "Publicera en .NET-app",
+      "tags": ["publish", "release", "deploy"],
+      "commands": [
+        {
+          "template": "dotnet publish -c Release -o {{mapp}}",
+          "parameters": {
+            "mapp": "publish"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Installera EF-verktyget",
+      "tags": ["ef", "tool", "dotnet-ef"],
+      "commands": [
+        {
+          "template": "dotnet tool install --global dotnet-ef"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken .NET-version du har",
+      "tags": ["version", "sdk"],
+      "commands": [
+        {
+          "template": "dotnet --list-sdks"
+        }
+      ]
     }
   ]
 }

@@ -64,6 +64,51 @@
           "template": "mvn dependency:tree"
         }
       ]
+    },
+    {
+      "title": "Kompilera och köra en Java-fil",
+      "tags": ["javac", "java", "köra"],
+      "commands": [
+        {
+          "template": "javac {{klass}}.java",
+          "whenToUse": "Kompilera",
+          "parameters": {
+            "klass": null
+          }
+        },
+        {
+          "template": "java {{klass}}",
+          "whenToUse": "Kör den kompilerade klassen",
+          "parameters": {
+            "klass": null
+          }
+        },
+        {
+          "template": "java {{klass}}.java",
+          "whenToUse": "Kör en ensam fil direkt, Java 11 eller senare",
+          "parameters": {
+            "klass": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Installera ett Maven-projekt lokalt",
+      "tags": ["mvn", "install", ".m2"],
+      "commands": [
+        {
+          "template": "mvn clean install"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken Java-version du har",
+      "tags": ["version", "jdk"],
+      "commands": [
+        {
+          "template": "java -version"
+        }
+      ]
     }
   ]
 }

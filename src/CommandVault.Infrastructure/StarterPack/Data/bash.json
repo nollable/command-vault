@@ -242,6 +242,312 @@
           "whenToUse": "Debian, Ubuntu och Raspberry Pi OS"
         }
       ]
+    },
+    {
+      "title": "Byta mapp",
+      "tags": ["cd", "katalog", "gå till"],
+      "commands": [
+        {
+          "template": "cd {{mapp}}",
+          "whenToUse": "Till en mapp",
+          "parameters": {
+            "mapp": null
+          }
+        },
+        {
+          "template": "cd ..",
+          "whenToUse": "Upp en nivå"
+        },
+        {
+          "template": "cd ~",
+          "whenToUse": "Till hemmappen"
+        },
+        {
+          "template": "cd -",
+          "whenToUse": "Tillbaka till förra mappen"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken mapp du står i",
+      "tags": ["pwd", "var är jag", "sökväg"],
+      "commands": [
+        {
+          "template": "pwd"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en mapp",
+      "tags": ["mkdir", "ny katalog"],
+      "commands": [
+        {
+          "template": "mkdir -p {{mapp}}",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en tom fil",
+      "tags": ["touch", "ny fil"],
+      "commands": [
+        {
+          "template": "touch {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kopiera en fil eller mapp",
+      "tags": ["cp", "kopiera"],
+      "commands": [
+        {
+          "template": "cp {{fil}} {{mål}}",
+          "whenToUse": "En fil",
+          "warning": "Skriver över målet utan att fråga. Med cp -i frågar den först.",
+          "parameters": {
+            "fil": null,
+            "mål": null
+          }
+        },
+        {
+          "template": "cp -r {{mapp}} {{mål}}",
+          "whenToUse": "En mapp med innehåll",
+          "parameters": {
+            "mapp": null,
+            "mål": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Flytta eller byta namn",
+      "tags": ["mv", "rename", "flytta"],
+      "commands": [
+        {
+          "template": "mv {{från}} {{till}}",
+          "warning": "Skriver över målet utan att fråga. Med mv -i frågar den först.",
+          "parameters": {
+            "från": null,
+            "till": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en fil",
+      "tags": ["rm", "radera", "delete"],
+      "commands": [
+        {
+          "template": "rm {{fil}}",
+          "warning": "Raderar direkt, det finns ingen papperskorg.",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Visa innehållet i en fil",
+      "tags": ["cat", "less", "head", "läsa", "visa"],
+      "commands": [
+        {
+          "template": "cat {{fil}}",
+          "whenToUse": "Hela, för korta filer",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "less {{fil}}",
+          "whenToUse": "Långa filer. Sök med /, avsluta med q.",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "head -n {{rader}} {{fil}}",
+          "whenToUse": "Bara början",
+          "parameters": {
+            "rader": "20",
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skriva text till en fil",
+      "tags": ["echo", "append", "omdirigera"],
+      "commands": [
+        {
+          "template": "echo \"{{text}}\" >> {{fil}}",
+          "whenToUse": "Lägg till sist i filen",
+          "parameters": {
+            "text": null,
+            "fil": null
+          }
+        },
+        {
+          "template": "echo \"{{text}}\" > {{fil}}",
+          "whenToUse": "Ersätt hela innehållet",
+          "warning": "Allt som fanns i filen försvinner.",
+          "parameters": {
+            "text": null,
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ändra rättigheter",
+      "tags": ["chmod", "rättigheter", "behörighet"],
+      "commands": [
+        {
+          "template": "ls -l {{fil}}",
+          "whenToUse": "Se vilka rättigheter som gäller",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "chmod 644 {{fil}}",
+          "whenToUse": "Vanlig fil: du skriver, alla läser",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "chmod 600 {{fil}}",
+          "whenToUse": "Hemlig fil, till exempel en SSH-nyckel",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra som administratör",
+      "tags": ["sudo", "root", "permission denied"],
+      "commands": [
+        {
+          "template": "sudo {{kommando}}",
+          "parameters": {
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Installera ett program",
+      "tags": ["apt", "install", "paket"],
+      "commands": [
+        {
+          "template": "sudo apt install {{paket}}",
+          "whenToUse": "Debian, Ubuntu och Raspberry Pi OS",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Räkna rader",
+      "tags": ["wc", "antal", "lines"],
+      "commands": [
+        {
+          "template": "wc -l {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Få hjälp om ett kommando",
+      "tags": ["man", "help", "manual", "flaggor"],
+      "commands": [
+        {
+          "template": "man {{kommando}}",
+          "whenToUse": "Hela manualen. Avsluta med q.",
+          "parameters": {
+            "kommando": null
+          }
+        },
+        {
+          "template": "{{kommando}} --help",
+          "whenToUse": "Kort version",
+          "parameters": {
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta ett kommando du kört tidigare",
+      "tags": ["history", "historik"],
+      "commands": [
+        {
+          "template": "history | grep \"{{text}}\"",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se processer live",
+      "tags": ["top", "htop", "cpu", "minne"],
+      "commands": [
+        {
+          "template": "top"
+        }
+      ]
+    },
+    {
+      "title": "Se minnesanvändning",
+      "tags": ["free", "ram", "minne"],
+      "commands": [
+        {
+          "template": "free -h"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en länk till en fil",
+      "tags": ["ln", "symlink", "genväg"],
+      "commands": [
+        {
+          "template": "ln -s {{fil}} {{länk}}",
+          "parameters": {
+            "fil": null,
+            "länk": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra ett skript",
+      "tags": ["sh", "script", "köra"],
+      "commands": [
+        {
+          "template": "./{{fil}}",
+          "whenToUse": "Skriptet är körbart",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "bash {{fil}}",
+          "whenToUse": "Skriptet är inte körbart",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
     }
   ]
 }

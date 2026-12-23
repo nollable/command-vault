@@ -212,6 +212,246 @@
           "template": "git reflog"
         }
       ]
+    },
+    {
+      "title": "Göra en commit",
+      "tags": ["commit", "spara", "meddelande", "checka in"],
+      "commands": [
+        {
+          "template": "git commit -m \"{{meddelande}}\"",
+          "whenToUse": "Vanligast. Kör git add först.",
+          "parameters": {
+            "meddelande": null
+          }
+        },
+        {
+          "template": "git commit",
+          "whenToUse": "Längre meddelande, öppnar editorn"
+        },
+        {
+          "template": "git commit -am \"{{meddelande}}\"",
+          "whenToUse": "Hoppar över git add, men tar inte med nya filer",
+          "parameters": {
+            "meddelande": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till ändringar inför en commit",
+      "tags": ["add", "stage", "staging"],
+      "commands": [
+        {
+          "template": "git add {{fil}}",
+          "whenToUse": "En fil",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "git add .",
+          "whenToUse": "Allt i mappen du står i"
+        },
+        {
+          "template": "git add -p",
+          "whenToUse": "Välj bit för bit"
+        }
+      ]
+    },
+    {
+      "title": "Pusha commits",
+      "tags": ["push", "skicka upp", "ladda upp", "github"],
+      "commands": [
+        {
+          "template": "git push"
+        }
+      ]
+    },
+    {
+      "title": "Hämta det senaste",
+      "tags": ["pull", "fetch", "uppdatera", "ladda ner"],
+      "commands": [
+        {
+          "template": "git pull",
+          "whenToUse": "Hämta och slå ihop med din branch"
+        },
+        {
+          "template": "git fetch",
+          "whenToUse": "Bara hämta, dina filer ändras inte"
+        }
+      ]
+    },
+    {
+      "title": "Klona ett repo",
+      "tags": ["clone", "ladda ner", "github"],
+      "commands": [
+        {
+          "template": "git clone {{url}}",
+          "parameters": {
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett nytt repo",
+      "tags": ["init", "nytt", "starta"],
+      "commands": [
+        {
+          "template": "git init -b main"
+        }
+      ]
+    },
+    {
+      "title": "Koppla ett repo till GitHub",
+      "tags": ["remote", "origin", "github"],
+      "commands": [
+        {
+          "template": "git remote add origin {{url}}",
+          "whenToUse": "Första gången",
+          "parameters": {
+            "url": null
+          }
+        },
+        {
+          "template": "git remote -v",
+          "whenToUse": "Se vad det är kopplat till"
+        }
+      ]
+    },
+    {
+      "title": "Se vilka branches som finns",
+      "tags": ["branch", "gren", "lista"],
+      "commands": [
+        {
+          "template": "git branch",
+          "whenToUse": "Lokala"
+        },
+        {
+          "template": "git branch -a",
+          "whenToUse": "Även de på GitHub"
+        }
+      ]
+    },
+    {
+      "title": "Slå ihop en branch",
+      "tags": ["merge", "sammanfoga", "gren"],
+      "commands": [
+        {
+          "template": "git merge {{branch}}",
+          "whenToUse": "Stå först i den branch som ska ta emot ändringarna",
+          "parameters": {
+            "branch": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hantera en mergekonflikt",
+      "tags": ["konflikt", "merge", "conflict"],
+      "commands": [
+        {
+          "template": "git status",
+          "whenToUse": "Se vilka filer som krockar"
+        },
+        {
+          "template": "git merge --continue",
+          "whenToUse": "När filerna är rättade och tillagda med git add"
+        },
+        {
+          "template": "git merge --abort",
+          "whenToUse": "Avbryt och gå tillbaka till läget före"
+        }
+      ]
+    },
+    {
+      "title": "Ställa in namn och e-post",
+      "tags": ["config", "användare", "första gången"],
+      "commands": [
+        {
+          "template": "git config --global user.name \"{{namn}}\"",
+          "whenToUse": "Namn",
+          "parameters": {
+            "namn": null
+          }
+        },
+        {
+          "template": "git config --global user.email \"{{epost}}\"",
+          "whenToUse": "E-post",
+          "parameters": {
+            "epost": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Välja editor för Git",
+      "tags": ["editor", "vim", "nano", "config"],
+      "commands": [
+        {
+          "template": "git config --global core.editor \"{{editor}}\"",
+          "parameters": {
+            "editor": "vim"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sluta spåra en fil",
+      "tags": ["gitignore", "ignorera", "cached"],
+      "commands": [
+        {
+          "template": "git rm --cached {{fil}}",
+          "whenToUse": "Filen blir kvar på datorn. Lägg den också i .gitignore.",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sätta en tagg",
+      "tags": ["tag", "version", "release"],
+      "commands": [
+        {
+          "template": "git tag {{version}}",
+          "whenToUse": "Skapa",
+          "parameters": {
+            "version": null
+          }
+        },
+        {
+          "template": "git push origin {{version}}",
+          "whenToUse": "Skicka upp",
+          "parameters": {
+            "version": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se en enskild commit",
+      "tags": ["show", "visa"],
+      "commands": [
+        {
+          "template": "git show {{commit}}",
+          "parameters": {
+            "commit": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hämta en commit från en annan branch",
+      "tags": ["cherry-pick", "plocka"],
+      "commands": [
+        {
+          "template": "git cherry-pick {{commit}}",
+          "parameters": {
+            "commit": null
+          }
+        }
+      ]
     }
   ]
 }

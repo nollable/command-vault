@@ -126,6 +126,115 @@
           }
         }
       ]
+    },
+    {
+      "title": "Hämta alla rader",
+      "tags": ["select", "alla"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{tabell}};",
+          "parameters": {
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sortera rader",
+      "tags": ["order by", "sortering"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{tabell}} ORDER BY {{kolumn}} DESC;",
+          "whenToUse": "Störst först. Utan DESC blir det minst först.",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Söka på del av text",
+      "tags": ["like", "innehåller"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{kolumn}} LIKE '%{{text}}%';",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Räkna rader",
+      "tags": ["count"],
+      "commands": [
+        {
+          "template": "SELECT COUNT(*) FROM {{tabell}};",
+          "parameters": {
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en tabell",
+      "tags": ["create table", "ny"],
+      "commands": [
+        {
+          "template": "CREATE TABLE {{tabell}} (Id INT PRIMARY KEY, {{kolumn}} VARCHAR(100) NOT NULL);",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till en kolumn",
+      "tags": ["alter table", "add"],
+      "commands": [
+        {
+          "template": "ALTER TABLE {{tabell}} ADD {{kolumn}} VARCHAR(100);",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en tabell",
+      "tags": ["drop", "radera"],
+      "commands": [
+        {
+          "template": "DROP TABLE {{tabell}};",
+          "warning": "Tabellen och allt innehåll försvinner.",
+          "parameters": {
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ångra en ändring i databasen",
+      "tags": ["transaction", "rollback"],
+      "commands": [
+        {
+          "template": "BEGIN TRANSACTION;",
+          "whenToUse": "Kör före ändringen"
+        },
+        {
+          "template": "ROLLBACK;",
+          "whenToUse": "Ångra"
+        },
+        {
+          "template": "COMMIT;",
+          "whenToUse": "Behåll ändringen"
+        }
+      ]
     }
   ]
 }

@@ -62,6 +62,41 @@
           "template": "Alt+U"
         }
       ]
+    },
+    {
+      "title": "Öppna en fil i nano",
+      "tags": ["öppna", "redigera"],
+      "commands": [
+        {
+          "template": "nano {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Markera och kopiera i nano",
+      "tags": ["copy", "markera"],
+      "commands": [
+        {
+          "template": "Alt+A",
+          "whenToUse": "Börja markera, flytta sedan med pilarna"
+        },
+        {
+          "template": "Alt+6",
+          "whenToUse": "Kopiera det markerade"
+        }
+      ]
+    },
+    {
+      "title": "Ersätta text i nano",
+      "tags": ["replace", "byt ut"],
+      "commands": [
+        {
+          "template": "Ctrl+\\"
+        }
+      ]
     }
   ]
 }

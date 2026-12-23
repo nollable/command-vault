@@ -79,6 +79,66 @@
           "template": "npm outdated"
         }
       ]
+    },
+    {
+      "title": "Skapa en package.json",
+      "tags": ["init", "ny"],
+      "commands": [
+        {
+          "template": "npm init -y"
+        }
+      ]
+    },
+    {
+      "title": "Ta bort ett npm-paket",
+      "tags": ["uninstall", "remove"],
+      "commands": [
+        {
+          "template": "npm uninstall {{paket}}",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera npm-paket",
+      "tags": ["update", "uppdatera"],
+      "commands": [
+        {
+          "template": "npm update"
+        }
+      ]
+    },
+    {
+      "title": "Köra ett paket utan att installera det",
+      "tags": ["npx"],
+      "commands": [
+        {
+          "template": "npx {{paket}}",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Leta säkerhetshål i npm-paket",
+      "tags": ["audit", "sårbarhet"],
+      "commands": [
+        {
+          "template": "npm audit"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken Node-version du har",
+      "tags": ["node", "version"],
+      "commands": [
+        {
+          "template": "node -v"
+        }
+      ]
     }
   ]
 }
