@@ -10,11 +10,13 @@ public record HowToDto(
 
 public record CommandDto(
     int Id,
-    string Technology,
+    TechnologyDto Technology,
     string Template,
     string? WhenToUse,
     string? Warning,
     int CopyCount,
     IReadOnlyList<ParameterDto> Parameters);
+
+public record TechnologyDto(string Name, string? Color);
 
 public record ParameterDto(string Name, string? DefaultValue);

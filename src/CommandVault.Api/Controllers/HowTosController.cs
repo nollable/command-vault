@@ -22,7 +22,7 @@ public class HowTosController(VaultContext context) : ControllerBase
                 h.Tags.Select(t => t.Name).ToList(),
                 h.Commands.Select(c => new CommandDto(
                     c.Id,
-                    c.Technology.Name,
+                    new TechnologyDto(c.Technology.Name, c.Technology.Color),
                     c.Template,
                     c.WhenToUse,
                     c.Warning,
