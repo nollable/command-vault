@@ -1,0 +1,221 @@
+/* Samma färger som startsidan */
+:root {
+  color-scheme: dark;
+  --bg: #0f1420;
+  --surface: rgba(28, 38, 60, 0.72);
+  --code-bg: rgba(8, 12, 22, 0.6);
+  --text: #eaf0fb;
+  --muted: #9dabc4;
+  --accent: #6cb6ff;
+  --accent-glow: rgba(108, 182, 255, 0.35);
+  --border: rgba(108, 182, 255, 0.16);
+  --warning: #ffc46b;
+  --success: #7ee2a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Ubuntu, sans-serif;
+  background:
+    radial-gradient(ellipse 75% 55% at 50% -5%, rgba(59, 111, 212, 0.38), transparent 70%) fixed,
+    var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+h1 {
+  margin: 0 0 20px;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.search {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.search::placeholder {
+  color: var(--muted);
+}
+
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 24px;
+}
+
+.filter button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.filter button:hover,
+.filter button[aria-pressed='true'] {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.message {
+  padding: 40px 0;
+  text-align: center;
+  color: var(--muted);
+}
+
+.card {
+  margin-bottom: 16px;
+  padding: 18px 20px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.description {
+  margin: 4px 0 0;
+  color: var(--muted);
+}
+
+.command {
+  margin-top: 14px;
+}
+
+.command-info {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-bottom: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.technology {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.command-line {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.command-line code {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 12px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code-bg);
+  border-radius: 10px;
+}
+
+.command-line input {
+  max-width: 100%;
+  padding: 1px 1ch;
+  color: var(--accent);
+  background: rgba(108, 182, 255, 0.1);
+  border: 1px dashed var(--accent);
+  border-radius: 6px;
+}
+
+.command-line input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+
+.copy-button {
+  flex: none;
+  width: 96px;
+  font-size: 0.85rem;
+  background: rgba(108, 182, 255, 0.14);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  border-color: var(--accent);
+}
+
+.copy-button.copied {
+  color: var(--success);
+  border-color: var(--success);
+}
+
+.copy-button.failed {
+  color: var(--warning);
+  border-color: var(--warning);
+}
+
+.warning {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--warning);
+}
+
+@media (max-width: 560px) {
+  .command-line {
+    flex-direction: column;
+  }
+
+  .copy-button {
+    width: 100%;
+    padding: 9px;
+  }
+}

@@ -24,7 +24,7 @@ public class HowTosApiTests : IDisposable
     [Fact]
     public async Task GetAll_ReturnsAllCommandsForTheSameTask()
     {
-        var git = new Technology { Name = "Git" };
+        var git = new Technology { Name = "Git", Color = "#F05032" };
         await SaveAsync(new HowTo
         {
             Title = "Ångra senaste commit",
@@ -47,7 +47,7 @@ public class HowTosApiTests : IDisposable
         var howTo = Assert.Single(howTos!);
         Assert.Equal(["ångra"], howTo.Tags);
         Assert.Equal(2, howTo.Commands.Count);
-        Assert.All(howTo.Commands, c => Assert.Equal("Git", c.Technology));
+        Assert.All(howTo.Commands, c => Assert.Equal(new TechnologyDto("Git", "#F05032"), c.Technology));
 
         var revert = howTo.Commands.Single(c => c.WhenToUse == "Redan pushad");
         Assert.Equal(new ParameterDto("commit", "HEAD"), Assert.Single(revert.Parameters));
