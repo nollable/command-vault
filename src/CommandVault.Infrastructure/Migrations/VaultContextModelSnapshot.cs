@@ -28,6 +28,9 @@ namespace CommandVault.Infrastructure.Migrations
                     b.Property<int>("HowToId")
                         .HasColumnType("INTEGER");
 
+                    b.Property<bool>("IsOwn")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("TechnologyId")
                         .HasColumnType("INTEGER");
 

@@ -2,7 +2,7 @@
 
 En app för att hålla kommandon i olika tekniker, man ska kunna söka, kopiera osv. I framtiden kanske en lokal AI och vectordatabas blir en verklighet för sökning. Det ska också vara lätt att komma åt programmet, eventuellt en shortcut, även via min startsida.
 
-Byggs i små steg. Just nu går det att söka, filtrera, fylla i fält och kopiera. Att lägga till egna kommandon på sidan kommer härnäst.
+Byggs i små steg. Just nu går det att söka, fylla i fält, kopiera, följa flöden, öva och lägga till egna kommandon.
 
 ## Kom igång
 
@@ -22,6 +22,8 @@ Under fliken **Flöden** finns vanliga arbetssätt steg för steg, till exempel 
 
 Under fliken **Öva** får du en uppgift och skriver kommandot ur minnet. Välj en teknik för att bara öva på den. Det du svarar fel på kommer oftare, och ett kommando räknas som att du kan det efter tre rätt i rad. Resultatet sparas i webbläsaren, inte i databasen.
 
+Under fliken **Lägg till** sparar du egna kommandon. Skriv `{{namn}}` runt det som ändras från gång till gång, så blir det ett fält. Finns inte tekniken skapas den. Egna kommandon är märkta **Egen** och går att ta bort. Kommandona i startpaketet går inte att ta bort.
+
 Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till exempel från en startsida.
 
 - <http://localhost:8080/health> svarar `Healthy` när API:et är igång.
@@ -33,7 +35,9 @@ Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till 
 
 Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-fil per teknik. Flödena ligger i `StarterPack/flows.json` och pekar på kommandon i de filerna. De läses in när databasen är tom och aldrig annars, så dina egna ändringar skrivs inte över.
 
-Ändringar i filerna syns därför bara i en ny databas. För att börja om lokalt: `docker compose down -v`. Det raderar allt du har lagt in själv.
+Ändringar i filerna syns därför bara i en ny databas. För att börja om lokalt: `docker compose down -v`.
+
+> **Varning:** `-v` raderar databasen, även allt du har lagt in själv. Vanliga `docker compose down` rör den inte.
 
 Vill du starta helt tomt sätter du miljövariabeln `StarterPack__Enabled=false`.
 

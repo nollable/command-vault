@@ -13,6 +13,9 @@ public class Command
     // Ifylld om kommandot är farligt. Texten förklarar vad som kan gå fel.
     public string? Warning { get; set; }
 
+    // True för det du har lagt in själv. Bara sådana kommandon går att ta bort.
+    public bool IsOwn { get; set; }
+
     public int CopyCount { get; set; }
 
     public int HowToId { get; set; }

@@ -360,7 +360,90 @@ h1 {
   border-color: var(--accent);
 }
 
+.own-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.link-button {
+  padding: 0;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  text-decoration: underline;
+}
+
+.link-button.danger {
+  color: var(--warning);
+}
+
+.add-form {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.add-form label {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+}
+
+.add-form small {
+  color: var(--muted);
+}
+
+.add-form input {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.add-form .template {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+}
+
+.add-form input[type='color'] {
+  height: 44px;
+  padding: 4px;
+  cursor: pointer;
+}
+
+.add-row {
+  display: flex;
+  gap: 16px;
+}
+
+.save-button {
+  justify-self: start;
+  padding: 10px 24px;
+  background: rgba(108, 182, 255, 0.14);
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.save-button:disabled {
+  opacity: 0.5;
+}
+
 @media (max-width: 560px) {
+  .views button {
+    padding: 10px 8px;
+    white-space: nowrap;
+  }
+
+
   .command-line {
     flex-direction: column;
   }

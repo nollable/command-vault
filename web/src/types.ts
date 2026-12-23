@@ -10,6 +10,7 @@ export type Command = {
   template: string
   whenToUse: string | null
   warning: string | null
+  isOwn: boolean
   copyCount: number
   parameters: Parameter[]
 }
@@ -35,4 +36,15 @@ export type Recipe = {
   description: string | null
   tags: string[]
   steps: RecipeStep[]
+}
+
+// Det som skickas till API:et, se CreateCommandDto.cs
+export type NewCommand = {
+  title: string
+  technology: string
+  color: string
+  template: string
+  whenToUse: string
+  warning: string
+  tags: string[]
 }

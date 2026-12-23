@@ -16,17 +16,8 @@ public record RecipeDto(
         recipe.Tags.Select(t => t.Name).ToList(),
         recipe.Steps
             .OrderBy(s => s.Order)
-            .Select(s => new RecipeStepDto(s.Order, s.Text, s.Command is null ? null : ToDto(s.Command)))
+            .Select(s => new RecipeStepDto(s.Order, s.Text, s.Command is null ? null : CommandDto.From(s.Command)))
             .ToList());
-
-    private static CommandDto ToDto(Command command) => new(
-        command.Id,
-        new TechnologyDto(command.Technology.Name, command.Technology.Color),
-        command.Template,
-        command.WhenToUse,
-        command.Warning,
-        command.CopyCount,
-        command.Parameters.Select(p => new ParameterDto(p.Name, p.DefaultValue)).ToList());
 }
 
 // Command är null när steget inte är ett kommando
