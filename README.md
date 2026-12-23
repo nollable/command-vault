@@ -33,9 +33,9 @@ Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till 
 
 ## Startpaketet
 
-Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-fil per teknik. Flödena ligger i `StarterPack/flows.json` och pekar på kommandon i de filerna. De läses in när databasen är tom och aldrig annars, så dina egna ändringar skrivs inte över.
+Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-fil per teknik. Flödena ligger i `StarterPack/flows.json` och pekar på kommandon i de filerna. Varje gång API:et startar uppdateras databasen så att den stämmer med filerna. Kommandon du har lagt in själv på sidan ändras aldrig.
 
-Ändringar i filerna syns därför bara i en ny databas. För att börja om lokalt: `docker compose down -v`.
+Ändrar du i filerna räcker det alltså med `docker compose up --build`. Databasen behöver inte tömmas. Vill du ändå börja om från början: `docker compose down -v`.
 
 > **Varning:** `-v` raderar databasen, även allt du har lagt in själv. Vanliga `docker compose down` rör den inte.
 

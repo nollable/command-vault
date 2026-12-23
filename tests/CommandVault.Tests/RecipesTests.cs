@@ -45,7 +45,7 @@ public class RecipesTests : IDisposable
     public async Task StarterPack_LoadsAllFlows()
     {
         using (var scope = _factory.Services.CreateScope())
-            await new StarterPackLoader(scope.ServiceProvider.GetRequiredService<VaultContext>()).LoadIfEmptyAsync();
+            await new StarterPackLoader(scope.ServiceProvider.GetRequiredService<VaultContext>()).SyncAsync();
 
         var recipes = await _factory.CreateClient().GetFromJsonAsync<List<RecipeDto>>("/api/recipes");
 
