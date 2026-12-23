@@ -64,6 +64,184 @@
           "template": "mvn dependency:tree"
         }
       ]
+    },
+    {
+      "title": "Kompilera och köra en Java-fil",
+      "tags": ["javac", "java", "köra"],
+      "commands": [
+        {
+          "template": "javac {{klass}}.java",
+          "whenToUse": "Kompilera",
+          "parameters": {
+            "klass": null
+          }
+        },
+        {
+          "template": "java {{klass}}",
+          "whenToUse": "Kör den kompilerade klassen",
+          "parameters": {
+            "klass": null
+          }
+        },
+        {
+          "template": "java {{klass}}.java",
+          "whenToUse": "Kör en ensam fil direkt, Java 11 eller senare",
+          "parameters": {
+            "klass": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Installera ett Maven-projekt lokalt",
+      "tags": ["mvn", "install", ".m2"],
+      "commands": [
+        {
+          "template": "mvn clean install"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken Java-version du har",
+      "tags": ["version", "jdk"],
+      "commands": [
+        {
+          "template": "java -version"
+        }
+      ]
+    },
+    {
+      "title": "Kompilera ett Maven-projekt",
+      "tags": ["compile", "mvn"],
+      "commands": [
+        {
+          "template": "mvn compile"
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett Maven-projekt",
+      "tags": ["archetype", "nytt", "quickstart"],
+      "commands": [
+        {
+          "template": "mvn archetype:generate -DgroupId={{grupp}} -DartifactId={{namn}} -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false",
+          "parameters": {
+            "grupp": null,
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra en testmetod i Maven",
+      "tags": ["test", "junit", "metod"],
+      "commands": [
+        {
+          "template": "mvn test -Dtest={{klass}}#{{metod}}",
+          "parameters": {
+            "klass": null,
+            "metod": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bygga med Maven Wrapper",
+      "tags": ["mvnw", "wrapper"],
+      "commands": [
+        {
+          "template": "./mvnw clean package",
+          "whenToUse": "Linux, Mac och Git Bash"
+        },
+        {
+          "template": ".\\mvnw.cmd clean package",
+          "whenToUse": "PowerShell"
+        }
+      ]
+    },
+    {
+      "title": "Ladda ner alla Maven-beroenden",
+      "tags": ["dependency", "offline"],
+      "commands": [
+        {
+          "template": "mvn dependency:go-offline"
+        }
+      ]
+    },
+    {
+      "title": "Se gamla Maven-beroenden",
+      "tags": ["versions", "uppdatera", "outdated"],
+      "commands": [
+        {
+          "template": "mvn versions:display-dependency-updates"
+        }
+      ]
+    },
+    {
+      "title": "Köra ett Gradle-projekt",
+      "tags": ["gradle", "gradlew", "build"],
+      "commands": [
+        {
+          "template": "./gradlew build",
+          "whenToUse": "Bygg och testa"
+        },
+        {
+          "template": "./gradlew bootRun",
+          "whenToUse": "Starta en Spring Boot-app"
+        }
+      ]
+    },
+    {
+      "title": "Se vad en jar-fil innehåller",
+      "tags": ["jar", "lista"],
+      "commands": [
+        {
+          "template": "jar tf {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Starta en jar på en annan port",
+      "tags": ["spring", "port", "server.port"],
+      "commands": [
+        {
+          "template": "java -jar {{fil}} --server.port={{port}}",
+          "parameters": {
+            "fil": null,
+            "port": "8081"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Prova Java-kod direkt",
+      "tags": ["jshell", "repl"],
+      "commands": [
+        {
+          "template": "jshell"
+        }
+      ]
+    },
+    {
+      "title": "Se vilka Java-program som körs",
+      "tags": ["jps", "process"],
+      "commands": [
+        {
+          "template": "jps -l"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken Maven-version du har",
+      "tags": ["version", "mvn"],
+      "commands": [
+        {
+          "template": "mvn -version"
+        }
+      ]
     }
   ]
 }

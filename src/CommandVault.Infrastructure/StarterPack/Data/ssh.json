@@ -130,6 +130,235 @@
           }
         }
       ]
+    },
+    {
+      "title": "Avsluta en SSH-anslutning",
+      "tags": ["exit", "logga ut", "koppla från"],
+      "commands": [
+        {
+          "template": "exit"
+        }
+      ]
+    },
+    {
+      "title": "Logga in med en viss nyckel",
+      "tags": ["identity", "pem", "nyckel"],
+      "commands": [
+        {
+          "template": "ssh -i {{nyckelfil}} {{användare}}@{{server}}",
+          "parameters": {
+            "nyckelfil": null,
+            "användare": null,
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se din publika nyckel",
+      "tags": ["pub", "nyckel", "github"],
+      "commands": [
+        {
+          "template": "cat ~/.ssh/id_ed25519.pub"
+        }
+      ]
+    },
+    {
+      "title": "Hämta filer från en server",
+      "tags": ["scp", "ladda ner", "kopiera"],
+      "commands": [
+        {
+          "template": "scp {{användare}}@{{server}}:{{fil}} {{mål}}",
+          "parameters": {
+            "användare": null,
+            "server": null,
+            "fil": null,
+            "mål": "."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se din IP-adress",
+      "tags": ["ip", "adress", "nätverk", "ipconfig"],
+      "commands": [
+        {
+          "template": "ip addr",
+          "whenToUse": "Linux"
+        },
+        {
+          "template": "ipconfig",
+          "whenToUse": "Windows"
+        }
+      ]
+    },
+    {
+      "title": "Testa om en server svarar",
+      "tags": ["ping", "nåbar"],
+      "commands": [
+        {
+          "template": "ping {{server}}",
+          "parameters": {
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ladda ner en fil",
+      "tags": ["wget", "curl", "download"],
+      "commands": [
+        {
+          "template": "curl -LO {{url}}",
+          "parameters": {
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Göra en genväg till en server",
+      "tags": ["ssh config", "alias", "host"],
+      "commands": [
+        {
+          "template": "~/.ssh/config",
+          "whenToUse": "Skriv Host, HostName och User i filen. Sedan räcker det med ssh och namnet."
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en gammal servernyckel",
+      "tags": ["known_hosts", "host key changed", "varning"],
+      "commands": [
+        {
+          "template": "ssh-keygen -R {{server}}",
+          "whenToUse": "När servern är ominstallerad och SSH vägrar ansluta",
+          "parameters": {
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se varför SSH inte fungerar",
+      "tags": ["felsök", "verbose", "permission denied"],
+      "commands": [
+        {
+          "template": "ssh -v {{användare}}@{{server}}",
+          "parameters": {
+            "användare": null,
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra ett kommando på en server",
+      "tags": ["ssh", "fjärr"],
+      "commands": [
+        {
+          "template": "ssh {{användare}}@{{server}} \"{{kommando}}\"",
+          "parameters": {
+            "användare": null,
+            "server": null,
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Överföra filer interaktivt",
+      "tags": ["sftp", "put", "get"],
+      "commands": [
+        {
+          "template": "sftp {{användare}}@{{server}}",
+          "parameters": {
+            "användare": null,
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilken väg trafiken tar",
+      "tags": ["traceroute", "tracert"],
+      "commands": [
+        {
+          "template": "traceroute {{server}}",
+          "whenToUse": "Linux",
+          "parameters": {
+            "server": null
+          }
+        },
+        {
+          "template": "tracert {{server}}",
+          "whenToUse": "Windows",
+          "parameters": {
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Öppna en port i brandväggen",
+      "tags": ["ufw", "firewall"],
+      "commands": [
+        {
+          "template": "sudo ufw allow {{port}}/tcp",
+          "whenToUse": "Ubuntu och Debian med ufw",
+          "parameters": {
+            "port": null
+          }
+        },
+        {
+          "template": "sudo ufw status",
+          "whenToUse": "Se vad som är öppet"
+        }
+      ]
+    },
+    {
+      "title": "Se din publika IP-adress",
+      "tags": ["ip", "extern"],
+      "commands": [
+        {
+          "template": "curl https://ifconfig.me"
+        }
+      ]
+    },
+    {
+      "title": "Skicka med en token till ett API",
+      "tags": ["curl", "bearer", "authorization", "jwt"],
+      "commands": [
+        {
+          "template": "curl -H \"Authorization: Bearer {{token}}\" {{url}}",
+          "parameters": {
+            "token": null,
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ändra eller ta bort via ett API",
+      "tags": ["curl", "put", "delete", "patch"],
+      "commands": [
+        {
+          "template": "curl -X PUT {{url}} -H \"Content-Type: application/json\" -d '{{json}}'",
+          "whenToUse": "PUT",
+          "parameters": {
+            "url": null,
+            "json": null
+          }
+        },
+        {
+          "template": "curl -X DELETE {{url}}",
+          "whenToUse": "DELETE",
+          "warning": "Det du pekar på raderas på servern.",
+          "parameters": {
+            "url": null
+          }
+        }
+      ]
     }
   ]
 }

@@ -1,16 +1,52 @@
 {
   "technology": {
-    "name": "Vim",
+    "name": "vi och Vim",
     "color": "#019733"
   },
   "howTos": [
     {
-      "title": "Avsluta vim",
-      "tags": ["exit", "quit", "fast"],
+      "title": "Öppna en fil i vi",
+      "tags": ["öppna", "redigera", "vim"],
+      "commands": [
+        {
+          "template": "vi {{fil}}",
+          "whenToUse": "Finns nästan alltid",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "vim {{fil}}",
+          "whenToUse": "När Vim är installerat",
+          "parameters": {
+            "fil": null
+          }
+        },
+        {
+          "template": "vi +{{rad}} {{fil}}",
+          "whenToUse": "Hoppa direkt till en rad",
+          "parameters": {
+            "rad": null,
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Spara och avsluta i vi",
+      "tags": ["exit", "quit", "stäng", "spara", "fast", "wq"],
       "commands": [
         {
           "template": ":wq",
-          "whenToUse": "Spara och avsluta"
+          "whenToUse": "Spara och avsluta. Tryck Esc först."
+        },
+        {
+          "template": ":w",
+          "whenToUse": "Bara spara"
+        },
+        {
+          "template": ":q",
+          "whenToUse": "Avsluta, om inget är ändrat"
         },
         {
           "template": ":q!",
@@ -20,35 +56,248 @@
       ]
     },
     {
-      "title": "Börja skriva i vim",
-      "tags": ["insert", "redigera"],
+      "title": "Spara en fil du öppnat utan sudo",
+      "tags": ["readonly", "skrivskyddad", "permission denied"],
       "commands": [
         {
-          "template": "i",
-          "whenToUse": "Tryck Esc när du är klar"
+          "template": ":w !sudo tee %",
+          "whenToUse": "Fungerar i Vim"
         }
       ]
     },
     {
-      "title": "Söka i vim",
-      "tags": ["sök", "find"],
+      "title": "Byta läge i vi",
+      "tags": ["esc", "insert", "normal", "fastnat", "skriva", "redigera", "ny rad"],
+      "commands": [
+        {
+          "template": "Esc",
+          "whenToUse": "Tillbaka till normalläge. Tryck alltid här om något känns konstigt."
+        },
+        {
+          "template": "i",
+          "whenToUse": "Börja skriva före markören"
+        },
+        {
+          "template": "a",
+          "whenToUse": "Börja skriva efter markören"
+        },
+        {
+          "template": "A",
+          "whenToUse": "Börja skriva sist på raden"
+        },
+        {
+          "template": "o",
+          "whenToUse": "Ny rad under och börja skriva"
+        },
+        {
+          "template": "O",
+          "whenToUse": "Ny rad ovanför och börja skriva"
+        }
+      ]
+    },
+    {
+      "title": "Flytta markören i vi",
+      "tags": ["hjkl", "pilar", "navigera", "gå", "ord"],
+      "commands": [
+        {
+          "template": "h j k l",
+          "whenToUse": "Vänster, ner, upp, höger. Pilarna brukar också fungera."
+        },
+        {
+          "template": "w",
+          "whenToUse": "Nästa ord"
+        },
+        {
+          "template": "b",
+          "whenToUse": "Förra ordet"
+        },
+        {
+          "template": "0",
+          "whenToUse": "Början av raden"
+        },
+        {
+          "template": "$",
+          "whenToUse": "Slutet av raden"
+        }
+      ]
+    },
+    {
+      "title": "Hoppa i filen i vi",
+      "tags": ["rad", "radnummer", "början", "slutet"],
+      "commands": [
+        {
+          "template": "gg",
+          "whenToUse": "Första raden, i Vim"
+        },
+        {
+          "template": "G",
+          "whenToUse": "Sista raden"
+        },
+        {
+          "template": ":{{rad}}",
+          "whenToUse": "En viss rad",
+          "parameters": {
+            "rad": null
+          }
+        },
+        {
+          "template": "Ctrl+F",
+          "whenToUse": "En sida ner"
+        },
+        {
+          "template": "Ctrl+B",
+          "whenToUse": "En sida upp"
+        }
+      ]
+    },
+    {
+      "title": "Ta bort text i vi",
+      "tags": ["delete", "radera", "klipp ut"],
+      "commands": [
+        {
+          "template": "x",
+          "whenToUse": "Ett tecken"
+        },
+        {
+          "template": "dw",
+          "whenToUse": "Till nästa ord"
+        },
+        {
+          "template": "dd",
+          "whenToUse": "Hela raden"
+        },
+        {
+          "template": "{{antal}}dd",
+          "whenToUse": "Flera rader",
+          "parameters": {
+            "antal": "3"
+          }
+        },
+        {
+          "template": "D",
+          "whenToUse": "Resten av raden"
+        },
+        {
+          "template": "dG",
+          "whenToUse": "Från raden du står på till filens slut"
+        }
+      ]
+    },
+    {
+      "title": "Kopiera och klistra in i vi",
+      "tags": ["copy", "paste", "yank"],
+      "commands": [
+        {
+          "template": "yy",
+          "whenToUse": "Kopiera raden"
+        },
+        {
+          "template": "{{antal}}yy",
+          "whenToUse": "Kopiera flera rader",
+          "parameters": {
+            "antal": "3"
+          }
+        },
+        {
+          "template": "p",
+          "whenToUse": "Klistra in under. Fungerar också för det du nyss tog bort."
+        },
+        {
+          "template": "P",
+          "whenToUse": "Klistra in ovanför"
+        }
+      ]
+    },
+    {
+      "title": "Ändra text i vi",
+      "tags": ["change", "byta ord", "redigera"],
+      "commands": [
+        {
+          "template": "cw",
+          "whenToUse": "Byt ut resten av ordet"
+        },
+        {
+          "template": "cc",
+          "whenToUse": "Byt ut hela raden"
+        },
+        {
+          "template": "r{{tecken}}",
+          "whenToUse": "Byt ut ett tecken",
+          "parameters": {
+            "tecken": null
+          }
+        },
+        {
+          "template": "J",
+          "whenToUse": "Slå ihop raden med nästa"
+        }
+      ]
+    },
+    {
+      "title": "Ångra i vi",
+      "tags": ["undo", "redo", "gör om", "upprepa"],
+      "commands": [
+        {
+          "template": "u",
+          "whenToUse": "Ångra"
+        },
+        {
+          "template": "Ctrl+R",
+          "whenToUse": "Gör om det du ångrade, i Vim"
+        },
+        {
+          "template": ".",
+          "whenToUse": "Upprepa den senaste ändringen"
+        }
+      ]
+    },
+    {
+      "title": "Söka i vi",
+      "tags": ["sök", "find", "hitta"],
       "commands": [
         {
           "template": "/{{text}}",
-          "whenToUse": "n går till nästa träff",
+          "whenToUse": "Framåt",
           "parameters": {
             "text": null
           }
+        },
+        {
+          "template": "?{{text}}",
+          "whenToUse": "Bakåt",
+          "parameters": {
+            "text": null
+          }
+        },
+        {
+          "template": "n",
+          "whenToUse": "Nästa träff. N går åt andra hållet."
         }
       ]
     },
     {
-      "title": "Ersätta text i vim",
-      "tags": ["replace", "byt ut"],
+      "title": "Ersätta text i vi",
+      "tags": ["replace", "byt ut", "substitute"],
       "commands": [
         {
+          "template": ":%s/{{gammal}}/{{ny}}/g",
+          "whenToUse": "I hela filen",
+          "parameters": {
+            "gammal": null,
+            "ny": null
+          }
+        },
+        {
           "template": ":%s/{{gammal}}/{{ny}}/gc",
-          "whenToUse": "Frågar för varje träff",
+          "whenToUse": "I hela filen, frågar för varje träff i Vim",
+          "parameters": {
+            "gammal": null,
+            "ny": null
+          }
+        },
+        {
+          "template": ":s/{{gammal}}/{{ny}}/g",
+          "whenToUse": "Bara på raden du står på",
           "parameters": {
             "gammal": null,
             "ny": null
@@ -57,16 +306,40 @@
       ]
     },
     {
-      "title": "Ta bort och ångra i vim",
-      "tags": ["delete", "undo", "rad"],
+      "title": "Markera text i vi",
+      "tags": ["visual", "markera", "block"],
       "commands": [
         {
-          "template": "dd",
-          "whenToUse": "Tar bort raden"
+          "template": "v",
+          "whenToUse": "Tecken, i Vim. Tryck sedan y för att kopiera eller d för att ta bort."
         },
         {
-          "template": "u",
-          "whenToUse": "Ångrar"
+          "template": "V",
+          "whenToUse": "Hela rader, i Vim"
+        }
+      ]
+    },
+    {
+      "title": "Visa radnummer i vi",
+      "tags": ["number", "rader", "inställning"],
+      "commands": [
+        {
+          "template": ":set number",
+          "whenToUse": "Slå på"
+        },
+        {
+          "template": ":set nonumber",
+          "whenToUse": "Slå av"
+        }
+      ]
+    },
+    {
+      "title": "Klistra in kod utan att indraget förstörs i vi",
+      "tags": ["paste", "indrag", "formatering"],
+      "commands": [
+        {
+          "template": ":set paste",
+          "whenToUse": "Före, i Vim. Avsluta med :set nopaste."
         }
       ]
     }
