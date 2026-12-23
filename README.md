@@ -20,6 +20,8 @@ docker compose up --build
 
 Under fliken **Flöden** finns vanliga arbetssätt steg för steg, till exempel att lösa en mergekonflikt. Söker du på ett kommando och det finns ett flöde som passar visas en länk överst.
 
+Under fliken **Öva** får du en uppgift och skriver kommandot ur minnet. Välj en teknik för att bara öva på den. Det du svarar fel på kommer oftare, och ett kommando räknas som att du kan det efter tre rätt i rad. Resultatet sparas i webbläsaren, inte i databasen.
+
 Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till exempel från en startsida.
 
 - <http://localhost:8080/health> svarar `Healthy` när API:et är igång.

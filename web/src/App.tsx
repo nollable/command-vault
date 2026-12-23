@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { HowToCard } from './components/HowToCard'
+import { Practice } from './components/Practice'
 import { RecipeCard } from './components/RecipeCard'
 import { SearchBar } from './components/SearchBar'
 import { TechnologyFilter } from './components/TechnologyFilter'
@@ -13,7 +14,7 @@ import {
 import type { HowTo, Recipe, Technology } from './types'
 
 type Data = { howTos: HowTo[]; recipes: Recipe[] }
-type View = 'commands' | 'recipes'
+type View = 'commands' | 'recipes' | 'practice'
 
 const EMPTY: Data = { howTos: [], recipes: [] }
 const MAX_HINTS = 2
@@ -49,7 +50,12 @@ export function App() {
     [searchRecipes, search, technology],
   )
 
-  const isEmpty = data !== null && (view === 'commands' ? foundHowTos : foundRecipes).length === 0
+  // Övningen följer teknikfiltret men inte sökningen
+  const practiceHowTos = useMemo(() => filterByTechnology(howTos, technology), [howTos, technology])
+
+  const isEmpty =
+    data !== null &&
+    ((view === 'commands' && foundHowTos.length === 0) || (view === 'recipes' && foundRecipes.length === 0))
   // Tipsa bara om flöden när man har sökt på något
   const hints = view === 'commands' && search.trim() !== '' ? foundRecipes.slice(0, MAX_HINTS) : []
 
@@ -70,7 +76,7 @@ export function App() {
   return (
     <main>
       <h1>Command Vault</h1>
-      <SearchBar search={search} setSearch={setSearch} onSubmit={submitSearch} />
+      {view !== 'practice' && <SearchBar search={search} setSearch={setSearch} onSubmit={submitSearch} />}
 
       <div className="views" role="group" aria-label="Visa">
         <button type="button" aria-pressed={view === 'commands'} onClick={() => setView('commands')}>
@@ -78,6 +84,9 @@ export function App() {
         </button>
         <button type="button" aria-pressed={view === 'recipes'} onClick={() => setView('recipes')}>
           Flöden
+        </button>
+        <button type="button" aria-pressed={view === 'practice'} onClick={() => setView('practice')}>
+          Öva
         </button>
       </div>
 
@@ -103,16 +112,18 @@ export function App() {
       {isEmpty && <p className="message">Inga träffar. Prova ett annat ord eller ta bort filtret.</p>}
 
       <section ref={resultsRef} aria-label="Resultat">
-        {view === 'commands'
-          ? foundHowTos.map(howTo => <HowToCard key={howTo.id} howTo={howTo} />)
-          : foundRecipes.map(recipe => (
-              <RecipeCard
-                key={recipe.id}
-                recipe={recipe}
-                open={recipe.id === openRecipeId}
-                onToggle={() => setOpenRecipeId(recipe.id === openRecipeId ? null : recipe.id)}
-              />
-            ))}
+        {view === 'commands' && foundHowTos.map(howTo => <HowToCard key={howTo.id} howTo={howTo} />)}
+        {view === 'recipes' &&
+          foundRecipes.map(recipe => (
+            <RecipeCard
+              key={recipe.id}
+              recipe={recipe}
+              open={recipe.id === openRecipeId}
+              onToggle={() => setOpenRecipeId(recipe.id === openRecipeId ? null : recipe.id)}
+            />
+          ))}
+        {/* key gör att en ny fråga väljs när man byter teknik */}
+        {view === 'practice' && data !== null && <Practice key={technology} howTos={practiceHowTos} />}
       </section>
     </main>
   )

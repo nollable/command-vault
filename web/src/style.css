@@ -302,6 +302,64 @@ h1 {
   margin-top: 8px;
 }
 
+.practice-progress {
+  float: right;
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.practice .command-info {
+  margin: 8px 0;
+}
+
+.practice .command-line {
+  margin-top: 14px;
+}
+
+.command-line .answer {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.right {
+  margin: 10px 0 0;
+  color: var(--success);
+}
+
+.solution {
+  display: block;
+  margin-top: 8px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  overflow-wrap: anywhere;
+}
+
+.practice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.practice-buttons button {
+  padding: 8px 16px;
+  font-size: 0.9rem;
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.practice-buttons button:hover {
+  border-color: var(--accent);
+}
+
 @media (max-width: 560px) {
   .command-line {
     flex-direction: column;
