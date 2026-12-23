@@ -41,6 +41,20 @@ Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-
 
 Vill du starta helt tomt sätter du miljövariabeln `StarterPack__Enabled=false`.
 
+## Backup
+
+Tjänsten `backup` sparar en kopia av databasen varje dag i mappen `backups` och behåller de 14 senaste. Den första kommer ungefär en minut efter start.
+
+Så här läser du tillbaka en kopia. Det som har ändrats sedan kopian togs försvinner.
+
+```bash
+docker compose stop api
+docker compose run --rm --entrypoint sqlite3 backup /data/vault.db ".restore /backups/vault-2026-12-23.db"
+docker compose start api
+```
+
+Kopiorna ligger på samma maskin som databasen. Går disken sönder försvinner båda, så kopiera mappen till en annan dator ibland.
+
 ## Utveckla
 
 Starta API:et och sidan i var sitt fönster. Sidan laddas om när du sparar.

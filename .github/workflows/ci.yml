@@ -39,3 +39,20 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  # Startar allt som på Pi:n och kollar att sidan svarar och att en backup skapas
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - run: docker compose up --build --detach
+
+      - name: Vänta på sidan och backupen
+        run: |
+          for i in $(seq 60); do
+            curl -fs http://localhost:8080/health && ls backups/vault-*.db && exit 0
+            sleep 2
+          done
+          docker compose logs
+          exit 1
