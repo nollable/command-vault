@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import { command, howTo } from '../testData'
-import { createSearch, filterByTechnology } from './search'
+import { createSearch, filterByTechnology, HOW_TO_KEYS } from './search'
 
 const howTos = [
   howTo('Ångra senaste commit', ['undo'], [command('Git', 'git reset --soft HEAD~1')]),
@@ -8,7 +8,7 @@ const howTos = [
   howTo('Lista filer', ['ls'], [command('Bash', 'ls -la'), command('PowerShell', 'Get-ChildItem')]),
 ]
 
-const titles = (query: string) => createSearch(howTos)(query).map(h => h.title)
+const titles = (query: string) => createSearch(howTos, HOW_TO_KEYS)(query).map(h => h.title)
 
 test('tom sökning visar allt', () => {
   expect(titles('  ')).toHaveLength(3)

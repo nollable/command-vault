@@ -18,6 +18,8 @@ docker compose up --build
 | `Enter` | Kopierar första träffen, eller hoppar till ett fält som behöver fyllas i |
 | `Esc` | Tömmer sökfältet |
 
+Under fliken **Flöden** finns vanliga arbetssätt steg för steg, till exempel att lösa en mergekonflikt. Söker du på ett kommando och det finns ett flöde som passar visas en länk överst.
+
 Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till exempel från en startsida.
 
 - <http://localhost:8080/health> svarar `Healthy` när API:et är igång.
@@ -27,7 +29,7 @@ Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till 
 
 ## Startpaketet
 
-Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-fil per teknik. De läses in när databasen är tom och aldrig annars, så dina egna ändringar skrivs inte över.
+Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-fil per teknik. Flödena ligger i `StarterPack/flows.json` och pekar på kommandon i de filerna. De läses in när databasen är tom och aldrig annars, så dina egna ändringar skrivs inte över.
 
 Ändringar i filerna syns därför bara i en ny databas. För att börja om lokalt: `docker compose down -v`. Det raderar allt du har lagt in själv.
 

@@ -2,6 +2,8 @@
 // \p{L} behövs för å, ä och ö, som \w inte räknar som bokstäver i JavaScript.
 const FIELD = /\{\{([\p{L}\p{N}_]+)\}\}/gu
 
+export type FieldValues = Record<string, string>
+
 export type TemplatePart = { type: 'text' | 'field'; value: string }
 
 // "docker logs {{container}}" blir [text "docker logs ", fält "container"]
@@ -12,11 +14,11 @@ export function splitTemplate(template: string): TemplatePart[] {
     .filter(part => part.value !== '')
 }
 
-export function findEmptyField(template: string, values: Record<string, string>): string | undefined {
+export function findEmptyField(template: string, values: FieldValues): string | undefined {
   return splitTemplate(template).find(part => part.type === 'field' && !values[part.value]?.trim())?.value
 }
 
-export function fillTemplate(template: string, values: Record<string, string>): string {
+export function fillTemplate(template: string, values: FieldValues): string {
   return splitTemplate(template)
     .map(part => (part.type === 'field' ? (values[part.value] ?? '') : part.value))
     .join('')

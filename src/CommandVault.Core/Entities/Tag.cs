@@ -7,4 +7,5 @@ public class Tag
     public string Name { get; set; } = string.Empty;
 
     public ICollection<HowTo> HowTos { get; set; } = new List<HowTo>();
+    public ICollection<Recipe> Recipes { get; set; } = new List<Recipe>();
 }

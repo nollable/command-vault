@@ -209,6 +209,99 @@ h1 {
   color: var(--warning);
 }
 
+.views {
+  display: flex;
+  gap: 4px;
+  margin-top: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.views button {
+  padding: 10px 16px;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.views button:hover,
+.views button[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.views button[aria-pressed='true'] {
+  border-bottom-color: var(--accent);
+}
+
+.hints {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: -8px 0 16px;
+}
+
+.hints button {
+  padding: 4px 0;
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.hints button:hover {
+  text-decoration: underline;
+}
+
+.recipe-toggle {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 0;
+  font-weight: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.recipe-toggle:hover {
+  color: var(--accent);
+}
+
+.step-count {
+  flex: none;
+  font-size: 0.85rem;
+  font-weight: normal;
+  color: var(--muted);
+}
+
+.steps {
+  margin: 16px 0 0;
+  padding-left: 24px;
+}
+
+.steps li {
+  margin-bottom: 20px;
+}
+
+.steps li::marker {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.steps p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.steps .command {
+  margin-top: 8px;
+}
+
 @media (max-width: 560px) {
   .command-line {
     flex-direction: column;

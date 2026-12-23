@@ -19,7 +19,9 @@ public class StarterPackLoader(VaultContext context)
         if (await context.HowTos.AnyAsync(cancellationToken) || await context.Technologies.AnyAsync(cancellationToken))
             return;
 
-        context.HowTos.AddRange(BuildHowTos(ReadFiles()));
+        var howTos = BuildHowTos(ReadFiles());
+        context.HowTos.AddRange(howTos);
+        context.Recipes.AddRange(BuildRecipes(ReadFlows(), howTos));
         await context.SaveChangesAsync(cancellationToken);
     }
 
@@ -60,6 +62,41 @@ public class StarterPackLoader(VaultContext context)
         return howTos.Values.ToList();
     }
 
+    public static IReadOnlyList<Recipe> BuildRecipes(IEnumerable<StarterFlow> flows, IReadOnlyList<HowTo> howTos)
+    {
+        var commands = howTos.SelectMany(h => h.Commands).ToDictionary(c => (c.Technology.Name, c.Template));
+
+        // Taggar som redan finns återanvänds, eftersom ett taggnamn bara får finnas en gång i databasen
+        var tags = howTos.SelectMany(h => h.Tags).Distinct()
+            .ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
+
+        return flows.Select(flow => new Recipe
+        {
+            Title = flow.Title,
+            Description = flow.Description,
+            Tags = flow.Tags.Select(GetTag).Distinct().ToList(),
+            Steps = flow.Steps.Select((step, index) => new RecipeStep
+            {
+                Order = index + 1,
+                Text = step.Text,
+                Command = step.Command is null ? null : FindCommand(step.Command, flow.Title)
+            }).ToList()
+        }).ToList();
+
+        Tag GetTag(string name)
+        {
+            if (!tags.TryGetValue(name, out var tag))
+                tags[name] = tag = new Tag { Name = name };
+            return tag;
+        }
+
+        Command FindCommand(StarterCommandReference reference, string title)
+            => commands.TryGetValue((reference.Technology, reference.Template), out var command)
+                ? command
+                : throw new InvalidOperationException(
+                    $"Fel i flödet \"{title}\": {reference.Technology} har inget kommando \"{reference.Template}\".");
+    }
+
     private static Command BuildCommand(StarterCommand item, Technology technology, string title)
     {
         var parameters = item.Parameters ?? [];
@@ -83,14 +120,17 @@ public class StarterPackLoader(VaultContext context)
 
     // JSON-filerna ligger inbäddade i DLL:en, så de följer alltid med och kan inte tappas bort
     public static IEnumerable<StarterFile> ReadFiles()
-    {
-        var assembly = typeof(StarterPackLoader).Assembly;
+        => ResourceNames().Where(n => n.Contains(".StarterPack.Data.")).Order().Select(Read<StarterFile>);
 
-        foreach (var name in assembly.GetManifestResourceNames().Where(n => n.EndsWith(".json")).Order())
-        {
-            using var stream = assembly.GetManifestResourceStream(name)!;
-            yield return JsonSerializer.Deserialize<StarterFile>(stream, JsonOptions)
-                ?? throw new InvalidOperationException($"Startpaketets fil {name} är tom.");
-        }
+    public static List<StarterFlow> ReadFlows()
+        => Read<List<StarterFlow>>(ResourceNames().Single(n => n.EndsWith(".StarterPack.flows.json")));
+
+    private static string[] ResourceNames() => typeof(StarterPackLoader).Assembly.GetManifestResourceNames();
+
+    private static T Read<T>(string name)
+    {
+        using var stream = typeof(StarterPackLoader).Assembly.GetManifestResourceStream(name)!;
+        return JsonSerializer.Deserialize<T>(stream, JsonOptions)
+            ?? throw new InvalidOperationException($"Startpaketets fil {name} är tom.");
     }
 }

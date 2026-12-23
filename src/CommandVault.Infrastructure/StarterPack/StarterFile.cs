@@ -19,3 +19,14 @@ public record StarterCommand(
     string? WhenToUse = null,
     string? Warning = null,
     Dictionary<string, string?>? Parameters = null);
+
+// Speglar flows.json
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public record StarterFlow(string Title, string Description, List<string> Tags, List<StarterStep> Steps);
+
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public record StarterStep(string Text, StarterCommandReference? Command = null);
+
+// Pekar ut ett kommando som redan finns i någon av teknikernas filer
+[JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
+public record StarterCommandReference(string Technology, string Template);

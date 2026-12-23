@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
-import { command, howTo } from './testData'
+import { command, howTo, recipe } from './testData'
 
 const howTos = [
   howTo('Följ loggar', ['logs'], [
@@ -18,9 +18,18 @@ const howTos = [
   ]),
 ]
 
+const containerField = { parameters: [{ name: 'container', defaultValue: null }] }
+const recipes = [
+  recipe('Felsöka en container', ['krasch', 'logs'], [
+    ['Läs loggen', command('Docker', 'docker logs {{container}}', containerField)],
+    ['Fundera en stund', null],
+    ['Starta om', command('Docker', 'docker restart {{container}}', containerField)],
+  ]),
+]
+
 beforeEach(() => {
   history.replaceState(null, '', '/')
-  vi.stubGlobal('fetch', vi.fn(async () => Response.json(howTos)))
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(url === '/api/recipes' ? recipes : howTos)))
 })
 
 afterEach(() => {
@@ -68,4 +77,29 @@ test('säger till när API:et inte svarar', async () => {
   render(<App />)
 
   expect((await screen.findByRole('alert')).textContent).toContain('Kunde inte hämta')
+})
+
+test('flöden visas bara som en länk när man söker på kommandon', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await screen.findByText('Följ loggar')
+  expect(screen.queryByText(/Felsöka en container/)).toBeNull()
+
+  await user.type(screen.getByRole('searchbox'), 'logs')
+  await user.click(screen.getByRole('button', { name: /Flöde: Felsöka en container/ }))
+
+  expect(screen.getByText('Fundera en stund')).toBeTruthy()
+})
+
+test('stegen i ett flöde delar på fält med samma namn', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await screen.findByText('Följ loggar')
+  await user.click(screen.getByRole('button', { name: 'Flöden' }))
+  await user.click(screen.getByRole('button', { name: /Felsöka en container/ }))
+
+  const [first, second] = screen.getAllByLabelText<HTMLInputElement>('container')
+  await user.type(first, 'api')
+
+  expect(second.value).toBe('api')
 })
