@@ -96,7 +96,7 @@
     },
     {
       "title": "Skapa en migration",
-      "tags": ["ef", "migration", "databas"],
+      "tags": ["ny", "lägga till", "ef", "migration", "databas"],
       "commands": [
         {
           "template": "dotnet ef migrations add {{namn}}",
@@ -256,6 +256,149 @@
       "commands": [
         {
           "template": "dotnet --list-sdks"
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett testprojekt",
+      "tags": ["xunit", "test", "nytt"],
+      "commands": [
+        {
+          "template": "dotnet new xunit -n {{namn}}",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett klassbibliotek",
+      "tags": ["classlib", "library", "nytt"],
+      "commands": [
+        {
+          "template": "dotnet new classlib -n {{namn}}",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett MVC- eller Blazor-projekt",
+      "tags": ["mvc", "blazor", "webb"],
+      "commands": [
+        {
+          "template": "dotnet new mvc -n {{namn}}",
+          "whenToUse": "MVC",
+          "parameters": {
+            "namn": null
+          }
+        },
+        {
+          "template": "dotnet new blazor -n {{namn}}",
+          "whenToUse": "Blazor",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en gitignore för .NET",
+      "tags": ["gitignore", "bin", "obj"],
+      "commands": [
+        {
+          "template": "dotnet new gitignore"
+        }
+      ]
+    },
+    {
+      "title": "Se vilka projekt som finns i en lösning",
+      "tags": ["sln", "list"],
+      "commands": [
+        {
+          "template": "dotnet sln list"
+        }
+      ]
+    },
+    {
+      "title": "Se vilka NuGet-paket som används",
+      "tags": ["list", "nuget", "version"],
+      "commands": [
+        {
+          "template": "dotnet list package"
+        }
+      ]
+    },
+    {
+      "title": "Leta säkerhetshål i NuGet-paket",
+      "tags": ["vulnerable", "sårbarhet"],
+      "commands": [
+        {
+          "template": "dotnet list package --vulnerable --include-transitive"
+        }
+      ]
+    },
+    {
+      "title": "Formatera koden",
+      "tags": ["format", "indrag", "stil"],
+      "commands": [
+        {
+          "template": "dotnet format"
+        }
+      ]
+    },
+    {
+      "title": "Se vilka migrationer som finns",
+      "tags": ["ef", "migrations", "list"],
+      "commands": [
+        {
+          "template": "dotnet ef migrations list"
+        }
+      ]
+    },
+    {
+      "title": "Skapa SQL av migrationer",
+      "tags": ["ef", "script", "sql"],
+      "commands": [
+        {
+          "template": "dotnet ef migrations script -o {{fil}}",
+          "parameters": {
+            "fil": "migration.sql"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra EF när projekten är uppdelade",
+      "tags": ["ef", "startup-project", "lager"],
+      "commands": [
+        {
+          "template": "dotnet ef migrations add {{namn}} -p {{dataprojekt}} -s {{startprojekt}}",
+          "parameters": {
+            "namn": null,
+            "dataprojekt": null,
+            "startprojekt": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort databasen",
+      "tags": ["ef", "drop", "börja om"],
+      "commands": [
+        {
+          "template": "dotnet ef database drop",
+          "warning": "Hela databasen och allt innehåll försvinner."
+        }
+      ]
+    },
+    {
+      "title": "Lita på utvecklingscertifikatet",
+      "tags": ["https", "certifikat", "dev-certs"],
+      "commands": [
+        {
+          "template": "dotnet dev-certs https --trust"
         }
       ]
     }

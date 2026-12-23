@@ -548,6 +548,267 @@
           }
         }
       ]
+    },
+    {
+      "title": "Hitta stora filer",
+      "tags": ["find", "size", "disk full"],
+      "commands": [
+        {
+          "template": "find {{mapp}} -type f -size +{{storlek}}",
+          "parameters": {
+            "mapp": ".",
+            "storlek": "100M"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta filer som ändrats nyligen",
+      "tags": ["find", "mtime", "senaste"],
+      "commands": [
+        {
+          "template": "find {{mapp}} -type f -mtime -{{dagar}}",
+          "parameters": {
+            "mapp": ".",
+            "dagar": "1"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Jämföra två filer",
+      "tags": ["diff", "skillnad"],
+      "commands": [
+        {
+          "template": "diff -u {{fil1}} {{fil2}}",
+          "parameters": {
+            "fil1": null,
+            "fil2": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ersätta text i en fil",
+      "tags": ["sed", "replace", "byt ut"],
+      "commands": [
+        {
+          "template": "sed -i.bak 's/{{gammal}}/{{ny}}/g' {{fil}}",
+          "whenToUse": "Sparar originalet som .bak",
+          "parameters": {
+            "gammal": null,
+            "ny": null,
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Plocka ut en kolumn",
+      "tags": ["awk", "cut", "kolumn"],
+      "commands": [
+        {
+          "template": "awk '{print ${{nummer}}}' {{fil}}",
+          "parameters": {
+            "nummer": "1",
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sortera och räkna unika rader",
+      "tags": ["sort", "uniq", "dubbletter"],
+      "commands": [
+        {
+          "template": "sort {{fil}} | uniq -c | sort -rn",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skicka utdata vidare",
+      "tags": ["pipe", "rör", "omdirigera", "tee"],
+      "commands": [
+        {
+          "template": "{{kommando}} | less",
+          "whenToUse": "Bläddra i långa svar",
+          "parameters": {
+            "kommando": null
+          }
+        },
+        {
+          "template": "{{kommando}} > {{fil}} 2>&1",
+          "whenToUse": "Spara allt i en fil, även fel",
+          "warning": "Skriver över filen om den redan finns.",
+          "parameters": {
+            "kommando": null,
+            "fil": null
+          }
+        },
+        {
+          "template": "{{kommando}} | tee {{fil}}",
+          "whenToUse": "Visa och spara samtidigt",
+          "warning": "Skriver över filen om den redan finns.",
+          "parameters": {
+            "kommando": null,
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra något i bakgrunden",
+      "tags": ["nohup", "bakgrund", "jobs", "fg", "ctrl z"],
+      "commands": [
+        {
+          "template": "nohup {{kommando}} > {{fil}} 2>&1 &",
+          "whenToUse": "Fortsätter när du loggar ut",
+          "parameters": {
+            "kommando": null,
+            "fil": "ut.log"
+          }
+        },
+        {
+          "template": "fg",
+          "whenToUse": "Ta tillbaka det du pausade med Ctrl+Z"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en användare",
+      "tags": ["adduser", "användare", "konto"],
+      "commands": [
+        {
+          "template": "sudo adduser {{användare}}",
+          "whenToUse": "Debian och Ubuntu",
+          "parameters": {
+            "användare": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till en användare i en grupp",
+      "tags": ["usermod", "grupp", "docker utan sudo"],
+      "commands": [
+        {
+          "template": "sudo usermod -aG {{grupp}} {{användare}}",
+          "whenToUse": "Logga ut och in igen efteråt. Glöm inte a, annars försvinner de andra grupperna.",
+          "parameters": {
+            "grupp": null,
+            "användare": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vem du är inloggad som",
+      "tags": ["whoami", "id", "grupper"],
+      "commands": [
+        {
+          "template": "id"
+        }
+      ]
+    },
+    {
+      "title": "Byta lösenord",
+      "tags": ["passwd", "password"],
+      "commands": [
+        {
+          "template": "passwd"
+        }
+      ]
+    },
+    {
+      "title": "Schemalägga ett jobb",
+      "tags": ["cron", "crontab", "automatiskt"],
+      "commands": [
+        {
+          "template": "crontab -e",
+          "whenToUse": "Redigera"
+        },
+        {
+          "template": "crontab -l",
+          "whenToUse": "Visa"
+        }
+      ]
+    },
+    {
+      "title": "Se systeminformation",
+      "tags": ["uname", "version", "os"],
+      "commands": [
+        {
+          "template": "uname -a",
+          "whenToUse": "Kärna och arkitektur"
+        },
+        {
+          "template": "cat /etc/os-release",
+          "whenToUse": "Vilken Linux det är"
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett alias",
+      "tags": ["alias", "genväg", "bashrc"],
+      "commands": [
+        {
+          "template": "alias {{namn}}='{{kommando}}'",
+          "whenToUse": "Lägg raden i ~/.bashrc för att behålla det",
+          "parameters": {
+            "namn": null,
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Läsa in .bashrc igen",
+      "tags": ["source", "bashrc", "ladda om"],
+      "commands": [
+        {
+          "template": "source ~/.bashrc"
+        }
+      ]
+    },
+    {
+      "title": "Se var ett program ligger",
+      "tags": ["which", "sökväg", "path"],
+      "commands": [
+        {
+          "template": "which {{program}}",
+          "parameters": {
+            "program": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se miljövariabler",
+      "tags": ["env", "printenv"],
+      "commands": [
+        {
+          "template": "printenv"
+        }
+      ]
+    },
+    {
+      "title": "Stänga av eller starta om datorn",
+      "tags": ["reboot", "shutdown", "omstart"],
+      "commands": [
+        {
+          "template": "sudo reboot",
+          "whenToUse": "Starta om",
+          "warning": "Alla som är inloggade kopplas ifrån."
+        },
+        {
+          "template": "sudo shutdown now",
+          "whenToUse": "Stäng av",
+          "warning": "En server på distans måste startas på plats."
+        }
+      ]
     }
   ]
 }

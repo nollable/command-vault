@@ -400,6 +400,144 @@
           }
         }
       ]
+    },
+    {
+      "title": "Se detaljer om en volym",
+      "tags": ["volume", "inspect", "var ligger"],
+      "commands": [
+        {
+          "template": "docker volume inspect {{volym}}",
+          "parameters": {
+            "volym": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Säkerhetskopiera en volym",
+      "tags": ["backup", "volume", "tar"],
+      "commands": [
+        {
+          "template": "docker run --rm -v {{volym}}:/data -v \"$(pwd)\":/backup alpine tar -czf /backup/{{volym}}.tar.gz -C /data .",
+          "whenToUse": "Stoppa containern som använder volymen först",
+          "parameters": {
+            "volym": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Koppla en container till ett nätverk",
+      "tags": ["network", "connect"],
+      "commands": [
+        {
+          "template": "docker network connect {{nätverk}} {{container}}",
+          "parameters": {
+            "nätverk": null,
+            "container": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilka som är på ett nätverk",
+      "tags": ["network", "inspect", "ip"],
+      "commands": [
+        {
+          "template": "docker network inspect {{nätverk}}",
+          "parameters": {
+            "nätverk": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilka portar en container har öppna",
+      "tags": ["port", "portar"],
+      "commands": [
+        {
+          "template": "docker port {{container}}",
+          "parameters": {
+            "container": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra ett kommando i en Compose-tjänst",
+      "tags": ["exec", "compose", "shell", "run"],
+      "commands": [
+        {
+          "template": "docker compose exec {{tjänst}} sh",
+          "whenToUse": "Tjänsten körs redan",
+          "parameters": {
+            "tjänst": null
+          }
+        },
+        {
+          "template": "docker compose run --rm {{tjänst}} sh",
+          "whenToUse": "Tjänsten startar inte, eller du vill ha en tillfällig container",
+          "parameters": {
+            "tjänst": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Bygga om utan cache",
+      "tags": ["no-cache", "build", "rebuild"],
+      "commands": [
+        {
+          "template": "docker compose build --no-cache {{tjänst}}",
+          "parameters": {
+            "tjänst": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra en databas i Docker",
+      "tags": ["postgres", "databas", "db", "sqlserver", "mssql"],
+      "commands": [
+        {
+          "template": "docker run -d --name {{namn}} -e POSTGRES_PASSWORD={{lösenord}} -p 5432:5432 -v {{volym}}:/var/lib/postgresql postgres:18",
+          "whenToUse": "Postgres",
+          "parameters": {
+            "namn": "postgres",
+            "lösenord": null,
+            "volym": "pgdata"
+          }
+        },
+        {
+          "template": "docker run -d --name {{namn}} -e ACCEPT_EULA=Y -e MSSQL_SA_PASSWORD=\"{{lösenord}}\" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest",
+          "whenToUse": "SQL Server. Lösenordet måste ha minst 8 tecken och vara blandat.",
+          "parameters": {
+            "namn": "sqlserver",
+            "lösenord": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se varför en container stoppade",
+      "tags": ["exit code", "krasch", "felsök"],
+      "commands": [
+        {
+          "template": "docker inspect --format \"{{.State.ExitCode}} {{.State.Error}}\" {{container}}",
+          "parameters": {
+            "container": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Logga in på Docker Hub",
+      "tags": ["login", "registry"],
+      "commands": [
+        {
+          "template": "docker login"
+        }
+      ]
     }
   ]
 }

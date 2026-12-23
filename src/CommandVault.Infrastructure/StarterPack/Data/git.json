@@ -452,6 +452,160 @@
           }
         }
       ]
+    },
+    {
+      "title": "Se skillnaden mellan två branches",
+      "tags": ["diff", "jämför", "gren"],
+      "commands": [
+        {
+          "template": "git diff {{huvudbranch}}...{{branch}}",
+          "whenToUse": "Det som är nytt på branchen",
+          "parameters": {
+            "huvudbranch": "main",
+            "branch": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Byta namn på en branch",
+      "tags": ["rename", "gren"],
+      "commands": [
+        {
+          "template": "git branch -m {{nytt_namn}}",
+          "parameters": {
+            "nytt_namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en branch på GitHub",
+      "tags": ["delete", "radera", "remote", "gren"],
+      "commands": [
+        {
+          "template": "git push origin --delete {{branch}}",
+          "warning": "Branchen försvinner för alla som använder repot.",
+          "parameters": {
+            "branch": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Städa bort branches som är borttagna på GitHub",
+      "tags": ["prune", "städa", "gren"],
+      "commands": [
+        {
+          "template": "git fetch --prune"
+        }
+      ]
+    },
+    {
+      "title": "Se vad du har lagt undan",
+      "tags": ["stash", "list"],
+      "commands": [
+        {
+          "template": "git stash list",
+          "whenToUse": "Lista"
+        },
+        {
+          "template": "git stash show -p",
+          "whenToUse": "Innehållet i det senaste"
+        }
+      ]
+    },
+    {
+      "title": "Kasta alla ändringar",
+      "tags": ["reset", "hard", "börja om", "ångra allt", "clean", "ospårade"],
+      "commands": [
+        {
+          "template": "git reset --hard HEAD",
+          "whenToUse": "Ändringar i spårade filer",
+          "warning": "Allt som inte är committat i spårade filer försvinner för gott."
+        },
+        {
+          "template": "git clean -nd",
+          "whenToUse": "Se vilka nya filer som skulle tas bort"
+        },
+        {
+          "template": "git clean -fd",
+          "whenToUse": "Ta bort nya filer som Git inte spårar",
+          "warning": "Filerna försvinner för gott. Kör git clean -nd först."
+        }
+      ]
+    },
+    {
+      "title": "Avbryta en rebase",
+      "tags": ["rebase", "abort", "konflikt", "continue"],
+      "commands": [
+        {
+          "template": "git rebase --abort",
+          "whenToUse": "Gå tillbaka till läget före"
+        },
+        {
+          "template": "git rebase --continue",
+          "whenToUse": "Fortsätt i stället, när konflikten är löst"
+        }
+      ]
+    },
+    {
+      "title": "Söka i commit-meddelanden",
+      "tags": ["log", "grep", "sök"],
+      "commands": [
+        {
+          "template": "git log --oneline --grep=\"{{text}}\"",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta när en textrad lades till",
+      "tags": ["log", "pickaxe", "sök"],
+      "commands": [
+        {
+          "template": "git log -S \"{{text}}\" --oneline",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en fil med Git",
+      "tags": ["rm", "radera"],
+      "commands": [
+        {
+          "template": "git rm {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Byta namn på en fil med Git",
+      "tags": ["mv", "rename", "flytta"],
+      "commands": [
+        {
+          "template": "git mv {{från}} {{till}}",
+          "parameters": {
+            "från": null,
+            "till": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se dina Git-inställningar",
+      "tags": ["config", "list"],
+      "commands": [
+        {
+          "template": "git config --list --show-origin"
+        }
+      ]
     }
   ]
 }

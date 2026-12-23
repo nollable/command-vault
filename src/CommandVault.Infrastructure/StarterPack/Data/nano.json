@@ -97,6 +97,84 @@
           "template": "Ctrl+\\"
         }
       ]
+    },
+    {
+      "title": "Söka vidare i nano",
+      "tags": ["nästa", "find"],
+      "commands": [
+        {
+          "template": "Alt+W"
+        }
+      ]
+    },
+    {
+      "title": "Flytta markören i nano",
+      "tags": ["början", "slutet", "rad", "sida"],
+      "commands": [
+        {
+          "template": "Ctrl+A",
+          "whenToUse": "Början av raden"
+        },
+        {
+          "template": "Ctrl+E",
+          "whenToUse": "Slutet av raden"
+        },
+        {
+          "template": "Ctrl+V",
+          "whenToUse": "En sida ner"
+        },
+        {
+          "template": "Ctrl+Y",
+          "whenToUse": "En sida upp"
+        },
+        {
+          "template": "Alt+/",
+          "whenToUse": "Filens slut"
+        },
+        {
+          "template": "Alt+\\",
+          "whenToUse": "Filens början"
+        }
+      ]
+    },
+    {
+      "title": "Gör om i nano",
+      "tags": ["redo"],
+      "commands": [
+        {
+          "template": "Alt+E"
+        }
+      ]
+    },
+    {
+      "title": "Visa radnummer i nano",
+      "tags": ["number", "rader"],
+      "commands": [
+        {
+          "template": "nano -l {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Avbryta i nano",
+      "tags": ["cancel"],
+      "commands": [
+        {
+          "template": "Ctrl+C"
+        }
+      ]
+    },
+    {
+      "title": "Visa hjälpen i nano",
+      "tags": ["help"],
+      "commands": [
+        {
+          "template": "Ctrl+G"
+        }
+      ]
     }
   ]
 }

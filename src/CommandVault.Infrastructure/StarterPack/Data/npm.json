@@ -139,6 +139,157 @@
           "template": "node -v"
         }
       ]
+    },
+    {
+      "title": "Se installerade npm-paket",
+      "tags": ["list", "version"],
+      "commands": [
+        {
+          "template": "npm ls --depth=0"
+        }
+      ]
+    },
+    {
+      "title": "Installera om alla npm-paket",
+      "tags": ["node_modules", "konstiga fel", "börja om"],
+      "commands": [
+        {
+          "template": "rm -rf node_modules && npm install",
+          "whenToUse": "Bash"
+        },
+        {
+          "template": "Remove-Item node_modules -Recurse -Force; npm install",
+          "whenToUse": "PowerShell"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en tsconfig",
+      "tags": ["typescript", "tsc", "init"],
+      "commands": [
+        {
+          "template": "npx tsc --init"
+        }
+      ]
+    },
+    {
+      "title": "Köra en TypeScript-fil direkt",
+      "tags": ["tsx", "node", "ts"],
+      "commands": [
+        {
+          "template": "npx tsx {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kompilera TypeScript vid varje ändring",
+      "tags": ["tsc", "watch"],
+      "commands": [
+        {
+          "template": "npx tsc --watch"
+        }
+      ]
+    },
+    {
+      "title": "Köra frontend-tester",
+      "tags": ["test", "vitest", "jest"],
+      "commands": [
+        {
+          "template": "npm test",
+          "whenToUse": "Projektets eget testkommando"
+        },
+        {
+          "template": "npx vitest run {{fil}}",
+          "whenToUse": "En fil med Vitest",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kontrollera kodstilen",
+      "tags": ["eslint", "lint"],
+      "commands": [
+        {
+          "template": "npx eslint .",
+          "whenToUse": "Visa fel"
+        },
+        {
+          "template": "npx eslint . --fix",
+          "whenToUse": "Rätta det som går"
+        }
+      ]
+    },
+    {
+      "title": "Formatera kod med Prettier",
+      "tags": ["prettier", "format"],
+      "commands": [
+        {
+          "template": "npx prettier --write ."
+        }
+      ]
+    },
+    {
+      "title": "Bygga och förhandsvisa ett Vite-projekt",
+      "tags": ["build", "preview", "dist"],
+      "commands": [
+        {
+          "template": "npm run build",
+          "whenToUse": "Bygg"
+        },
+        {
+          "template": "npm run preview",
+          "whenToUse": "Visa det färdiga bygget"
+        }
+      ]
+    },
+    {
+      "title": "Lägga till typer för ett paket",
+      "tags": ["types", "definitelytyped"],
+      "commands": [
+        {
+          "template": "npm install -D @types/{{paket}}",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se information om ett npm-paket",
+      "tags": ["view", "version"],
+      "commands": [
+        {
+          "template": "npm view {{paket}}",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Byta Node-version",
+      "tags": ["nvm", "version"],
+      "commands": [
+        {
+          "template": "nvm install {{version}}",
+          "whenToUse": "Installera",
+          "parameters": {
+            "version": "22"
+          }
+        },
+        {
+          "template": "nvm use {{version}}",
+          "whenToUse": "Byt",
+          "parameters": {
+            "version": "22"
+          }
+        }
+      ]
     }
   ]
 }

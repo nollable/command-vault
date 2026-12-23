@@ -386,6 +386,207 @@
           }
         }
       ]
+    },
+    {
+      "title": "Jämföra två filer",
+      "tags": ["compare-object"],
+      "commands": [
+        {
+          "template": "Compare-Object (Get-Content {{fil1}}) (Get-Content {{fil2}})",
+          "parameters": {
+            "fil1": null,
+            "fil2": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se miljövariabler",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem Env:"
+        }
+      ]
+    },
+    {
+      "title": "Se var ett program ligger",
+      "tags": ["get-command"],
+      "commands": [
+        {
+          "template": "(Get-Command {{program}}).Source",
+          "parameters": {
+            "program": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta stora filer",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem {{mapp}} -Recurse -File | Where-Object Length -gt {{storlek}}",
+          "parameters": {
+            "mapp": ".",
+            "storlek": "100MB"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta filer som ändrats nyligen",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem {{mapp}} -Recurse -File | Where-Object LastWriteTime -gt (Get-Date).AddDays(-{{dagar}})",
+          "parameters": {
+            "mapp": ".",
+            "dagar": "1"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vem du är inloggad som",
+      "tags": [],
+      "commands": [
+        {
+          "template": "whoami"
+        }
+      ]
+    },
+    {
+      "title": "Se systeminformation",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ComputerInfo -Property OsName, OsVersion, OsArchitecture"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken PowerShell-version du har",
+      "tags": ["version", "psversion"],
+      "commands": [
+        {
+          "template": "$PSVersionTable.PSVersion"
+        }
+      ]
+    },
+    {
+      "title": "Filtrera och välja kolumner",
+      "tags": ["where", "select", "pipe", "where-object", "sort-object"],
+      "commands": [
+        {
+          "template": "Get-Process | Where-Object CPU -gt {{gräns}}",
+          "whenToUse": "Filtrera rader",
+          "parameters": {
+            "gräns": "100"
+          }
+        },
+        {
+          "template": "Get-Process | Select-Object Name, Id, CPU",
+          "whenToUse": "Välj kolumner"
+        },
+        {
+          "template": "Get-Process | Sort-Object CPU -Descending | Select-Object -First {{antal}}",
+          "whenToUse": "Sortera och ta de första",
+          "parameters": {
+            "antal": "10"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra något för varje rad",
+      "tags": ["foreach", "loop"],
+      "commands": [
+        {
+          "template": "Get-ChildItem | ForEach-Object { $_.Name }"
+        }
+      ]
+    },
+    {
+      "title": "Se vad ett objekt innehåller",
+      "tags": ["get-member", "egenskaper"],
+      "commands": [
+        {
+          "template": "{{kommando}} | Get-Member",
+          "parameters": {
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Spara som CSV eller JSON",
+      "tags": ["export", "csv", "json"],
+      "commands": [
+        {
+          "template": "{{kommando}} | Export-Csv {{fil}} -NoTypeInformation",
+          "whenToUse": "CSV",
+          "warning": "Skriver över filen om den redan finns.",
+          "parameters": {
+            "kommando": null,
+            "fil": null
+          }
+        },
+        {
+          "template": "{{kommando}} | ConvertTo-Json",
+          "whenToUse": "JSON på skärmen",
+          "parameters": {
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Anropa ett API",
+      "tags": ["invoke-restmethod"],
+      "commands": [
+        {
+          "template": "Invoke-RestMethod {{url}}",
+          "whenToUse": "GET i PowerShell",
+          "parameters": {
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Testa om en port är öppen",
+      "tags": ["test-netconnection"],
+      "commands": [
+        {
+          "template": "Test-NetConnection {{server}} -Port {{port}}",
+          "whenToUse": "Windows",
+          "parameters": {
+            "server": null,
+            "port": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera installerade program",
+      "tags": ["winget", "upgrade"],
+      "commands": [
+        {
+          "template": "winget upgrade --all",
+          "whenToUse": "Windows"
+        }
+      ]
+    },
+    {
+      "title": "Öppna mappen i Utforskaren",
+      "tags": ["explorer", "ii"],
+      "commands": [
+        {
+          "template": "explorer .",
+          "whenToUse": "Windows"
+        }
+      ]
     }
   ]
 }

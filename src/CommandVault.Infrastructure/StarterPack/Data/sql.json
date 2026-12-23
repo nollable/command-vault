@@ -235,6 +235,259 @@
           "whenToUse": "Behåll ändringen"
         }
       ]
+    },
+    {
+      "title": "Hämta vissa kolumner",
+      "tags": ["select", "kolumner", "alias"],
+      "commands": [
+        {
+          "template": "SELECT {{kolumn1}}, {{kolumn2}} AS {{alias}} FROM {{tabell}};",
+          "parameters": {
+            "kolumn1": null,
+            "kolumn2": null,
+            "alias": null,
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hämta de första raderna",
+      "tags": ["top", "limit", "första"],
+      "commands": [
+        {
+          "template": "SELECT TOP {{antal}} * FROM {{tabell}};",
+          "whenToUse": "SQL Server",
+          "parameters": {
+            "antal": "10",
+            "tabell": null
+          }
+        },
+        {
+          "template": "SELECT * FROM {{tabell}} LIMIT {{antal}};",
+          "whenToUse": "SQLite, Postgres och MySQL",
+          "parameters": {
+            "tabell": null,
+            "antal": "10"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hämta unika värden",
+      "tags": ["distinct", "unika"],
+      "commands": [
+        {
+          "template": "SELECT DISTINCT {{kolumn}} FROM {{tabell}};",
+          "parameters": {
+            "kolumn": null,
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kombinera villkor",
+      "tags": ["and", "or", "in", "between"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{a}} = {{x}} AND ({{b}} = {{y}} OR {{b}} = {{z}});",
+          "whenToUse": "Använd parenteser runt OR",
+          "parameters": {
+            "tabell": null,
+            "a": null,
+            "x": null,
+            "b": null,
+            "y": null,
+            "z": null
+          }
+        },
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{kolumn}} IN ({{värde1}}, {{värde2}});",
+          "whenToUse": "Något av flera värden",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "värde1": null,
+            "värde2": null
+          }
+        },
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{kolumn}} BETWEEN {{från}} AND {{till}};",
+          "whenToUse": "Mellan två värden, båda räknas med",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "från": null,
+            "till": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta rader som saknar värde",
+      "tags": ["null", "is null", "tomma"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{kolumn}} IS NULL;",
+          "whenToUse": "Saknar värde. Med = NULL får du aldrig träff.",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
+        },
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{kolumn}} IS NOT NULL;",
+          "whenToUse": "Har värde",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Summera och räkna ut medelvärde",
+      "tags": ["sum", "avg", "min", "max"],
+      "commands": [
+        {
+          "template": "SELECT SUM({{kolumn}}), AVG({{kolumn}}), MIN({{kolumn}}), MAX({{kolumn}}) FROM {{tabell}};",
+          "parameters": {
+            "kolumn": null,
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Filtrera grupper",
+      "tags": ["having", "group by"],
+      "commands": [
+        {
+          "template": "SELECT {{kolumn}}, COUNT(*) FROM {{tabell}} GROUP BY {{kolumn}} HAVING COUNT(*) >= {{antal}};",
+          "whenToUse": "WHERE filtrerar rader, HAVING filtrerar grupper",
+          "parameters": {
+            "kolumn": null,
+            "tabell": null,
+            "antal": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta rader utan träff i en annan tabell",
+      "tags": ["left join", "saknas", "not exists"],
+      "commands": [
+        {
+          "template": "SELECT a.* FROM {{a}} a LEFT JOIN {{b}} b ON a.{{nyckel_a}} = b.{{nyckel_b}} WHERE b.{{nyckel_b}} IS NULL;",
+          "parameters": {
+            "a": null,
+            "b": null,
+            "nyckel_a": null,
+            "nyckel_b": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Slå ihop resultat från två frågor",
+      "tags": ["union"],
+      "commands": [
+        {
+          "template": "SELECT {{kolumn}} FROM {{a}} UNION SELECT {{kolumn}} FROM {{b}};",
+          "whenToUse": "Utan dubbletter. UNION ALL behåller dem.",
+          "parameters": {
+            "kolumn": null,
+            "a": null,
+            "b": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Välja värde efter villkor",
+      "tags": ["case", "when", "if"],
+      "commands": [
+        {
+          "template": "SELECT CASE WHEN {{villkor}} THEN '{{ja}}' ELSE '{{nej}}' END FROM {{tabell}};",
+          "parameters": {
+            "villkor": null,
+            "ja": null,
+            "nej": null,
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Använda en fråga i en annan",
+      "tags": ["subquery", "underfråga"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{a}} WHERE {{kolumn}} IN (SELECT {{kolumn}} FROM {{b}});",
+          "parameters": {
+            "a": null,
+            "kolumn": null,
+            "b": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till en främmande nyckel",
+      "tags": ["foreign key", "relation"],
+      "commands": [
+        {
+          "template": "ALTER TABLE {{tabell}} ADD CONSTRAINT FK_{{tabell}}_{{annan_tabell}} FOREIGN KEY ({{kolumn}}) REFERENCES {{annan_tabell}}(Id);",
+          "whenToUse": "Fungerar inte i SQLite",
+          "parameters": {
+            "tabell": null,
+            "annan_tabell": null,
+            "kolumn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till flera rader",
+      "tags": ["insert", "values"],
+      "commands": [
+        {
+          "template": "INSERT INTO {{tabell}} ({{kolumn}}) VALUES ('{{värde1}}'), ('{{värde2}}');",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "värde1": null,
+            "värde2": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilka tabeller som finns",
+      "tags": ["show tables", "schema"],
+      "commands": [
+        {
+          "template": "SELECT TABLE_NAME FROM INFORMATION_SCHEMA.TABLES;",
+          "whenToUse": "SQL Server, Postgres och MySQL"
+        },
+        {
+          "template": ".tables",
+          "whenToUse": "I sqlite3"
+        }
+      ]
+    },
+    {
+      "title": "Öppna en SQLite-databas",
+      "tags": ["sqlite3", "fil"],
+      "commands": [
+        {
+          "template": "sqlite3 {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
     }
   ]
 }
