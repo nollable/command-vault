@@ -1,0 +1,135 @@
+{
+  "technology": {
+    "name": "SSH och nätverk",
+    "color": "#6B7280"
+  },
+  "howTos": [
+    {
+      "title": "Logga in på en server",
+      "tags": ["ssh", "fjärr", "pi"],
+      "commands": [
+        {
+          "template": "ssh {{användare}}@{{server}}",
+          "parameters": {
+            "användare": null,
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en SSH-nyckel",
+      "tags": ["nyckel", "keygen", "ed25519"],
+      "commands": [
+        {
+          "template": "ssh-keygen -t ed25519 -C \"{{kommentar}}\"",
+          "parameters": {
+            "kommentar": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga in din nyckel på en server",
+      "tags": ["nyckel", "ssh-copy-id", "lösenord"],
+      "commands": [
+        {
+          "template": "ssh-copy-id {{användare}}@{{server}}",
+          "whenToUse": "Från Linux, Mac eller Git Bash",
+          "parameters": {
+            "användare": null,
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kopiera filer till en server",
+      "tags": ["scp", "rsync", "kopiera"],
+      "commands": [
+        {
+          "template": "scp -r {{mapp}} {{användare}}@{{server}}:{{mål}}",
+          "whenToUse": "Enstaka gång",
+          "warning": "Skriver över filer med samma namn på servern utan att fråga.",
+          "parameters": {
+            "mapp": null,
+            "användare": null,
+            "server": null,
+            "mål": null
+          }
+        },
+        {
+          "template": "rsync -avz {{mapp}}/ {{användare}}@{{server}}:{{mål}}/",
+          "whenToUse": "Flera gånger, skickar bara det som ändrats",
+          "parameters": {
+            "mapp": null,
+            "användare": null,
+            "server": null,
+            "mål": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Nå en port på en server",
+      "tags": ["tunnel", "port forward", "localhost"],
+      "commands": [
+        {
+          "template": "ssh -N -L {{lokal_port}}:localhost:{{port}} {{användare}}@{{server}}",
+          "parameters": {
+            "lokal_port": null,
+            "port": null,
+            "användare": null,
+            "server": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Anropa ett API",
+      "tags": ["curl", "http", "json", "post"],
+      "commands": [
+        {
+          "template": "curl -i {{url}}",
+          "whenToUse": "GET, visar även statuskod och headers",
+          "parameters": {
+            "url": null
+          }
+        },
+        {
+          "template": "curl -X POST {{url}} -H \"Content-Type: application/json\" -d '{{json}}'",
+          "whenToUse": "POST med JSON",
+          "parameters": {
+            "url": null,
+            "json": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Slå upp ett domännamn",
+      "tags": ["dns", "dig", "nslookup"],
+      "commands": [
+        {
+          "template": "nslookup {{domän}}",
+          "parameters": {
+            "domän": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Testa om en port är öppen",
+      "tags": ["nc", "port", "anslutning"],
+      "commands": [
+        {
+          "template": "nc -zv {{server}} {{port}}",
+          "parameters": {
+            "server": null,
+            "port": null
+          }
+        }
+      ]
+    }
+  ]
+}

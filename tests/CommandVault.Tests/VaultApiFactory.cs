@@ -10,7 +10,12 @@ public class VaultApiFactory : WebApplicationFactory<Program>
     private readonly string _databasePath = Path.Combine(Path.GetTempPath(), $"vault-{Guid.NewGuid()}.db");
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
-        => builder.UseSetting("ConnectionStrings:Vault", $"Data Source={_databasePath}");
+    {
+        builder.UseSetting("ConnectionStrings:Vault", $"Data Source={_databasePath}");
+
+        // Testerna börjar med en tom databas och lägger själva in det de behöver
+        builder.UseSetting("StarterPack:Enabled", "false");
+    }
 
     protected override void Dispose(bool disposing)
     {

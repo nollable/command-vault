@@ -1,0 +1,156 @@
+{
+  "technology": {
+    "name": ".NET",
+    "color": "#512BD4"
+  },
+  "howTos": [
+    {
+      "title": "Skapa ett nytt projekt",
+      "tags": ["dotnet new", "webapi", "mall"],
+      "commands": [
+        {
+          "template": "dotnet new webapi -n {{namn}} --use-controllers",
+          "whenToUse": "API med controllers",
+          "parameters": {
+            "namn": null
+          }
+        },
+        {
+          "template": "dotnet new console -n {{namn}}",
+          "whenToUse": "Konsolapp",
+          "parameters": {
+            "namn": null
+          }
+        },
+        {
+          "template": "dotnet new list",
+          "whenToUse": "Se alla mallar"
+        }
+      ]
+    },
+    {
+      "title": "Lägga till projekt i en lösning",
+      "tags": ["sln", "solution"],
+      "commands": [
+        {
+          "template": "dotnet sln add {{projekt}}",
+          "parameters": {
+            "projekt": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till en projektreferens",
+      "tags": ["reference", "referens"],
+      "commands": [
+        {
+          "template": "dotnet add {{projekt}} reference {{annat_projekt}}",
+          "parameters": {
+            "projekt": null,
+            "annat_projekt": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till ett NuGet-paket",
+      "tags": ["nuget", "package", "paket"],
+      "commands": [
+        {
+          "template": "dotnet add package {{paket}}",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra och ladda om vid ändring",
+      "tags": ["run", "watch", "hot reload"],
+      "commands": [
+        {
+          "template": "dotnet watch --project {{projekt}}",
+          "parameters": {
+            "projekt": "."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra tester",
+      "tags": ["test", "xunit"],
+      "commands": [
+        {
+          "template": "dotnet test",
+          "whenToUse": "Alla"
+        },
+        {
+          "template": "dotnet test --filter \"FullyQualifiedName~{{namn}}\"",
+          "whenToUse": "Bara de som matchar ett namn",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en migration",
+      "tags": ["ef", "migration", "databas"],
+      "commands": [
+        {
+          "template": "dotnet ef migrations add {{namn}}",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera databasen",
+      "tags": ["ef", "update", "migration"],
+      "commands": [
+        {
+          "template": "dotnet ef database update",
+          "warning": "Tar migrationen bort en kolumn eller tabell försvinner innehållet. Läs migrationen först."
+        }
+      ]
+    },
+    {
+      "title": "Ångra en migration",
+      "tags": ["ef", "remove", "ångra"],
+      "commands": [
+        {
+          "template": "dotnet ef migrations remove",
+          "whenToUse": "Den har inte körts mot databasen än"
+        },
+        {
+          "template": "dotnet ef database update {{föregående_migration}}",
+          "whenToUse": "Den har redan körts",
+          "warning": "Kolumner och tabeller som migrationen lade till försvinner, med innehåll.",
+          "parameters": {
+            "föregående_migration": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Spara hemligheter utanför koden",
+      "tags": ["user-secrets", "lösenord", "connection string"],
+      "commands": [
+        {
+          "template": "dotnet user-secrets init",
+          "whenToUse": "En gång per projekt"
+        },
+        {
+          "template": "dotnet user-secrets set \"{{nyckel}}\" \"{{värde}}\"",
+          "whenToUse": "Lägg till ett värde",
+          "parameters": {
+            "nyckel": null,
+            "värde": null
+          }
+        }
+      ]
+    }
+  ]
+}

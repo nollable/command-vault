@@ -1,0 +1,131 @@
+{
+  "technology": {
+    "name": "SQL",
+    "color": "#0F766E"
+  },
+  "howTos": [
+    {
+      "title": "Hämta rader med villkor",
+      "tags": ["select", "where", "order by"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{tabell}} WHERE {{kolumn}} = '{{värde}}';",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "värde": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Slå ihop två tabeller",
+      "tags": ["join", "left join", "inner join"],
+      "commands": [
+        {
+          "template": "SELECT * FROM {{a}} INNER JOIN {{b}} ON {{a}}.{{nyckel}} = {{b}}.{{nyckel}};",
+          "whenToUse": "Bara rader som finns i båda",
+          "parameters": {
+            "a": null,
+            "b": null,
+            "nyckel": null
+          }
+        },
+        {
+          "template": "SELECT * FROM {{a}} LEFT JOIN {{b}} ON {{a}}.{{nyckel}} = {{b}}.{{nyckel}};",
+          "whenToUse": "Alla från första tabellen, även utan träff",
+          "parameters": {
+            "a": null,
+            "b": null,
+            "nyckel": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Räkna rader per grupp",
+      "tags": ["group by", "count", "having"],
+      "commands": [
+        {
+          "template": "SELECT {{kolumn}}, COUNT(*) FROM {{tabell}} GROUP BY {{kolumn}} ORDER BY COUNT(*) DESC;",
+          "parameters": {
+            "kolumn": null,
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta dubbletter",
+      "tags": ["duplicates", "having", "dubblett"],
+      "commands": [
+        {
+          "template": "SELECT {{kolumn}}, COUNT(*) FROM {{tabell}} GROUP BY {{kolumn}} HAVING COUNT(*) > 1;",
+          "parameters": {
+            "kolumn": null,
+            "tabell": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga till en rad",
+      "tags": ["insert"],
+      "commands": [
+        {
+          "template": "INSERT INTO {{tabell}} ({{kolumn}}) VALUES ('{{värde}}');",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "värde": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ändra rader",
+      "tags": ["update", "set"],
+      "commands": [
+        {
+          "template": "UPDATE {{tabell}} SET {{kolumn}} = '{{värde}}' WHERE {{id_kolumn}} = {{id}};",
+          "warning": "Utan WHERE ändras alla rader. Kör en SELECT med samma villkor först.",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null,
+            "värde": null,
+            "id_kolumn": "Id",
+            "id": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort rader",
+      "tags": ["delete", "radera"],
+      "commands": [
+        {
+          "template": "DELETE FROM {{tabell}} WHERE {{id_kolumn}} = {{id}};",
+          "warning": "Utan WHERE raderas allt i tabellen. Kör en SELECT med samma villkor först.",
+          "parameters": {
+            "tabell": null,
+            "id_kolumn": "Id",
+            "id": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett index",
+      "tags": ["index", "långsam", "prestanda"],
+      "commands": [
+        {
+          "template": "CREATE INDEX IX_{{tabell}}_{{kolumn}} ON {{tabell}} ({{kolumn}});",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
+        }
+      ]
+    }
+  ]
+}

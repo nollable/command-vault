@@ -1,0 +1,188 @@
+{
+  "technology": {
+    "name": "Docker",
+    "color": "#2496ED"
+  },
+  "howTos": [
+    {
+      "title": "Se vilka containrar som körs",
+      "tags": ["ps", "lista", "containrar"],
+      "commands": [
+        {
+          "template": "docker ps",
+          "whenToUse": "Bara de som körs"
+        },
+        {
+          "template": "docker ps -a",
+          "whenToUse": "Även stoppade"
+        },
+        {
+          "template": "docker ps --format \"table {{.Names}}\\t{{.Status}}\\t{{.Ports}}\"",
+          "whenToUse": "Kortare lista med namn, status och portar"
+        }
+      ]
+    },
+    {
+      "title": "Följ loggar för en container",
+      "tags": ["logg", "logs", "felsök"],
+      "commands": [
+        {
+          "template": "docker logs -f --tail {{rader}} {{container}}",
+          "whenToUse": "En container",
+          "parameters": {
+            "rader": "100",
+            "container": null
+          }
+        },
+        {
+          "template": "docker compose logs -f --tail {{rader}} {{tjänst}}",
+          "whenToUse": "En tjänst i Compose",
+          "parameters": {
+            "rader": "100",
+            "tjänst": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Öppna ett skal i en container",
+      "tags": ["exec", "shell", "bash", "gå in"],
+      "commands": [
+        {
+          "template": "docker exec -it {{container}} sh",
+          "whenToUse": "Fungerar i nästan alla images",
+          "parameters": {
+            "container": null
+          }
+        },
+        {
+          "template": "docker exec -it {{container}} bash",
+          "whenToUse": "När bash finns i imagen",
+          "parameters": {
+            "container": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Starta med Compose",
+      "tags": ["up", "starta", "compose"],
+      "commands": [
+        {
+          "template": "docker compose up -d",
+          "whenToUse": "Som vanligt"
+        },
+        {
+          "template": "docker compose up -d --build",
+          "whenToUse": "Du har ändrat koden"
+        }
+      ]
+    },
+    {
+      "title": "Stoppa Compose",
+      "tags": ["down", "stoppa", "compose"],
+      "commands": [
+        {
+          "template": "docker compose down",
+          "whenToUse": "Volymerna finns kvar"
+        },
+        {
+          "template": "docker compose down -v",
+          "whenToUse": "Du vill börja om från noll",
+          "warning": "Tar bort volymerna, alltså även databaser."
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera till senaste imagen",
+      "tags": ["pull", "uppdatera", "uppgradera"],
+      "commands": [
+        {
+          "template": "docker compose pull && docker compose up -d"
+        }
+      ]
+    },
+    {
+      "title": "Bygga en image",
+      "tags": ["build", "image", "dockerfile"],
+      "commands": [
+        {
+          "template": "docker build -t {{namn}}:{{tagg}} .",
+          "parameters": {
+            "namn": null,
+            "tagg": "latest"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se hur mycket plats Docker tar",
+      "tags": ["disk", "utrymme", "storlek"],
+      "commands": [
+        {
+          "template": "docker system df"
+        }
+      ]
+    },
+    {
+      "title": "Städa bort det som inte används",
+      "tags": ["prune", "städa", "disk full", "rensa"],
+      "commands": [
+        {
+          "template": "docker image prune",
+          "whenToUse": "Bara images utan namn"
+        },
+        {
+          "template": "docker system prune -a",
+          "whenToUse": "Disken är full",
+          "warning": "Tar bort alla stoppade containrar och alla images som inte används."
+        }
+      ]
+    },
+    {
+      "title": "Se inställningarna för en container",
+      "tags": ["inspect", "ip", "miljövariabler"],
+      "commands": [
+        {
+          "template": "docker inspect {{container}}",
+          "parameters": {
+            "container": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kopiera filer till eller från en container",
+      "tags": ["cp", "kopiera"],
+      "commands": [
+        {
+          "template": "docker cp {{container}}:{{fil}} {{mål}}",
+          "whenToUse": "Från containern till din dator",
+          "parameters": {
+            "container": null,
+            "fil": null,
+            "mål": "."
+          }
+        },
+        {
+          "template": "docker cp {{fil}} {{container}}:{{mål}}",
+          "whenToUse": "Från din dator till containern",
+          "parameters": {
+            "fil": null,
+            "container": null,
+            "mål": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vad containrar använder för resurser",
+      "tags": ["stats", "cpu", "minne", "ram"],
+      "commands": [
+        {
+          "template": "docker stats"
+        }
+      ]
+    }
+  ]
+}

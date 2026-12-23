@@ -1,0 +1,204 @@
+{
+  "technology": {
+    "name": "PowerShell",
+    "color": "#5391FE"
+  },
+  "howTos": [
+    {
+      "title": "Lista filer",
+      "tags": ["dir", "gci"],
+      "commands": [
+        {
+          "template": "Get-ChildItem -Force"
+        }
+      ]
+    },
+    {
+      "title": "Hitta en fil efter namn",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem -Path {{mapp}} -Recurse -Filter \"{{namn}}\"",
+          "parameters": {
+            "mapp": ".",
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Söka efter text i filer",
+      "tags": ["select-string"],
+      "commands": [
+        {
+          "template": "Get-ChildItem {{mapp}} -Recurse -File | Select-String \"{{text}}\"",
+          "parameters": {
+            "mapp": ".",
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en mapp med innehåll",
+      "tags": ["remove-item"],
+      "commands": [
+        {
+          "template": "Remove-Item {{mapp}} -Recurse -WhatIf",
+          "whenToUse": "Se vad som skulle tas bort, utan att göra det",
+          "parameters": {
+            "mapp": null
+          }
+        },
+        {
+          "template": "Remove-Item {{mapp}} -Recurse -Force",
+          "whenToUse": "När du är säker",
+          "warning": "Raderar direkt, det går inte via papperskorgen.",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Följ en loggfil",
+      "tags": ["get-content"],
+      "commands": [
+        {
+          "template": "Get-Content {{fil}} -Tail {{rader}} -Wait",
+          "parameters": {
+            "fil": null,
+            "rader": "100"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vad som använder en port",
+      "tags": ["netstat"],
+      "commands": [
+        {
+          "template": "Get-Process -Id (Get-NetTCPConnection -LocalPort {{port}} -State Listen).OwningProcess",
+          "parameters": {
+            "port": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta en process",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-Process -Name \"*{{namn}}*\"",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Stoppa en process",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Stop-Process -Id {{pid}}",
+          "parameters": {
+            "pid": null
+          }
+        },
+        {
+          "template": "Stop-Process -Id {{pid}} -Force",
+          "whenToUse": "Processen svarar inte",
+          "warning": "Processen hinner inte spara eller städa efter sig.",
+          "parameters": {
+            "pid": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se ledigt diskutrymme",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-PSDrive -PSProvider FileSystem"
+        }
+      ]
+    },
+    {
+      "title": "Packa och packa upp arkiv",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Compress-Archive -Path {{mapp}} -DestinationPath {{arkiv}}.zip",
+          "whenToUse": "Packa",
+          "parameters": {
+            "mapp": null,
+            "arkiv": null
+          }
+        },
+        {
+          "template": "Expand-Archive -Path {{arkiv}}.zip -DestinationPath {{mål}}",
+          "whenToUse": "Packa upp",
+          "parameters": {
+            "arkiv": null,
+            "mål": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sätta en miljövariabel",
+      "tags": [],
+      "commands": [
+        {
+          "template": "$env:{{namn}} = \"{{värde}}\"",
+          "whenToUse": "Gäller bara i det här fönstret",
+          "parameters": {
+            "namn": null,
+            "värde": null
+          }
+        },
+        {
+          "template": "[Environment]::SetEnvironmentVariable(\"{{namn}}\", \"{{värde}}\", \"User\")",
+          "whenToUse": "Permanent, gäller i nya fönster",
+          "parameters": {
+            "namn": null,
+            "värde": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hantera en tjänst",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-Service {{tjänst}}",
+          "whenToUse": "Se om den är igång",
+          "parameters": {
+            "tjänst": null
+          }
+        },
+        {
+          "template": "Restart-Service {{tjänst}}",
+          "whenToUse": "Starta om, kräver administratör",
+          "parameters": {
+            "tjänst": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Tillåta egna skript",
+      "tags": ["execution policy", "ps1", "körs inte"],
+      "commands": [
+        {
+          "template": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned",
+          "whenToUse": "När du får \"running scripts is disabled\""
+        }
+      ]
+    }
+  ]
+}

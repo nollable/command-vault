@@ -1,0 +1,84 @@
+{
+  "technology": {
+    "name": "npm och TypeScript",
+    "color": "#CB3837"
+  },
+  "howTos": [
+    {
+      "title": "Installera det projektet behöver",
+      "tags": ["install", "node_modules", "ci"],
+      "commands": [
+        {
+          "template": "npm install",
+          "whenToUse": "När du utvecklar"
+        },
+        {
+          "template": "npm ci",
+          "whenToUse": "I CI och Docker, följer package-lock exakt"
+        }
+      ]
+    },
+    {
+      "title": "Lägga till ett npm-paket",
+      "tags": ["install", "paket", "dev"],
+      "commands": [
+        {
+          "template": "npm install {{paket}}",
+          "whenToUse": "Behövs när appen körs",
+          "parameters": {
+            "paket": null
+          }
+        },
+        {
+          "template": "npm install -D {{paket}}",
+          "whenToUse": "Behövs bara när du utvecklar",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra ett skript i projektet",
+      "tags": ["run", "dev", "build"],
+      "commands": [
+        {
+          "template": "npm run {{skript}}",
+          "parameters": {
+            "skript": "dev"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa ett React-projekt",
+      "tags": ["vite", "react", "typescript"],
+      "commands": [
+        {
+          "template": "npm create vite@latest {{namn}} -- --template react-ts",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kontrollera typerna",
+      "tags": ["tsc", "typescript", "typfel"],
+      "commands": [
+        {
+          "template": "npx tsc --noEmit"
+        }
+      ]
+    },
+    {
+      "title": "Se vilka npm-paket som är gamla",
+      "tags": ["outdated", "uppdatera"],
+      "commands": [
+        {
+          "template": "npm outdated"
+        }
+      ]
+    }
+  ]
+}
