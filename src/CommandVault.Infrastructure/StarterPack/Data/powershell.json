@@ -199,6 +199,394 @@
           "whenToUse": "När du får \"running scripts is disabled\""
         }
       ]
+    },
+    {
+      "title": "Byta mapp",
+      "tags": ["set-location"],
+      "commands": [
+        {
+          "template": "Set-Location {{mapp}}",
+          "whenToUse": "Fungerar även som cd",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilken mapp du står i",
+      "tags": ["get-location"],
+      "commands": [
+        {
+          "template": "Get-Location"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en mapp",
+      "tags": ["new-item"],
+      "commands": [
+        {
+          "template": "New-Item -ItemType Directory {{mapp}}",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en tom fil",
+      "tags": ["new-item"],
+      "commands": [
+        {
+          "template": "New-Item -ItemType File {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kopiera en fil eller mapp",
+      "tags": ["copy-item"],
+      "commands": [
+        {
+          "template": "Copy-Item {{fil}} {{mål}}",
+          "whenToUse": "En fil",
+          "warning": "Skriver över målet utan att fråga.",
+          "parameters": {
+            "fil": null,
+            "mål": null
+          }
+        },
+        {
+          "template": "Copy-Item {{mapp}} {{mål}} -Recurse",
+          "whenToUse": "En mapp med innehåll",
+          "parameters": {
+            "mapp": null,
+            "mål": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Flytta eller byta namn",
+      "tags": ["move-item"],
+      "commands": [
+        {
+          "template": "Move-Item {{från}} {{till}}",
+          "parameters": {
+            "från": null,
+            "till": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en fil",
+      "tags": ["remove-item"],
+      "commands": [
+        {
+          "template": "Remove-Item {{fil}}",
+          "warning": "Raderar direkt, det går inte via papperskorgen.",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Visa innehållet i en fil",
+      "tags": ["get-content"],
+      "commands": [
+        {
+          "template": "Get-Content {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skriva text till en fil",
+      "tags": ["add-content", "set-content"],
+      "commands": [
+        {
+          "template": "Add-Content {{fil}} \"{{text}}\"",
+          "whenToUse": "Lägg till sist i filen",
+          "parameters": {
+            "fil": null,
+            "text": null
+          }
+        },
+        {
+          "template": "Set-Content {{fil}} \"{{text}}\"",
+          "whenToUse": "Ersätt hela innehållet",
+          "warning": "Allt som fanns i filen försvinner.",
+          "parameters": {
+            "fil": null,
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Räkna rader",
+      "tags": ["measure-object"],
+      "commands": [
+        {
+          "template": "(Get-Content {{fil}} | Measure-Object -Line).Lines",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Få hjälp om ett kommando",
+      "tags": ["get-help", "get-command"],
+      "commands": [
+        {
+          "template": "Get-Help {{kommando}} -Examples",
+          "whenToUse": "Med exempel",
+          "parameters": {
+            "kommando": null
+          }
+        },
+        {
+          "template": "Get-Command *{{text}}*",
+          "whenToUse": "Du minns bara en del av namnet",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Installera ett program",
+      "tags": ["winget"],
+      "commands": [
+        {
+          "template": "winget install {{paket}}",
+          "whenToUse": "Windows",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra ett skript",
+      "tags": ["ps1"],
+      "commands": [
+        {
+          "template": ".\\{{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Jämföra två filer",
+      "tags": ["compare-object"],
+      "commands": [
+        {
+          "template": "Compare-Object (Get-Content {{fil1}}) (Get-Content {{fil2}})",
+          "parameters": {
+            "fil1": null,
+            "fil2": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se miljövariabler",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem Env:"
+        }
+      ]
+    },
+    {
+      "title": "Se var ett program ligger",
+      "tags": ["get-command"],
+      "commands": [
+        {
+          "template": "(Get-Command {{program}}).Source",
+          "parameters": {
+            "program": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta stora filer",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem {{mapp}} -Recurse -File | Where-Object Length -gt {{storlek}}",
+          "parameters": {
+            "mapp": ".",
+            "storlek": "100MB"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta filer som ändrats nyligen",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ChildItem {{mapp}} -Recurse -File | Where-Object LastWriteTime -gt (Get-Date).AddDays(-{{dagar}})",
+          "parameters": {
+            "mapp": ".",
+            "dagar": "1"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vem du är inloggad som",
+      "tags": [],
+      "commands": [
+        {
+          "template": "whoami"
+        }
+      ]
+    },
+    {
+      "title": "Se systeminformation",
+      "tags": [],
+      "commands": [
+        {
+          "template": "Get-ComputerInfo -Property OsName, OsVersion, OsArchitecture"
+        }
+      ]
+    },
+    {
+      "title": "Se vilken PowerShell-version du har",
+      "tags": ["version", "psversion"],
+      "commands": [
+        {
+          "template": "$PSVersionTable.PSVersion"
+        }
+      ]
+    },
+    {
+      "title": "Filtrera och välja kolumner",
+      "tags": ["where", "select", "pipe", "where-object", "sort-object"],
+      "commands": [
+        {
+          "template": "Get-Process | Where-Object CPU -gt {{gräns}}",
+          "whenToUse": "Filtrera rader",
+          "parameters": {
+            "gräns": "100"
+          }
+        },
+        {
+          "template": "Get-Process | Select-Object Name, Id, CPU",
+          "whenToUse": "Välj kolumner"
+        },
+        {
+          "template": "Get-Process | Sort-Object CPU -Descending | Select-Object -First {{antal}}",
+          "whenToUse": "Sortera och ta de första",
+          "parameters": {
+            "antal": "10"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Köra något för varje rad",
+      "tags": ["foreach", "loop"],
+      "commands": [
+        {
+          "template": "Get-ChildItem | ForEach-Object { $_.Name }"
+        }
+      ]
+    },
+    {
+      "title": "Se vad ett objekt innehåller",
+      "tags": ["get-member", "egenskaper"],
+      "commands": [
+        {
+          "template": "{{kommando}} | Get-Member",
+          "parameters": {
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Spara som CSV eller JSON",
+      "tags": ["export", "csv", "json"],
+      "commands": [
+        {
+          "template": "{{kommando}} | Export-Csv {{fil}} -NoTypeInformation",
+          "whenToUse": "CSV",
+          "warning": "Skriver över filen om den redan finns.",
+          "parameters": {
+            "kommando": null,
+            "fil": null
+          }
+        },
+        {
+          "template": "{{kommando}} | ConvertTo-Json",
+          "whenToUse": "JSON på skärmen",
+          "parameters": {
+            "kommando": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Anropa ett API",
+      "tags": ["invoke-restmethod"],
+      "commands": [
+        {
+          "template": "Invoke-RestMethod {{url}}",
+          "whenToUse": "GET i PowerShell",
+          "parameters": {
+            "url": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Testa om en port är öppen",
+      "tags": ["test-netconnection"],
+      "commands": [
+        {
+          "template": "Test-NetConnection {{server}} -Port {{port}}",
+          "whenToUse": "Windows",
+          "parameters": {
+            "server": null,
+            "port": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera installerade program",
+      "tags": ["winget", "upgrade"],
+      "commands": [
+        {
+          "template": "winget upgrade --all",
+          "whenToUse": "Windows"
+        }
+      ]
+    },
+    {
+      "title": "Öppna mappen i Utforskaren",
+      "tags": ["explorer", "ii"],
+      "commands": [
+        {
+          "template": "explorer .",
+          "whenToUse": "Windows"
+        }
+      ]
     }
   ]
 }
