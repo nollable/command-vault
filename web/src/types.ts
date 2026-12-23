@@ -21,3 +21,18 @@ export type HowTo = {
   tags: string[]
   commands: Command[]
 }
+
+export type RecipeStep = {
+  order: number
+  text: string
+  command: Command | null
+}
+
+// Heter "Flöde" på sidan
+export type Recipe = {
+  id: number
+  title: string
+  description: string | null
+  tags: string[]
+  steps: RecipeStep[]
+}

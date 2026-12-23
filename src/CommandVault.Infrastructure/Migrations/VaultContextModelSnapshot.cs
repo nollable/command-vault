@@ -121,6 +121,9 @@ namespace CommandVault.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Description")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -136,7 +139,7 @@ namespace CommandVault.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CommandId")
+                    b.Property<int?>("CommandId")
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Order")
@@ -144,6 +147,10 @@ namespace CommandVault.Infrastructure.Migrations
 
                     b.Property<int>("RecipeId")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
 
                     b.HasKey("Id");
 
@@ -212,6 +219,21 @@ namespace CommandVault.Infrastructure.Migrations
                     b.ToTable("HowToTag");
                 });
 
+            modelBuilder.Entity("RecipeTag", b =>
+                {
+                    b.Property<int>("RecipesId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TagsId")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("RecipesId", "TagsId");
+
+                    b.HasIndex("TagsId");
+
+                    b.ToTable("RecipeTag");
+                });
+
             modelBuilder.Entity("CommandVault.Core.Entities.Command", b =>
                 {
                     b.HasOne("CommandVault.Core.Entities.HowTo", "HowTo")
@@ -258,8 +280,7 @@ namespace CommandVault.Infrastructure.Migrations
                     b.HasOne("CommandVault.Core.Entities.Command", "Command")
                         .WithMany()
                         .HasForeignKey("CommandId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                        .OnDelete(DeleteBehavior.Restrict);
 
                     b.HasOne("CommandVault.Core.Entities.Recipe", "Recipe")
                         .WithMany("Steps")
@@ -277,6 +298,21 @@ namespace CommandVault.Infrastructure.Migrations
                     b.HasOne("CommandVault.Core.Entities.HowTo", null)
                         .WithMany()
                         .HasForeignKey("HowTosId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CommandVault.Core.Entities.Tag", null)
+                        .WithMany()
+                        .HasForeignKey("TagsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("RecipeTag", b =>
+                {
+                    b.HasOne("CommandVault.Core.Entities.Recipe", null)
+                        .WithMany()
+                        .HasForeignKey("RecipesId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

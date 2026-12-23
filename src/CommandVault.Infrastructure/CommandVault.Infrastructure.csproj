@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <EmbeddedResource Include="StarterPack\Data\*.json" />
+    <EmbeddedResource Include="StarterPack\flows.json" />
   </ItemGroup>
 
 </Project>

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { copyText } from '../lib/clipboard'
-import { fillTemplate, findEmptyField, splitTemplate } from '../lib/template'
+import { fillTemplate, findEmptyField, splitTemplate, type FieldValues } from '../lib/template'
 import type { Command } from '../types'
 
 type CopyStatus = 'idle' | 'copied' | 'failed'
@@ -11,10 +11,14 @@ const BUTTON_TEXT: Record<CopyStatus, string> = {
   failed: 'Gick inte',
 }
 
-export function CommandRow({ command }: { command: Command }) {
-  const [values, setValues] = useState<Record<string, string>>(() =>
-    Object.fromEntries(command.parameters.map(p => [p.name, p.defaultValue ?? ''])),
-  )
+type Props = {
+  command: Command
+  // Värdena ägs av den som visar raden, så att flera steg i ett flöde kan dela på samma fält
+  values: FieldValues
+  onChange: (name: string, value: string) => void
+}
+
+export function CommandRow({ command, values, onChange }: Props) {
   const [status, setStatus] = useState<CopyStatus>('idle')
   const rowRef = useRef<HTMLFormElement>(null)
 
@@ -69,7 +73,7 @@ export function CommandRow({ command }: { command: Command }) {
                 autoComplete="off"
                 autoCapitalize="off"
                 spellCheck={false}
-                onChange={e => setValues({ ...values, [part.value]: e.target.value })}
+                onChange={e => onChange(part.value, e.target.value)}
               />
             ),
           )}

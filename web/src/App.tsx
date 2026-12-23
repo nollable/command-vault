@@ -1,45 +1,86 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { HowToCard } from './components/HowToCard'
+import { RecipeCard } from './components/RecipeCard'
 import { SearchBar } from './components/SearchBar'
 import { TechnologyFilter } from './components/TechnologyFilter'
-import { createSearch, filterByTechnology } from './lib/search'
-import type { HowTo, Technology } from './types'
+import {
+  createSearch,
+  filterByTechnology,
+  filterRecipesByTechnology,
+  HOW_TO_KEYS,
+  RECIPE_KEYS,
+} from './lib/search'
+import type { HowTo, Recipe, Technology } from './types'
+
+type Data = { howTos: HowTo[]; recipes: Recipe[] }
+type View = 'commands' | 'recipes'
+
+const EMPTY: Data = { howTos: [], recipes: [] }
+const MAX_HINTS = 2
 
 export function App() {
-  const [howTos, setHowTos] = useState<HowTo[] | null>(null)
+  const [data, setData] = useState<Data | null>(null)
   const [failed, setFailed] = useState(false)
   // ?q=docker i adressen fyller i sökningen, så att startsidan kan länka direkt till en sökning
   const [search, setSearch] = useState(() => new URLSearchParams(location.search).get('q') ?? '')
   const [technology, setTechnology] = useState<string | null>(null)
+  const [view, setView] = useState<View>('commands')
+  const [openRecipeId, setOpenRecipeId] = useState<number | null>(null)
   const resultsRef = useRef<HTMLElement>(null)
 
   // Hämtar allt en gång. Sedan sker sökningen här i webbläsaren.
   useEffect(() => {
-    fetch('/api/howtos')
-      .then(response => {
-        if (!response.ok) throw new Error(`API:et svarade ${response.status}`)
-        return response.json() as Promise<HowTo[]>
-      })
-      .then(setHowTos)
+    Promise.all([getJson<HowTo[]>('/api/howtos'), getJson<Recipe[]>('/api/recipes')])
+      .then(([howTos, recipes]) => setData({ howTos, recipes }))
       .catch(() => setFailed(true))
   }, [])
 
-  const technologies = useMemo(() => listTechnologies(howTos ?? []), [howTos])
-  const runSearch = useMemo(() => createSearch(howTos ?? []), [howTos])
-  const results = useMemo(
-    () => filterByTechnology(runSearch(search), technology),
-    [runSearch, search, technology],
+  const { howTos, recipes } = data ?? EMPTY
+  const technologies = useMemo(() => listTechnologies(howTos), [howTos])
+  const searchHowTos = useMemo(() => createSearch(howTos, HOW_TO_KEYS), [howTos])
+  const searchRecipes = useMemo(() => createSearch(recipes, RECIPE_KEYS), [recipes])
+
+  const foundHowTos = useMemo(
+    () => filterByTechnology(searchHowTos(search), technology),
+    [searchHowTos, search, technology],
   )
+  const foundRecipes = useMemo(
+    () => filterRecipesByTechnology(searchRecipes(search), technology),
+    [searchRecipes, search, technology],
+  )
+
+  const isEmpty = data !== null && (view === 'commands' ? foundHowTos : foundRecipes).length === 0
+  // Tipsa bara om flöden när man har sökt på något
+  const hints = view === 'commands' && search.trim() !== '' ? foundRecipes.slice(0, MAX_HINTS) : []
+
+  function openRecipe(id: number) {
+    setView('recipes')
+    setOpenRecipeId(id)
+  }
+
+  function submitSearch() {
+    if (view === 'recipes') {
+      if (foundRecipes.length > 0) setOpenRecipeId(foundRecipes[0].id)
+      return
+    }
+    // Enter i sökfältet gör samma sak som att klicka på första träffens knapp
+    resultsRef.current?.querySelector<HTMLButtonElement>('.copy-button')?.click()
+  }
 
   return (
     <main>
       <h1>Command Vault</h1>
-      <SearchBar
-        search={search}
-        setSearch={setSearch}
-        // Enter i sökfältet gör samma sak som att klicka på första träffens knapp
-        onSubmit={() => resultsRef.current?.querySelector<HTMLButtonElement>('.copy-button')?.click()}
-      />
+      <SearchBar search={search} setSearch={setSearch} onSubmit={submitSearch} />
+
+      <div className="views" role="group" aria-label="Visa">
+        <button type="button" aria-pressed={view === 'commands'} onClick={() => setView('commands')}>
+          Kommandon
+        </button>
+        <button type="button" aria-pressed={view === 'recipes'} onClick={() => setView('recipes')}>
+          Flöden
+        </button>
+      </div>
+
       <TechnologyFilter technologies={technologies} selected={technology} onSelect={setTechnology} />
 
       {failed && (
@@ -47,18 +88,40 @@ export function App() {
           Kunde inte hämta kommandona. Kontrollera att API:et är igång och ladda om sidan.
         </p>
       )}
-      {!failed && howTos === null && <p className="message">Hämtar kommandon …</p>}
-      {howTos !== null && results.length === 0 && (
-        <p className="message">Inga träffar. Prova ett annat ord eller ta bort filtret.</p>
+      {!failed && data === null && <p className="message">Hämtar kommandon …</p>}
+
+      {hints.length > 0 && (
+        <div className="hints">
+          {hints.map(recipe => (
+            <button key={recipe.id} type="button" onClick={() => openRecipe(recipe.id)}>
+              Flöde: {recipe.title} →
+            </button>
+          ))}
+        </div>
       )}
 
+      {isEmpty && <p className="message">Inga träffar. Prova ett annat ord eller ta bort filtret.</p>}
+
       <section ref={resultsRef} aria-label="Resultat">
-        {results.map(howTo => (
-          <HowToCard key={howTo.id} howTo={howTo} />
-        ))}
+        {view === 'commands'
+          ? foundHowTos.map(howTo => <HowToCard key={howTo.id} howTo={howTo} />)
+          : foundRecipes.map(recipe => (
+              <RecipeCard
+                key={recipe.id}
+                recipe={recipe}
+                open={recipe.id === openRecipeId}
+                onToggle={() => setOpenRecipeId(recipe.id === openRecipeId ? null : recipe.id)}
+              />
+            ))}
       </section>
     </main>
   )
+}
+
+async function getJson<T>(url: string): Promise<T> {
+  const response = await fetch(url)
+  if (!response.ok) throw new Error(`${url} svarade ${response.status}`)
+  return response.json() as Promise<T>
 }
 
 function listTechnologies(howTos: HowTo[]): Technology[] {
