@@ -30,6 +30,10 @@ public static partial class CommandTemplate
         var unused = names.Except(placeholders)
             .Select(n => $"Parametern '{n}' används inte i mallen.");
 
-        return missing.Concat(unused).ToList();
+        var duplicates = names.GroupBy(n => n)
+            .Where(g => g.Count() > 1)
+            .Select(g => $"Parametern '{g.Key}' finns flera gånger.");
+
+        return missing.Concat(unused).Concat(duplicates).ToList();
     }
 }

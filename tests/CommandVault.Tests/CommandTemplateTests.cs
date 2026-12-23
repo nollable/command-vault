@@ -45,6 +45,14 @@ public class CommandTemplateTests
         Assert.Contains("'branch'", Assert.Single(errors));
     }
 
+    [Fact]
+    public void Validate_SameParameterTwice_ReturnsError()
+    {
+        var errors = CommandTemplate.Validate("docker logs {{container}}", ["container", "container"]);
+
+        Assert.Contains("'container'", Assert.Single(errors));
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("   ")]
