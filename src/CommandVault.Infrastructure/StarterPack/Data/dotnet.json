@@ -111,7 +111,8 @@
       "tags": ["ef", "update", "migration"],
       "commands": [
         {
-          "template": "dotnet ef database update"
+          "template": "dotnet ef database update",
+          "warning": "Tar migrationen bort en kolumn eller tabell försvinner innehållet. Läs migrationen först."
         }
       ]
     },

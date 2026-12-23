@@ -50,6 +50,7 @@
         {
           "template": "scp -r {{mapp}} {{användare}}@{{server}}:{{mål}}",
           "whenToUse": "Enstaka gång",
+          "warning": "Skriver över filer med samma namn på servern utan att fråga.",
           "parameters": {
             "mapp": null,
             "användare": null,
