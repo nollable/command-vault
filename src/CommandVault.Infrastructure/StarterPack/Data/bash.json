@@ -1,0 +1,247 @@
+{
+  "technology": {
+    "name": "Bash",
+    "color": "#4EAA25"
+  },
+  "howTos": [
+    {
+      "title": "Lista filer",
+      "tags": ["ls", "filer", "mapp", "dolda"],
+      "commands": [
+        {
+          "template": "ls -la"
+        }
+      ]
+    },
+    {
+      "title": "Hitta en fil efter namn",
+      "tags": ["find", "sök fil", "leta"],
+      "commands": [
+        {
+          "template": "find {{mapp}} -name \"{{namn}}\"",
+          "parameters": {
+            "mapp": ".",
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Söka efter text i filer",
+      "tags": ["grep", "sök", "text", "innehåll"],
+      "commands": [
+        {
+          "template": "grep -rn \"{{text}}\" {{mapp}}",
+          "parameters": {
+            "text": null,
+            "mapp": "."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en mapp med innehåll",
+      "tags": ["rm", "radera", "delete"],
+      "commands": [
+        {
+          "template": "rm -r {{mapp}}",
+          "whenToUse": "Frågar bara om skrivskyddade filer",
+          "warning": "Raderar direkt, det finns ingen papperskorg.",
+          "parameters": {
+            "mapp": null
+          }
+        },
+        {
+          "template": "rm -rf {{mapp}}",
+          "whenToUse": "När rm -r frågar om för många filer",
+          "warning": "Raderar allt utan att fråga. Kontrollera sökvägen en extra gång.",
+          "parameters": {
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Följ en loggfil",
+      "tags": ["tail", "logg", "live"],
+      "commands": [
+        {
+          "template": "tail -n {{rader}} -f {{fil}}",
+          "parameters": {
+            "rader": "100",
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vad som använder en port",
+      "tags": ["port", "upptagen", "lyssnar", "ss"],
+      "commands": [
+        {
+          "template": "sudo ss -tlnp \"sport = :{{port}}\"",
+          "parameters": {
+            "port": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hitta en process",
+      "tags": ["process", "ps", "pid"],
+      "commands": [
+        {
+          "template": "ps aux | grep \"{{namn}}\"",
+          "parameters": {
+            "namn": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Stoppa en process",
+      "tags": ["kill", "döda", "stoppa", "process"],
+      "commands": [
+        {
+          "template": "kill {{pid}}",
+          "whenToUse": "Testa alltid den här först",
+          "parameters": {
+            "pid": null
+          }
+        },
+        {
+          "template": "kill -9 {{pid}}",
+          "whenToUse": "Processen svarar inte",
+          "warning": "Processen hinner inte spara eller städa efter sig.",
+          "parameters": {
+            "pid": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Göra ett skript körbart",
+      "tags": ["chmod", "rättigheter", "permission denied"],
+      "commands": [
+        {
+          "template": "chmod +x {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Byta ägare på filer",
+      "tags": ["chown", "ägare", "rättigheter"],
+      "commands": [
+        {
+          "template": "sudo chown -R {{användare}}:{{grupp}} {{mapp}}",
+          "warning": "Gäller allt i mappen. Fel mapp kan göra att systemet slutar fungera.",
+          "parameters": {
+            "användare": null,
+            "grupp": null,
+            "mapp": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se ledigt diskutrymme",
+      "tags": ["df", "disk", "full", "utrymme"],
+      "commands": [
+        {
+          "template": "df -h",
+          "whenToUse": "Hela disken"
+        },
+        {
+          "template": "du -h --max-depth=1 {{mapp}} | sort -h",
+          "whenToUse": "Vad som tar plats i en mapp",
+          "parameters": {
+            "mapp": "."
+          }
+        }
+      ]
+    },
+    {
+      "title": "Packa och packa upp arkiv",
+      "tags": ["tar", "zip", "gz", "komprimera"],
+      "commands": [
+        {
+          "template": "tar -czf {{arkiv}}.tar.gz {{mapp}}",
+          "whenToUse": "Packa",
+          "parameters": {
+            "arkiv": null,
+            "mapp": null
+          }
+        },
+        {
+          "template": "tar -xzf {{arkiv}}.tar.gz",
+          "whenToUse": "Packa upp",
+          "parameters": {
+            "arkiv": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Sätta en miljövariabel",
+      "tags": ["env", "export", "variabel"],
+      "commands": [
+        {
+          "template": "export {{namn}}=\"{{värde}}\"",
+          "whenToUse": "Gäller bara i det här fönstret",
+          "parameters": {
+            "namn": null,
+            "värde": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hantera en tjänst",
+      "tags": ["systemctl", "service", "starta om", "journalctl", "logg"],
+      "commands": [
+        {
+          "template": "systemctl status {{tjänst}}",
+          "whenToUse": "Se om den är igång",
+          "parameters": {
+            "tjänst": null
+          }
+        },
+        {
+          "template": "sudo systemctl restart {{tjänst}}",
+          "whenToUse": "Starta om",
+          "parameters": {
+            "tjänst": null
+          }
+        },
+        {
+          "template": "sudo systemctl enable --now {{tjänst}}",
+          "whenToUse": "Starta nu och vid varje omstart",
+          "parameters": {
+            "tjänst": null
+          }
+        },
+        {
+          "template": "journalctl -u {{tjänst}} -n {{rader}} -f",
+          "whenToUse": "Följ loggen",
+          "parameters": {
+            "tjänst": null,
+            "rader": "100"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera systemet",
+      "tags": ["apt", "uppgradera", "paket"],
+      "commands": [
+        {
+          "template": "sudo apt update && sudo apt upgrade",
+          "whenToUse": "Debian, Ubuntu och Raspberry Pi OS"
+        }
+      ]
+    }
+  ]
+}

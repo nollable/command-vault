@@ -8,4 +8,8 @@
     <ProjectReference Include="..\CommandVault.Core\CommandVault.Core.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <EmbeddedResource Include="StarterPack\Data\*.json" />
+  </ItemGroup>
+
 </Project>

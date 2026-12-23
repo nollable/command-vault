@@ -1,0 +1,217 @@
+{
+  "technology": {
+    "name": "Git",
+    "color": "#F05032"
+  },
+  "howTos": [
+    {
+      "title": "Se vad som har ändrats",
+      "tags": ["status", "ändringar", "changes", "diff"],
+      "commands": [
+        {
+          "template": "git status -sb",
+          "whenToUse": "Vilka filer det gäller"
+        },
+        {
+          "template": "git diff",
+          "whenToUse": "Rad för rad, det som inte är stageat"
+        },
+        {
+          "template": "git diff --staged",
+          "whenToUse": "Rad för rad, det som kommer med i nästa commit"
+        }
+      ]
+    },
+    {
+      "title": "Ångra senaste commit",
+      "tags": ["ångra", "undo", "fel commit", "reset", "revert"],
+      "commands": [
+        {
+          "template": "git reset --soft HEAD~1",
+          "whenToUse": "Inte pushad än. Ändringarna ligger kvar."
+        },
+        {
+          "template": "git revert {{commit}}",
+          "whenToUse": "Redan pushad. Skapar en ny commit som tar bort ändringen.",
+          "parameters": {
+            "commit": "HEAD"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ändra senaste commit-meddelandet",
+      "tags": ["amend", "fel meddelande", "skriva om"],
+      "commands": [
+        {
+          "template": "git commit --amend -m \"{{meddelande}}\"",
+          "whenToUse": "Bara om commiten inte är pushad",
+          "parameters": {
+            "meddelande": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Kasta ändringar i en fil",
+      "tags": ["ångra", "restore", "återställ"],
+      "commands": [
+        {
+          "template": "git restore {{fil}}",
+          "warning": "Ändringar som inte är committade försvinner och går inte att få tillbaka.",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en fil från staging",
+      "tags": ["unstage", "ångra add"],
+      "commands": [
+        {
+          "template": "git restore --staged {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa och byta branch",
+      "tags": ["branch", "gren", "switch", "checkout"],
+      "commands": [
+        {
+          "template": "git switch -c {{branch}}",
+          "whenToUse": "Ny branch",
+          "parameters": {
+            "branch": null
+          }
+        },
+        {
+          "template": "git switch {{branch}}",
+          "whenToUse": "Branchen finns redan",
+          "parameters": {
+            "branch": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en branch",
+      "tags": ["delete", "radera", "gren", "städa"],
+      "commands": [
+        {
+          "template": "git branch -d {{branch}}",
+          "whenToUse": "Den är ihopslagen",
+          "parameters": {
+            "branch": null
+          }
+        },
+        {
+          "template": "git branch -D {{branch}}",
+          "whenToUse": "Den är inte ihopslagen och ska slängas",
+          "warning": "Commits som bara finns på branchen blir svåra att hitta igen.",
+          "parameters": {
+            "branch": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Lägga undan ändringar tillfälligt",
+      "tags": ["stash", "spara undan", "byta branch"],
+      "commands": [
+        {
+          "template": "git stash push -u -m \"{{beskrivning}}\"",
+          "whenToUse": "Lägg undan, även nya filer",
+          "parameters": {
+            "beskrivning": null
+          }
+        },
+        {
+          "template": "git stash pop",
+          "whenToUse": "Ta tillbaka det senaste"
+        }
+      ]
+    },
+    {
+      "title": "Se historiken",
+      "tags": ["log", "historik", "commits", "graf"],
+      "commands": [
+        {
+          "template": "git log --oneline --graph --all",
+          "whenToUse": "Översikt över alla branches"
+        },
+        {
+          "template": "git log -p -- {{fil}}",
+          "whenToUse": "Allt som har hänt med en fil",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vem som ändrade en rad",
+      "tags": ["blame", "vem", "rad"],
+      "commands": [
+        {
+          "template": "git blame {{fil}}",
+          "parameters": {
+            "fil": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Uppdatera din branch med main",
+      "tags": ["rebase", "merge", "synka", "main"],
+      "commands": [
+        {
+          "template": "git fetch origin && git merge origin/{{huvudbranch}}",
+          "whenToUse": "Andra använder också branchen",
+          "parameters": {
+            "huvudbranch": "main"
+          }
+        },
+        {
+          "template": "git fetch origin && git rebase origin/{{huvudbranch}}",
+          "whenToUse": "Bara du använder branchen",
+          "warning": "Skriver om historiken, så du behöver pusha med --force-with-lease efteråt.",
+          "parameters": {
+            "huvudbranch": "main"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Pusha en ny branch",
+      "tags": ["push", "upstream", "första gången"],
+      "commands": [
+        {
+          "template": "git push -u origin HEAD"
+        }
+      ]
+    },
+    {
+      "title": "Pusha efter rebase",
+      "tags": ["force", "tvinga", "push"],
+      "commands": [
+        {
+          "template": "git push --force-with-lease",
+          "warning": "Skriver över branchen på servern. Använd aldrig på main."
+        }
+      ]
+    },
+    {
+      "title": "Hitta en försvunnen commit",
+      "tags": ["reflog", "försvunnen", "rädda", "återställ"],
+      "commands": [
+        {
+          "template": "git reflog"
+        }
+      ]
+    }
+  ]
+}

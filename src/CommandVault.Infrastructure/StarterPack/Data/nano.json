@@ -1,0 +1,67 @@
+{
+  "technology": {
+    "name": "nano",
+    "color": "#8B5CF6"
+  },
+  "howTos": [
+    {
+      "title": "Spara i nano",
+      "tags": ["save", "ctrl o"],
+      "commands": [
+        {
+          "template": "Ctrl+O, Enter"
+        }
+      ]
+    },
+    {
+      "title": "Avsluta nano",
+      "tags": ["exit", "stäng", "ctrl x"],
+      "commands": [
+        {
+          "template": "Ctrl+X"
+        }
+      ]
+    },
+    {
+      "title": "Söka i nano",
+      "tags": ["sök", "find", "hitta"],
+      "commands": [
+        {
+          "template": "Ctrl+W"
+        }
+      ]
+    },
+    {
+      "title": "Gå till en rad i nano",
+      "tags": ["rad", "radnummer"],
+      "commands": [
+        {
+          "template": "Ctrl+_"
+        }
+      ]
+    },
+    {
+      "title": "Klippa ut och klistra in i nano",
+      "tags": ["cut", "paste", "rad"],
+      "commands": [
+        {
+          "template": "Ctrl+K",
+          "whenToUse": "Klipp ut hela raden"
+        },
+        {
+          "template": "Ctrl+U",
+          "whenToUse": "Klistra in"
+        }
+      ]
+    },
+    {
+      "title": "Ångra i nano",
+      "tags": ["undo"],
+      "commands": [
+        {
+          "template": "Alt+U"
+        }
+      ]
+    }
+  ]
+}

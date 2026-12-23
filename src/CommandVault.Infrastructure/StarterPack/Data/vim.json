@@ -1,0 +1,74 @@
+{
+  "technology": {
+    "name": "Vim",
+    "color": "#019733"
+  },
+  "howTos": [
+    {
+      "title": "Avsluta vim",
+      "tags": ["exit", "quit", "fast"],
+      "commands": [
+        {
+          "template": ":wq",
+          "whenToUse": "Spara och avsluta"
+        },
+        {
+          "template": ":q!",
+          "whenToUse": "Avsluta utan att spara",
+          "warning": "Ändringar du inte har sparat försvinner."
+        }
+      ]
+    },
+    {
+      "title": "Börja skriva i vim",
+      "tags": ["insert", "redigera"],
+      "commands": [
+        {
+          "template": "i",
+          "whenToUse": "Tryck Esc när du är klar"
+        }
+      ]
+    },
+    {
+      "title": "Söka i vim",
+      "tags": ["sök", "find"],
+      "commands": [
+        {
+          "template": "/{{text}}",
+          "whenToUse": "n går till nästa träff",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ersätta text i vim",
+      "tags": ["replace", "byt ut"],
+      "commands": [
+        {
+          "template": ":%s/{{gammal}}/{{ny}}/gc",
+          "whenToUse": "Frågar för varje träff",
+          "parameters": {
+            "gammal": null,
+            "ny": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort och ångra i vim",
+      "tags": ["delete", "undo", "rad"],
+      "commands": [
+        {
+          "template": "dd",
+          "whenToUse": "Tar bort raden"
+        },
+        {
+          "template": "u",
+          "whenToUse": "Ångrar"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "technology": {
+    "name": "Java och Maven",
+    "color": "#E76F00"
+  },
+  "howTos": [
+    {
+      "title": "Bygga ett Maven-projekt",
+      "tags": ["mvn", "build", "jar", "package"],
+      "commands": [
+        {
+          "template": "mvn clean package",
+          "whenToUse": "Med tester"
+        },
+        {
+          "template": "mvn clean package -DskipTests",
+          "whenToUse": "Snabbt, utan tester"
+        }
+      ]
+    },
+    {
+      "title": "Köra Maven-tester",
+      "tags": ["mvn", "test", "junit"],
+      "commands": [
+        {
+          "template": "mvn test",
+          "whenToUse": "Alla"
+        },
+        {
+          "template": "mvn test -Dtest={{klass}}",
+          "whenToUse": "En testklass",
+          "parameters": {
+            "klass": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Starta en Spring Boot-app",
+      "tags": ["spring", "run", "profil", "jar"],
+      "commands": [
+        {
+          "template": "mvn spring-boot:run -Dspring-boot.run.profiles={{profil}}",
+          "whenToUse": "När du utvecklar",
+          "parameters": {
+            "profil": "dev"
+          }
+        },
+        {
+          "template": "java -jar {{fil}} --spring.profiles.active={{profil}}",
+          "whenToUse": "En färdig jar-fil",
+          "parameters": {
+            "fil": null,
+            "profil": "prod"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se varifrån ett beroende kommer",
+      "tags": ["dependency", "tree", "konflikt"],
+      "commands": [
+        {
+          "template": "mvn dependency:tree"
+        }
+      ]
+    }
+  ]
+}
