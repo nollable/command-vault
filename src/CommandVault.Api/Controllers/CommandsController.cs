@@ -58,6 +58,10 @@ public class CommandsController(VaultContext context) : ControllerBase
         if (!command.IsOwn)
             return Problem("Kommandot hör till startpaketet och kan inte tas bort.", statusCode: StatusCodes.Status409Conflict);
 
+        // Lägger startpaketet till ett flöde med ett kommando som du redan hade används ditt
+        if (await context.Recipes.AnyAsync(r => r.Steps.Any(s => s.CommandId == id), cancellationToken))
+            return Problem("Kommandot används i ett flöde och kan inte tas bort.", statusCode: StatusCodes.Status409Conflict);
+
         // Lämna inte kvar en tom uppgift eller en teknik som inget använder
         if (command.HowTo.Commands.Count == 1)
             context.HowTos.Remove(command.HowTo);

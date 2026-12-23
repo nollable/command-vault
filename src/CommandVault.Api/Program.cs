@@ -22,7 +22,7 @@ using (var scope = app.Services.CreateScope())
     await scope.ServiceProvider.GetRequiredService<VaultContext>().Database.MigrateAsync();
 
     if (app.Configuration.GetValue("StarterPack:Enabled", defaultValue: true))
-        await scope.ServiceProvider.GetRequiredService<StarterPackLoader>().LoadIfEmptyAsync();
+        await scope.ServiceProvider.GetRequiredService<StarterPackLoader>().SyncAsync();
 }
 
 app.UseExceptionHandler();

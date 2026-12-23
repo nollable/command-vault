@@ -13,17 +13,108 @@ public class StarterPackLoader(VaultContext context)
         RespectRequiredConstructorParameters = true
     };
 
-    // Läser bara in paketet i en tom databas, så att dina egna ändringar aldrig skrivs över
-    public async Task LoadIfEmptyAsync(CancellationToken cancellationToken = default)
-    {
-        if (await context.HowTos.AnyAsync(cancellationToken) || await context.Technologies.AnyAsync(cancellationToken))
-            return;
+    // Körs varje gång API:et startar. Gör databasen lik paketet, men rör inte kommandon du har lagt in själv.
+    public Task SyncAsync(CancellationToken cancellationToken = default)
+        => SyncAsync(ReadFiles(), ReadFlows(), cancellationToken);
 
-        var howTos = BuildHowTos(ReadFiles());
-        context.HowTos.AddRange(howTos);
-        context.Recipes.AddRange(BuildRecipes(ReadFlows(), howTos));
+    public async Task SyncAsync(
+        IEnumerable<StarterFile> files, IEnumerable<StarterFlow> flows, CancellationToken cancellationToken = default)
+    {
+        var wantedHowTos = BuildHowTos(files);
+
+        var howTos = await context.HowTos
+            .Include(h => h.Tags)
+            .Include(h => h.Commands).ThenInclude(c => c.Parameters)
+            .AsSplitQuery()
+            .ToListAsync(cancellationToken);
+        var technologies = await context.Technologies.ToListAsync(cancellationToken);
+        var tags = await context.Tags.ToListAsync(cancellationToken);
+        var commands = howTos.SelectMany(h => h.Commands).ToDictionary(c => (c.Technology, c.Template));
+        var outdated = commands.Values.Where(c => !c.IsOwn).ToHashSet();
+
+        // Allt eller inget: går något fel ligger databasen kvar som den var
+        await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+
+        foreach (var wantedHowTo in wantedHowTos)
+        {
+            var howTo = howTos.Find(h => SameName(h.Title, wantedHowTo.Title));
+            if (howTo is null)
+            {
+                howTo = new HowTo { Title = wantedHowTo.Title };
+                howTos.Add(howTo);
+                context.HowTos.Add(howTo);
+            }
+
+            foreach (var tag in wantedHowTo.Tags.Select(t => FindOrAddTag(t.Name)).Except(howTo.Tags).ToList())
+                howTo.Tags.Add(tag);
+
+            foreach (var wanted in wantedHowTo.Commands)
+            {
+                var technology = FindOrAddTechnology(wanted.Technology);
+                if (!commands.TryGetValue((technology, wanted.Template), out var command))
+                {
+                    wanted.Technology = technology;
+                    howTo.Commands.Add(wanted);
+                    commands[(technology, wanted.Template)] = wanted;
+                }
+                else if (!command.IsOwn)
+                {
+                    Update(command, wanted, howTo);
+                    outdated.Remove(command);
+                }
+            }
+        }
+
+        // Flödena kommer alltid från paketet, så de byts ut helt
+        context.Recipes.RemoveRange(await context.Recipes.Include(r => r.Steps).ToListAsync(cancellationToken));
+        foreach (var recipe in BuildRecipes(flows, commands.Values.Except(outdated)))
+        {
+            recipe.Tags = recipe.Tags.Select(t => FindOrAddTag(t.Name)).Distinct().ToList();
+            context.Recipes.Add(recipe);
+        }
+
+        context.Commands.RemoveRange(outdated);
         await context.SaveChangesAsync(cancellationToken);
+
+        // Städa bort uppgifter och tekniker som blev tomma
+        await context.HowTos.Where(h => !h.Commands.Any() && !h.Notes.Any()).ExecuteDeleteAsync(cancellationToken);
+        await context.Technologies.Where(t => !t.Commands.Any()).ExecuteDeleteAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        Tag FindOrAddTag(string name)
+        {
+            var tag = tags.Find(t => SameName(t.Name, name));
+            if (tag is null)
+                tags.Add(tag = new Tag { Name = name });
+            return tag;
+        }
+
+        Technology FindOrAddTechnology(Technology wanted)
+        {
+            var technology = technologies.Find(t => SameName(t.Name, wanted.Name));
+            if (technology is null)
+                technologies.Add(technology = new Technology());
+
+            technology.Name = wanted.Name;
+            technology.Color = wanted.Color;
+            technology.Icon = wanted.Icon;
+            return technology;
+        }
     }
+
+    // Id och CopyCount ändras inte, eftersom det fortfarande är samma kommando
+    private static void Update(Command command, Command wanted, HowTo howTo)
+    {
+        command.HowTo = howTo;
+        command.WhenToUse = wanted.WhenToUse;
+        command.Warning = wanted.Warning;
+
+        // Mallen är densamma, alltså är fälten också det. Bara förvalen kan ha ändrats.
+        foreach (var parameter in command.Parameters)
+            parameter.DefaultValue = wanted.Parameters.Single(p => p.Name == parameter.Name).DefaultValue;
+    }
+
+    private static bool SameName(string a, string b) => a.Equals(b, StringComparison.OrdinalIgnoreCase);
 
     public static IReadOnlyList<HowTo> BuildHowTos(IEnumerable<StarterFile> files)
     {
@@ -62,19 +153,15 @@ public class StarterPackLoader(VaultContext context)
         return howTos.Values.ToList();
     }
 
-    public static IReadOnlyList<Recipe> BuildRecipes(IEnumerable<StarterFlow> flows, IReadOnlyList<HowTo> howTos)
+    public static IReadOnlyList<Recipe> BuildRecipes(IEnumerable<StarterFlow> flows, IEnumerable<Command> commands)
     {
-        var commands = howTos.SelectMany(h => h.Commands).ToDictionary(c => (c.Technology.Name, c.Template));
-
-        // Taggar som redan finns återanvänds, eftersom ett taggnamn bara får finnas en gång i databasen
-        var tags = howTos.SelectMany(h => h.Tags).Distinct()
-            .ToDictionary(t => t.Name, StringComparer.OrdinalIgnoreCase);
+        var commandsByName = commands.ToDictionary(c => (c.Technology.Name, c.Template));
 
         return flows.Select(flow => new Recipe
         {
             Title = flow.Title,
             Description = flow.Description,
-            Tags = flow.Tags.Select(GetTag).Distinct().ToList(),
+            Tags = flow.Tags.Select(name => new Tag { Name = name }).ToList(),
             Steps = flow.Steps.Select((step, index) => new RecipeStep
             {
                 Order = index + 1,
@@ -83,15 +170,8 @@ public class StarterPackLoader(VaultContext context)
             }).ToList()
         }).ToList();
 
-        Tag GetTag(string name)
-        {
-            if (!tags.TryGetValue(name, out var tag))
-                tags[name] = tag = new Tag { Name = name };
-            return tag;
-        }
-
         Command FindCommand(StarterCommandReference reference, string title)
-            => commands.TryGetValue((reference.Technology, reference.Template), out var command)
+            => commandsByName.TryGetValue((reference.Technology, reference.Template), out var command)
                 ? command
                 : throw new InvalidOperationException(
                     $"Fel i flödet \"{title}\": {reference.Technology} har inget kommando \"{reference.Template}\".");
