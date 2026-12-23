@@ -9,6 +9,7 @@ export function command(technology: string, template: string, extra: Partial<Com
     template,
     whenToUse: null,
     warning: null,
+    isOwn: false,
     copyCount: 0,
     parameters: [],
     ...extra,

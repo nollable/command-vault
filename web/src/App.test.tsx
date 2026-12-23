@@ -103,3 +103,25 @@ test('stegen i ett flöde delar på fält med samma namn', async () => {
 
   expect(second.value).toBe('api')
 })
+
+test('egna kommandon går att ta bort, men först efter en extra fråga', async () => {
+  let saved = [howTo('Lista poddar', [], [command('Kubernetes', 'kubectl get pods', { id: 77, isOwn: true })]), ...howTos]
+  const fetchMock = vi.fn(async (url: string, options?: RequestInit) => {
+    if (options?.method === 'DELETE') {
+      saved = howTos
+      return new Response(null, { status: 204 })
+    }
+    return Response.json(url === '/api/recipes' ? recipes : saved)
+  })
+  vi.stubGlobal('fetch', fetchMock)
+  const user = userEvent.setup()
+  render(<App />)
+
+  // Bara det egna kommandot har en knapp
+  await user.click(await screen.findByRole('button', { name: 'Ta bort' }))
+  expect(fetchMock).not.toHaveBeenCalledWith('/api/commands/77', expect.anything())
+
+  await user.click(screen.getByRole('button', { name: 'Ja, ta bort' }))
+  expect(fetchMock).toHaveBeenCalledWith('/api/commands/77', { method: 'DELETE' })
+  await vi.waitFor(() => expect(screen.queryByText('Lista poddar')).toBeNull())
+})

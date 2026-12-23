@@ -26,6 +26,7 @@ public class HowTosController(VaultContext context) : ControllerBase
                     c.Template,
                     c.WhenToUse,
                     c.Warning,
+                    c.IsOwn,
                     c.CopyCount,
                     c.Parameters.Select(p => new ParameterDto(p.Name, p.DefaultValue)).ToList()
                 )).ToList()))

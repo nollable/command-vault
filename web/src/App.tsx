@@ -1,9 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { AddCommand } from './components/AddCommand'
 import { HowToCard } from './components/HowToCard'
 import { Practice } from './components/Practice'
 import { RecipeCard } from './components/RecipeCard'
 import { SearchBar } from './components/SearchBar'
 import { TechnologyFilter } from './components/TechnologyFilter'
+import { deleteCommand, fetchData, type Data } from './lib/api'
 import {
   createSearch,
   filterByTechnology,
@@ -11,10 +13,9 @@ import {
   HOW_TO_KEYS,
   RECIPE_KEYS,
 } from './lib/search'
-import type { HowTo, Recipe, Technology } from './types'
+import type { HowTo, Technology } from './types'
 
-type Data = { howTos: HowTo[]; recipes: Recipe[] }
-type View = 'commands' | 'recipes' | 'practice'
+type View = 'commands' | 'recipes' | 'practice' | 'add'
 
 const EMPTY: Data = { howTos: [], recipes: [] }
 const MAX_HINTS = 2
@@ -31,8 +32,8 @@ export function App() {
 
   // Hämtar allt en gång. Sedan sker sökningen här i webbläsaren.
   useEffect(() => {
-    Promise.all([getJson<HowTo[]>('/api/howtos'), getJson<Recipe[]>('/api/recipes')])
-      .then(([howTos, recipes]) => setData({ howTos, recipes }))
+    fetchData()
+      .then(setData)
       .catch(() => setFailed(true))
   }, [])
 
@@ -64,6 +65,21 @@ export function App() {
     setOpenRecipeId(id)
   }
 
+  // Hämtar om allt efter en ändring, så att sidan alltid visar det som finns i databasen
+  const reload = () => fetchData().then(setData, () => setFailed(true))
+
+  async function showAdded(title: string) {
+    await reload()
+    setTechnology(null)
+    setSearch(title)
+    setView('commands')
+  }
+
+  async function removeCommand(id: number) {
+    await deleteCommand(id)
+    await reload()
+  }
+
   function submitSearch() {
     if (view === 'recipes') {
       if (foundRecipes.length > 0) setOpenRecipeId(foundRecipes[0].id)
@@ -76,7 +92,7 @@ export function App() {
   return (
     <main>
       <h1>Command Vault</h1>
-      {view !== 'practice' && <SearchBar search={search} setSearch={setSearch} onSubmit={submitSearch} />}
+      {(view === 'commands' || view === 'recipes') && <SearchBar search={search} setSearch={setSearch} onSubmit={submitSearch} />}
 
       <div className="views" role="group" aria-label="Visa">
         <button type="button" aria-pressed={view === 'commands'} onClick={() => setView('commands')}>
@@ -88,9 +104,14 @@ export function App() {
         <button type="button" aria-pressed={view === 'practice'} onClick={() => setView('practice')}>
           Öva
         </button>
+        <button type="button" aria-pressed={view === 'add'} onClick={() => setView('add')}>
+          Lägg till
+        </button>
       </div>
 
-      <TechnologyFilter technologies={technologies} selected={technology} onSelect={setTechnology} />
+      {view !== 'add' && (
+        <TechnologyFilter technologies={technologies} selected={technology} onSelect={setTechnology} />
+      )}
 
       {failed && (
         <p className="message" role="alert">
@@ -112,7 +133,7 @@ export function App() {
       {isEmpty && <p className="message">Inga träffar. Prova ett annat ord eller ta bort filtret.</p>}
 
       <section ref={resultsRef} aria-label="Resultat">
-        {view === 'commands' && foundHowTos.map(howTo => <HowToCard key={howTo.id} howTo={howTo} />)}
+        {view === 'commands' && foundHowTos.map(howTo => <HowToCard key={howTo.id} howTo={howTo} onDelete={removeCommand} />)}
         {view === 'recipes' &&
           foundRecipes.map(recipe => (
             <RecipeCard
@@ -124,15 +145,12 @@ export function App() {
           ))}
         {/* key gör att en ny fråga väljs när man byter teknik */}
         {view === 'practice' && data !== null && <Practice key={technology} howTos={practiceHowTos} />}
+        {view === 'add' && data !== null && (
+          <AddCommand titles={howTos.map(h => h.title)} technologies={technologies} onAdded={showAdded} />
+        )}
       </section>
     </main>
   )
-}
-
-async function getJson<T>(url: string): Promise<T> {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error(`${url} svarade ${response.status}`)
-  return response.json() as Promise<T>
 }
 
 function listTechnologies(howTos: HowTo[]): Technology[] {
