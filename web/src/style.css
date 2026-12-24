@@ -437,9 +437,65 @@ h1 {
   opacity: 0.5;
 }
 
+details {
+  margin-top: 8px;
+  font-size: 0.85rem;
+}
+
+summary {
+  color: var(--muted);
+  cursor: pointer;
+}
+
+summary:hover {
+  color: var(--accent);
+}
+
+.card h2 code {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+}
+
+.card h3 {
+  margin: 20px 0 0;
+  font-size: 0.9rem;
+}
+
+.flags {
+  margin: 10px 0 0;
+  font-size: 0.9rem;
+}
+
+.flags div {
+  display: grid;
+  grid-template-columns: minmax(150px, 30%) 1fr;
+  gap: 4px 16px;
+  padding: 6px 0;
+  border-top: 1px solid var(--border);
+}
+
+.flags code {
+  margin-right: 10px;
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  color: var(--accent);
+}
+
+.flags .long {
+  color: var(--muted);
+}
+
+.flags dd {
+  margin: 0;
+  line-height: 1.45;
+}
+
 @media (max-width: 560px) {
+  .flags div {
+    grid-template-columns: 1fr;
+  }
+
   .views button {
-    padding: 10px 8px;
+    padding: 10px 6px;
+    font-size: 0.9rem;
     white-space: nowrap;
   }
 

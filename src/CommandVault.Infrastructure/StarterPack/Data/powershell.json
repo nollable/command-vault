@@ -588,5 +588,256 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "Get-ChildItem",
+      "flags": [
+        { "flag": "-Path", "meaning": "Vilken mapp" },
+        { "flag": "-Recurse", "meaning": "Tar med alla undermappar" },
+        { "flag": "-Filter", "meaning": "Bara namn som passar, * betyder vad som helst" },
+        { "flag": "-File", "meaning": "Bara filer" },
+        { "flag": "-Directory", "meaning": "Bara mappar" },
+        { "flag": "-Force", "meaning": "Visar även dolda filer" },
+        { "flag": "-Name", "meaning": "Visar bara namnen" }
+      ],
+      "combinations": [
+        {
+          "flags": "-Recurse -File -Filter",
+          "meaning": "Hitta filer i hela mappen",
+          "template": "Get-ChildItem -Recurse -File -Filter \"{{namn}}\""
+        }
+      ]
+    },
+    {
+      "command": "Remove-Item",
+      "flags": [
+        { "flag": "-Recurse", "meaning": "Tar bort mappar med allt i dem" },
+        { "flag": "-Force", "meaning": "Tar även bort dolda och skrivskyddade filer" },
+        { "flag": "-WhatIf", "meaning": "Visar vad som skulle hända utan att göra det" },
+        { "flag": "-Confirm", "meaning": "Frågar innan" }
+      ],
+      "combinations": [
+        {
+          "flags": "-Recurse -Force",
+          "meaning": "Motsvarar rm -rf. Går inte att ångra",
+          "template": "Remove-Item {{mapp}} -Recurse -Force"
+        }
+      ]
+    },
+    {
+      "command": "Copy-Item",
+      "flags": [
+        { "flag": "-Recurse", "meaning": "Kopierar mappar med allt i dem" },
+        { "flag": "-Destination", "meaning": "Vart det kopieras" },
+        { "flag": "-Force", "meaning": "Skriver över skrivskyddade filer" }
+      ]
+    },
+    {
+      "command": "Move-Item",
+      "flags": [
+        { "flag": "-Destination", "meaning": "Vart det flyttas" },
+        { "flag": "-Force", "meaning": "Skriver över om filen redan finns" }
+      ]
+    },
+    {
+      "command": "New-Item",
+      "flags": [
+        { "flag": "-ItemType", "meaning": "Vad som skapas: File, Directory eller SymbolicLink" },
+        { "flag": "-Force", "meaning": "Skapar även mapparna ovanför. En fil som redan finns skrivs över och töms" }
+      ]
+    },
+    {
+      "command": "Get-Content",
+      "flags": [
+        { "flag": "-Tail", "meaning": "Visar bara så många rader från slutet" },
+        { "flag": "-Wait", "meaning": "Fortsätter visa nya rader tills du trycker Ctrl+C" },
+        { "flag": "-TotalCount", "meaning": "Visar bara så många rader från början" },
+        { "flag": "-Raw", "meaning": "Läser hela filen som en enda text" }
+      ],
+      "combinations": [
+        {
+          "flags": "-Tail -Wait",
+          "meaning": "Följ en loggfil, som tail -f",
+          "template": "Get-Content {{fil}} -Tail 100 -Wait"
+        }
+      ]
+    },
+    {
+      "command": "Select-String",
+      "flags": [
+        { "flag": "-Pattern", "meaning": "Texten eller mönstret du söker" },
+        { "flag": "-SimpleMatch", "meaning": "Söker på exakt text, inte ett mönster" },
+        { "flag": "-CaseSensitive", "meaning": "Skiljer på stora och små bokstäver" },
+        { "flag": "-Context", "meaning": "Visar även rader före och efter träffen" }
+      ]
+    },
+    {
+      "command": "Get-Process",
+      "flags": [
+        { "flag": "-Name", "meaning": "Namnet på programmet, * betyder vad som helst" },
+        { "flag": "-Id", "meaning": "Processens nummer" }
+      ]
+    },
+    {
+      "command": "Stop-Process",
+      "flags": [
+        { "flag": "-Id", "meaning": "Processens nummer" },
+        { "flag": "-Name", "meaning": "Namnet på programmet" },
+        { "flag": "-Force", "meaning": "Stoppar utan att fråga" }
+      ]
+    },
+    {
+      "command": "Get-NetTCPConnection",
+      "flags": [
+        { "flag": "-LocalPort", "meaning": "Porten på din dator" },
+        { "flag": "-State", "meaning": "Till exempel Listen för portar som någon lyssnar på" }
+      ]
+    },
+    {
+      "command": "Get-PSDrive",
+      "flags": [
+        { "flag": "-PSProvider", "meaning": "Vilken sorts enhet, FileSystem är diskar" }
+      ]
+    },
+    {
+      "command": "Compress-Archive",
+      "flags": [
+        { "flag": "-Path", "meaning": "Det som packas ihop" },
+        { "flag": "-DestinationPath", "meaning": "Zip-filen som skapas" },
+        { "flag": "-Force", "meaning": "Skriver över zip-filen om den finns" },
+        { "flag": "-Update", "meaning": "Lägger till i en zip-fil som redan finns" }
+      ]
+    },
+    {
+      "command": "Expand-Archive",
+      "flags": [
+        { "flag": "-Path", "meaning": "Zip-filen som packas upp" },
+        { "flag": "-DestinationPath", "meaning": "Mappen som det packas upp i" },
+        { "flag": "-Force", "meaning": "Skriver över filer som redan finns" }
+      ]
+    },
+    {
+      "command": "Set-ExecutionPolicy",
+      "flags": [
+        { "flag": "-Scope", "meaning": "Vem det gäller. CurrentUser är bara du och kräver inte administratör" },
+        { "flag": "-ExecutionPolicy", "meaning": "Vad som får köras. RemoteSigned kräver signatur på nedladdade skript" }
+      ]
+    },
+    {
+      "command": "Get-Help",
+      "flags": [
+        { "flag": "-Examples", "meaning": "Visar bara exemplen" },
+        { "flag": "-Full", "meaning": "Visar allt" },
+        { "flag": "-Online", "meaning": "Öppnar hjälpen i webbläsaren" }
+      ]
+    },
+    {
+      "command": "Measure-Object",
+      "flags": [
+        { "flag": "-Line", "meaning": "Räknar rader" },
+        { "flag": "-Word", "meaning": "Räknar ord" },
+        { "flag": "-Sum", "meaning": "Räknar ihop talen" },
+        { "flag": "-Average", "meaning": "Räknar ut medelvärdet" },
+        { "flag": "-Property", "meaning": "Vilken egenskap som räknas" }
+      ]
+    },
+    {
+      "command": "Where-Object",
+      "flags": [
+        { "flag": "-eq", "meaning": "Lika med" },
+        { "flag": "-ne", "meaning": "Inte lika med" },
+        { "flag": "-gt", "meaning": "Större än (greater than)" },
+        { "flag": "-ge", "meaning": "Större än eller lika med" },
+        { "flag": "-lt", "meaning": "Mindre än (less than)" },
+        { "flag": "-le", "meaning": "Mindre än eller lika med" },
+        { "flag": "-like", "meaning": "Passar med * som vad som helst, till exempel \"*.log\"" },
+        { "flag": "-match", "meaning": "Passar ett mönster (reguljärt uttryck)" },
+        { "flag": "-contains", "meaning": "Listan innehåller värdet" },
+        { "flag": "-and", "meaning": "Båda ska stämma" },
+        { "flag": "-or", "meaning": "Minst ett ska stämma" },
+        { "flag": "-not", "meaning": "Vänder på villkoret" }
+      ],
+      "combinations": [
+        {
+          "flags": "-like",
+          "meaning": "Filtrera på namn",
+          "template": "Get-ChildItem | Where-Object Name -like \"*{{text}}*\""
+        },
+        {
+          "flags": "-gt -and",
+          "meaning": "Två villkor samtidigt. Då behövs { } och $_",
+          "template": "Get-Process | Where-Object { $_.CPU -gt {{gräns}} -and $_.Name -like \"*{{namn}}*\" }"
+        }
+      ]
+    },
+    {
+      "command": "Select-Object",
+      "flags": [
+        { "flag": "-First", "meaning": "Bara de första, så många du anger" },
+        { "flag": "-Last", "meaning": "Bara de sista, så många du anger" },
+        { "flag": "-Property", "meaning": "Vilka egenskaper som visas" },
+        { "flag": "-ExpandProperty", "meaning": "Ger bara själva värdet, utan rubrik" },
+        { "flag": "-Unique", "meaning": "Tar bort dubbletter" }
+      ]
+    },
+    {
+      "command": "Sort-Object",
+      "flags": [
+        { "flag": "-Descending", "meaning": "Störst först" },
+        { "flag": "-Property", "meaning": "Vilken egenskap som sorteras" },
+        { "flag": "-Unique", "meaning": "Tar bort dubbletter" }
+      ]
+    },
+    {
+      "command": "Get-ComputerInfo",
+      "flags": [
+        { "flag": "-Property", "meaning": "Vilka uppgifter som visas" }
+      ]
+    },
+    {
+      "command": "Export-Csv",
+      "flags": [
+        { "flag": "-NoTypeInformation", "meaning": "Tar bort en extra rad överst. Behövs bara i gamla Windows PowerShell" },
+        { "flag": "-Delimiter", "meaning": "Tecknet mellan kolumnerna, ofta \";\" för svenska Excel" },
+        { "flag": "-Append", "meaning": "Lägger till sist i filen" }
+      ]
+    },
+    {
+      "command": "Invoke-RestMethod",
+      "flags": [
+        { "flag": "-Method", "meaning": "Till exempel Post, Put eller Delete" },
+        { "flag": "-Body", "meaning": "Det som skickas med" },
+        { "flag": "-Headers", "meaning": "Headers, skrivs @{ Namn = \"värde\" }" },
+        { "flag": "-ContentType", "meaning": "Till exempel \"application/json\"" }
+      ],
+      "combinations": [
+        {
+          "flags": "-Method -Body -ContentType",
+          "meaning": "Skicka JSON till ett API",
+          "template": "Invoke-RestMethod {{url}} -Method Post -Body '{{json}}' -ContentType \"application/json\""
+        }
+      ]
+    },
+    {
+      "command": "Test-NetConnection",
+      "flags": [
+        { "flag": "-Port", "meaning": "Porten som testas" }
+      ]
+    },
+    {
+      "command": "winget upgrade",
+      "flags": [
+        { "flag": "--all", "meaning": "Uppgraderar alla program" },
+        { "flag": "--id", "meaning": "Exakt id på programmet" }
+      ]
+    },
+    {
+      "command": "winget install",
+      "flags": [
+        { "flag": "--id", "meaning": "Exakt id på programmet" },
+        { "flag": "-e", "long": "--exact", "meaning": "Namnet måste stämma exakt" }
+      ]
+    }
   ]
 }

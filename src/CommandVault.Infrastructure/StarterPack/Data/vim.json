@@ -343,5 +343,51 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "vim",
+      "flags": [
+        { "flag": "-R", "meaning": "Bara läsa, inte ändra" },
+        { "flag": "-O", "meaning": "Öppnar filerna sida vid sida" },
+        { "flag": "-o", "meaning": "Öppnar filerna under varandra" },
+        { "flag": "-p", "meaning": "Öppnar varje fil i en egen flik" },
+        { "flag": "-d", "meaning": "Visar skillnaden mellan två filer" },
+        { "flag": "-r", "meaning": "Räddar en fil efter en krasch" }
+      ],
+      "combinations": [
+        {
+          "flags": "-O",
+          "meaning": "Öppna två filer sida vid sida",
+          "template": "vim -O {{fil1}} {{fil2}}"
+        },
+        {
+          "flags": "-d",
+          "meaning": "Jämför två filer",
+          "template": "vim -d {{fil1}} {{fil2}}"
+        }
+      ]
+    },
+    {
+      "command": ":s",
+      "flags": [
+        { "flag": "%", "meaning": "Hela filen. Utan % ändras bara raden du står på" },
+        { "flag": "g", "meaning": "Alla träffar på raden, inte bara den första" },
+        { "flag": "c", "meaning": "Frågar vid varje träff" },
+        { "flag": "i", "meaning": "Bryr sig inte om stora och små bokstäver" }
+      ],
+      "combinations": [
+        {
+          "flags": "gc",
+          "meaning": "Byt i hela filen, men fråga varje gång",
+          "template": ":%s/{{gammal}}/{{ny}}/gc"
+        },
+        {
+          "flags": "gi",
+          "meaning": "Byt i hela filen, oavsett stora och små bokstäver",
+          "template": ":%s/{{gammal}}/{{ny}}/gi"
+        }
+      ]
+    }
   ]
 }

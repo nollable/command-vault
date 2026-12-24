@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { copyText } from '../lib/clipboard'
 import { fillTemplate, findEmptyField, splitTemplate, type FieldValues } from '../lib/template'
-import type { Command } from '../types'
+import type { Command, Flag } from '../types'
+import { FlagList } from './FlagList'
 
 type CopyStatus = 'idle' | 'copied' | 'failed'
 
@@ -12,13 +13,15 @@ const BUTTON_TEXT: Record<CopyStatus, string> = {
 }
 
 type Props = {
-  command: Command
+  command: Pick<Command, 'technology' | 'template' | 'whenToUse' | 'warning'>
   // Värdena ägs av den som visar raden, så att flera steg i ett flöde kan dela på samma fält
   values: FieldValues
   onChange: (name: string, value: string) => void
+  // Förklaringar till flaggorna i kommandot, gömda tills man klickar
+  flags?: Flag[]
 }
 
-export function CommandRow({ command, values, onChange }: Props) {
+export function CommandRow({ command, values, onChange, flags = [] }: Props) {
   const [status, setStatus] = useState<CopyStatus>('idle')
   const rowRef = useRef<HTMLFormElement>(null)
 
@@ -84,6 +87,13 @@ export function CommandRow({ command, values, onChange }: Props) {
       </div>
 
       {command.warning && <p className="warning">⚠ {command.warning}</p>}
+
+      {flags.length > 0 && (
+        <details>
+          <summary>Vad betyder {flags.map(f => f.flag).join(' ')}?</summary>
+          <FlagList flags={flags} />
+        </details>
+      )}
     </form>
   )
 }

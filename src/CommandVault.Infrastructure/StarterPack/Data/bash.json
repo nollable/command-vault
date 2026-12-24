@@ -810,5 +810,464 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "ls",
+      "flags": [
+        { "flag": "-l", "meaning": "Lång lista med rättigheter, ägare, storlek och datum" },
+        { "flag": "-a", "long": "--all", "meaning": "Visar även dolda filer, alltså de som börjar med punkt" },
+        { "flag": "-h", "long": "--human-readable", "meaning": "Visar storlek som 4K och 2M, används med -l" },
+        { "flag": "-t", "meaning": "Nyast först" },
+        { "flag": "-r", "long": "--reverse", "meaning": "Vänder på ordningen" },
+        { "flag": "-R", "long": "--recursive", "meaning": "Visar även allt i undermapparna" },
+        { "flag": "-S", "meaning": "Störst först" }
+      ],
+      "combinations": [
+        {
+          "flags": "-la",
+          "meaning": "Allt i mappen med detaljer, även dolda filer",
+          "template": "ls -la"
+        },
+        {
+          "flags": "-lah",
+          "meaning": "Samma sak, med läsbara storlekar",
+          "template": "ls -lah"
+        },
+        {
+          "flags": "-ltr",
+          "meaning": "Senast ändrade filen längst ner",
+          "template": "ls -ltr"
+        }
+      ]
+    },
+    {
+      "command": "cp",
+      "flags": [
+        { "flag": "-r", "long": "--recursive", "meaning": "Kopierar mappar med allt i dem" },
+        { "flag": "-i", "long": "--interactive", "meaning": "Frågar innan en fil skrivs över" },
+        { "flag": "-a", "long": "--archive", "meaning": "Kopierar allt och behåller rättigheter, ägare och datum" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar varje fil som kopieras" }
+      ]
+    },
+    {
+      "command": "mv",
+      "flags": [
+        { "flag": "-i", "long": "--interactive", "meaning": "Frågar innan en fil skrivs över" },
+        { "flag": "-n", "long": "--no-clobber", "meaning": "Skriver aldrig över en fil" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar varje fil som flyttas" }
+      ]
+    },
+    {
+      "command": "rm",
+      "flags": [
+        { "flag": "-r", "long": "--recursive", "meaning": "Tar bort mappar med allt i dem" },
+        { "flag": "-f", "long": "--force", "meaning": "Frågar aldrig och klagar inte om filen saknas" },
+        { "flag": "-i", "meaning": "Frågar innan varje fil" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar varje fil som tas bort" }
+      ],
+      "combinations": [
+        {
+          "flags": "-rf",
+          "meaning": "Tar bort en mapp med allt i den utan att fråga. Går inte att ångra",
+          "template": "rm -rf {{mapp}}"
+        }
+      ]
+    },
+    {
+      "command": "mkdir",
+      "flags": [
+        { "flag": "-p", "long": "--parents", "meaning": "Skapar även mapparna ovanför, och klagar inte om mappen finns" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar varje mapp som skapas" }
+      ]
+    },
+    {
+      "command": "grep",
+      "flags": [
+        { "flag": "-r", "long": "--recursive", "meaning": "Söker i alla filer i mappen och undermapparna" },
+        { "flag": "-n", "long": "--line-number", "meaning": "Visar radnumret" },
+        { "flag": "-i", "long": "--ignore-case", "meaning": "Bryr sig inte om stora och små bokstäver" },
+        { "flag": "-v", "long": "--invert-match", "meaning": "Visar raderna som inte passar" },
+        { "flag": "-l", "long": "--files-with-matches", "meaning": "Visar bara filnamnen" },
+        { "flag": "-c", "long": "--count", "meaning": "Räknar raderna som passar" },
+        { "flag": "-w", "long": "--word-regexp", "meaning": "Bara hela ord" },
+        { "flag": "-E", "long": "--extended-regexp", "meaning": "Utökade mönster, så att + och | fungerar utan \\" },
+        { "flag": "-A", "long": "--after-context", "meaning": "Visar även så många rader efter träffen" },
+        { "flag": "-B", "long": "--before-context", "meaning": "Visar även så många rader före träffen" },
+        { "flag": "-C", "long": "--context", "meaning": "Visar även så många rader både före och efter" }
+      ],
+      "combinations": [
+        {
+          "flags": "-rn",
+          "meaning": "Sök i en hel mapp och se på vilken rad",
+          "template": "grep -rn \"{{text}}\" {{mapp}}"
+        },
+        {
+          "flags": "-rni",
+          "meaning": "Samma sak, oavsett stora och små bokstäver",
+          "template": "grep -rni \"{{text}}\" {{mapp}}"
+        }
+      ]
+    },
+    {
+      "command": "find",
+      "flags": [
+        { "flag": "-name", "meaning": "Filnamnet ska passa, * betyder vad som helst" },
+        { "flag": "-iname", "meaning": "Som -name men bryr sig inte om stora och små bokstäver" },
+        { "flag": "-type", "meaning": "f är filer, d är mappar" },
+        { "flag": "-size", "meaning": "Storlek, till exempel +100M för större än 100 MB" },
+        { "flag": "-mtime", "meaning": "Ändrad för så många dagar sedan. -7 betyder de senaste 7 dagarna" },
+        { "flag": "-maxdepth", "meaning": "Hur många nivåer ner den letar" },
+        { "flag": "-exec", "meaning": "Kör ett kommando på varje fil, {} byts mot filnamnet" },
+        { "flag": "-delete", "meaning": "Tar bort allt som hittas" }
+      ],
+      "combinations": [
+        {
+          "flags": "-type f -name",
+          "meaning": "Hitta filer med ett visst namn, men inte mappar",
+          "template": "find {{mapp}} -type f -name \"{{namn}}\""
+        }
+      ]
+    },
+    {
+      "command": "tail",
+      "flags": [
+        { "flag": "-n", "long": "--lines", "meaning": "Hur många rader från slutet" },
+        { "flag": "-f", "long": "--follow", "meaning": "Fortsätter visa nya rader tills du trycker Ctrl+C" }
+      ],
+      "combinations": [
+        {
+          "flags": "-n -f",
+          "meaning": "Börja med de senaste raderna och följ sedan filen",
+          "template": "tail -n 100 -f {{fil}}"
+        }
+      ]
+    },
+    {
+      "command": "head",
+      "flags": [
+        { "flag": "-n", "long": "--lines", "meaning": "Hur många rader från början" }
+      ]
+    },
+    {
+      "command": "cat",
+      "flags": [
+        { "flag": "-n", "long": "--number", "meaning": "Numrerar raderna" }
+      ]
+    },
+    {
+      "command": "wc",
+      "flags": [
+        { "flag": "-l", "long": "--lines", "meaning": "Räknar rader" },
+        { "flag": "-w", "long": "--words", "meaning": "Räknar ord" },
+        { "flag": "-c", "long": "--bytes", "meaning": "Räknar byte" }
+      ]
+    },
+    {
+      "command": "sort",
+      "flags": [
+        { "flag": "-n", "long": "--numeric-sort", "meaning": "Sorterar som tal, så att 9 kommer före 10" },
+        { "flag": "-r", "long": "--reverse", "meaning": "Vänder på ordningen" },
+        { "flag": "-h", "long": "--human-numeric-sort", "meaning": "Förstår storlekar som 2K och 1G" },
+        { "flag": "-u", "long": "--unique", "meaning": "Tar bort dubbletter" },
+        { "flag": "-k", "long": "--key", "meaning": "Vilken kolumn som sorteras, till exempel -k 2" }
+      ],
+      "combinations": [
+        {
+          "flags": "-rn",
+          "meaning": "Störst tal först",
+          "template": "sort -rn {{fil}}"
+        }
+      ]
+    },
+    {
+      "command": "uniq",
+      "flags": [
+        { "flag": "-c", "long": "--count", "meaning": "Visar hur många gånger varje rad kom" },
+        { "flag": "-d", "long": "--repeated", "meaning": "Visar bara rader som fanns flera gånger" }
+      ]
+    },
+    {
+      "command": "diff",
+      "flags": [
+        { "flag": "-u", "long": "--unified", "meaning": "Visar skillnaden som Git gör, med + och -" },
+        { "flag": "-r", "long": "--recursive", "meaning": "Jämför hela mappar" }
+      ]
+    },
+    {
+      "command": "sed",
+      "flags": [
+        { "flag": "-i", "long": "--in-place", "meaning": "Ändrar i filen i stället för att bara skriva ut" },
+        { "flag": "-i.bak", "meaning": "Samma som -i, men sparar först en kopia som slutar på .bak" },
+        { "flag": "-n", "long": "--quiet", "meaning": "Skriver bara ut det du ber om med p" },
+        { "flag": "-E", "long": "--regexp-extended", "meaning": "Utökade mönster, så att + och ( ) fungerar utan \\" }
+      ]
+    },
+    {
+      "command": "awk",
+      "flags": [
+        { "flag": "-F", "meaning": "Tecknet mellan kolumnerna, till exempel -F, för CSV" }
+      ]
+    },
+    {
+      "command": "tar",
+      "flags": [
+        { "flag": "-c", "long": "--create", "meaning": "Skapar ett arkiv" },
+        { "flag": "-x", "long": "--extract", "meaning": "Packar upp ett arkiv" },
+        { "flag": "-t", "long": "--list", "meaning": "Visar vad som finns i arkivet" },
+        { "flag": "-z", "long": "--gzip", "meaning": "Komprimerar med gzip, alltså .tar.gz" },
+        { "flag": "-f", "long": "--file", "meaning": "Vilken arkivfil det gäller. Filnamnet kommer direkt efter, så f ska stå sist" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar varje fil" },
+        { "flag": "-C", "long": "--directory", "meaning": "Byter till den mappen först" }
+      ],
+      "combinations": [
+        {
+          "flags": "-czf",
+          "meaning": "Packa ihop en mapp. Create, gzip, file",
+          "template": "tar -czf {{arkiv}}.tar.gz {{mapp}}"
+        },
+        {
+          "flags": "-xzf",
+          "meaning": "Packa upp. Extract, gzip, file",
+          "template": "tar -xzf {{arkiv}}.tar.gz"
+        },
+        {
+          "flags": "-tzf",
+          "meaning": "Titta i ett arkiv utan att packa upp",
+          "template": "tar -tzf {{arkiv}}.tar.gz"
+        }
+      ]
+    },
+    {
+      "command": "chmod",
+      "flags": [
+        { "flag": "-R", "long": "--recursive", "meaning": "Gäller även allt i mappen" },
+        { "flag": "+x", "meaning": "Gör filen körbar" }
+      ]
+    },
+    {
+      "command": "chown",
+      "flags": [
+        { "flag": "-R", "long": "--recursive", "meaning": "Gäller även allt i mappen" }
+      ]
+    },
+    {
+      "command": "kill",
+      "flags": [
+        { "flag": "-9", "meaning": "Dödar processen direkt (SIGKILL). Programmet hinner inte spara" },
+        { "flag": "-15", "meaning": "Ber processen avsluta sig (SIGTERM). Det vanliga om du inte anger något" },
+        { "flag": "-l", "meaning": "Listar alla signaler" }
+      ]
+    },
+    {
+      "command": "ss",
+      "flags": [
+        { "flag": "-t", "long": "--tcp", "meaning": "Visar TCP-portar" },
+        { "flag": "-u", "long": "--udp", "meaning": "Visar UDP-portar" },
+        { "flag": "-l", "long": "--listening", "meaning": "Bara portar som någon lyssnar på" },
+        { "flag": "-n", "long": "--numeric", "meaning": "Visar portnummer i stället för namn" },
+        { "flag": "-p", "long": "--processes", "meaning": "Visar vilket program som har porten, kräver sudo för andras program" }
+      ],
+      "combinations": [
+        {
+          "flags": "-tlnp",
+          "meaning": "Se vilka portar som är upptagna och av vad",
+          "template": "sudo ss -tlnp"
+        }
+      ]
+    },
+    {
+      "command": "df",
+      "flags": [
+        { "flag": "-h", "long": "--human-readable", "meaning": "Visar storlek som 4K och 2M" },
+        { "flag": "-T", "long": "--print-type", "meaning": "Visar filsystemets typ" }
+      ]
+    },
+    {
+      "command": "du",
+      "flags": [
+        { "flag": "-h", "long": "--human-readable", "meaning": "Visar storlek som 4K och 2M" },
+        { "flag": "-s", "long": "--summarize", "meaning": "Bara summan, inte varje undermapp" },
+        { "flag": "-d", "long": "--max-depth", "meaning": "Hur många nivåer ner som visas" }
+      ],
+      "combinations": [
+        {
+          "flags": "-sh",
+          "meaning": "Hur stor är en mapp?",
+          "template": "du -sh {{mapp}}"
+        }
+      ]
+    },
+    {
+      "command": "free",
+      "flags": [
+        { "flag": "-h", "long": "--human", "meaning": "Visar storlek som 4K och 2M" }
+      ]
+    },
+    {
+      "command": "ps",
+      "flags": [
+        { "flag": "-e", "meaning": "Visar alla processer, inte bara dina" },
+        { "flag": "-f", "meaning": "Visar mer, bland annat hela kommandot" },
+        { "flag": "-u", "meaning": "Visar processerna för en viss användare" }
+      ],
+      "combinations": [
+        {
+          "flags": "-ef",
+          "meaning": "Alla processer med detaljer",
+          "template": "ps -ef"
+        },
+        {
+          "flags": "aux",
+          "meaning": "Nästan samma sak, i äldre stil utan streck. a är allas, u är detaljer, x är även de utan terminal",
+          "template": "ps aux"
+        }
+      ]
+    },
+    {
+      "command": "ln",
+      "flags": [
+        { "flag": "-s", "long": "--symbolic", "meaning": "Gör en symbolisk länk, alltså en genväg till filen" },
+        { "flag": "-f", "long": "--force", "meaning": "Byter ut länken om den redan finns" },
+        { "flag": "-n", "long": "--no-dereference", "meaning": "Byter ut en länk till en mapp i stället för att lägga den nya länken i mappen" }
+      ],
+      "combinations": [
+        {
+          "flags": "-sfn",
+          "meaning": "Peka om en länk till en annan mapp.",
+          "template": "ln -sfn {{mål}} {{länk}}"
+        }
+      ]
+    },
+    {
+      "command": "systemctl",
+      "flags": [
+        { "flag": "--now", "meaning": "Startar eller stoppar tjänsten direkt också, inte bara vid nästa uppstart" },
+        { "flag": "--failed", "meaning": "Visar tjänster som har kraschat" }
+      ]
+    },
+    {
+      "command": "journalctl",
+      "flags": [
+        { "flag": "-u", "long": "--unit", "meaning": "Vilken tjänst det gäller" },
+        { "flag": "-n", "long": "--lines", "meaning": "Hur många rader från slutet" },
+        { "flag": "-f", "long": "--follow", "meaning": "Fortsätter visa nya rader tills du trycker Ctrl+C" },
+        { "flag": "-e", "long": "--pager-end", "meaning": "Hoppar direkt till slutet" },
+        { "flag": "-b", "long": "--boot", "meaning": "Bara sedan datorn startade senast" },
+        { "flag": "--since", "meaning": "Från en viss tid, till exempel \"1 hour ago\"" }
+      ],
+      "combinations": [
+        {
+          "flags": "-u -f",
+          "meaning": "Följ loggen för en tjänst",
+          "template": "journalctl -u {{tjänst}} -f"
+        }
+      ]
+    },
+    {
+      "command": "usermod",
+      "flags": [
+        { "flag": "-a", "long": "--append", "meaning": "Lägger till gruppen och behåller de andra. Används alltid med -G" },
+        { "flag": "-G", "long": "--groups", "meaning": "Vilka grupper användaren ska vara med i" }
+      ],
+      "combinations": [
+        {
+          "flags": "-aG",
+          "meaning": "Lägg till en användare i en grupp. Glömmer du -a försvinner alla andra grupper",
+          "template": "sudo usermod -aG {{grupp}} {{användare}}"
+        }
+      ]
+    },
+    {
+      "command": "apt",
+      "flags": [
+        { "flag": "-y", "long": "--yes", "meaning": "Svarar ja på alla frågor" }
+      ]
+    },
+    {
+      "command": "crontab",
+      "flags": [
+        { "flag": "-e", "meaning": "Öppnar schemat så att du kan ändra det" },
+        { "flag": "-l", "meaning": "Visar schemat" },
+        { "flag": "-r", "meaning": "Tar bort hela schemat utan att fråga" }
+      ]
+    },
+    {
+      "command": "uname",
+      "flags": [
+        { "flag": "-a", "long": "--all", "meaning": "Visar allt om systemet" },
+        { "flag": "-r", "long": "--kernel-release", "meaning": "Visar versionen av kärnan" },
+        { "flag": "-m", "long": "--machine", "meaning": "Visar processortypen, till exempel aarch64" }
+      ]
+    },
+    {
+      "command": "tee",
+      "flags": [
+        { "flag": "-a", "long": "--append", "meaning": "Lägger till sist i filen i stället för att skriva över" }
+      ]
+    },
+    {
+      "command": "read",
+      "flags": [
+        { "flag": "-p", "meaning": "Visar en fråga först" },
+        { "flag": "-s", "meaning": "Visar inte det du skriver, bra för lösenord" },
+        { "flag": "-r", "meaning": "Låter \\ vara ett vanligt tecken" }
+      ],
+      "combinations": [
+        {
+          "flags": "-rp",
+          "meaning": "Fråga efter ett värde i ett skript",
+          "template": "read -rp \"{{fråga}} \" {{variabel}}"
+        }
+      ]
+    },
+    {
+      "command": "set",
+      "flags": [
+        { "flag": "-e", "meaning": "Skriptet stannar när ett kommando misslyckas" },
+        { "flag": "-u", "meaning": "Skriptet stannar om en variabel saknas" },
+        { "flag": "-x", "meaning": "Visar varje kommando innan det körs, bra när du felsöker" },
+        { "flag": "-o", "meaning": "Slår på en inställning, till exempel pipefail" }
+      ],
+      "combinations": [
+        {
+          "flags": "-euo pipefail",
+          "meaning": "Vanlig första rad i skript, så att fel inte passerar tyst",
+          "template": "set -euo pipefail"
+        }
+      ]
+    },
+    {
+      "command": "[",
+      "flags": [
+        { "flag": "-f", "meaning": "Sant om filen finns och är en vanlig fil" },
+        { "flag": "-d", "meaning": "Sant om mappen finns" },
+        { "flag": "-e", "meaning": "Sant om något med det namnet finns" },
+        { "flag": "-r", "meaning": "Sant om du får läsa filen" },
+        { "flag": "-w", "meaning": "Sant om du får skriva i filen" },
+        { "flag": "-x", "meaning": "Sant om du får köra filen" },
+        { "flag": "-s", "meaning": "Sant om filen finns och inte är tom" },
+        { "flag": "-z", "meaning": "Sant om texten är tom" },
+        { "flag": "-n", "meaning": "Sant om texten inte är tom" },
+        { "flag": "-eq", "meaning": "Talen är lika" },
+        { "flag": "-ne", "meaning": "Talen är olika" },
+        { "flag": "-lt", "meaning": "Mindre än (less than)" },
+        { "flag": "-le", "meaning": "Mindre än eller lika med" },
+        { "flag": "-gt", "meaning": "Större än (greater than)" },
+        { "flag": "-ge", "meaning": "Större än eller lika med" }
+      ],
+      "combinations": [
+        {
+          "flags": "-f",
+          "meaning": "Gör något bara om filen finns",
+          "template": "if [ -f \"{{fil}}\" ]; then {{kommando}}; fi"
+        },
+        {
+          "flags": "-z",
+          "meaning": "Gör något om variabeln är tom",
+          "template": "if [ -z \"${{variabel}}\" ]; then {{kommando}}; fi"
+        }
+      ]
+    }
   ]
 }

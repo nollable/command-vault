@@ -38,6 +38,18 @@ export type Recipe = {
   steps: RecipeStep[]
 }
 
+// Se FlagGroupDto.cs. long är samma flagga utskriven, till exempel --interactive för -i.
+export type Flag = { flag: string; long: string | null; meaning: string }
+
+export type FlagCombination = { flags: string; meaning: string; template: string }
+
+export type FlagGroup = {
+  technology: Technology
+  command: string
+  flags: Flag[]
+  combinations: FlagCombination[]
+}
+
 // Det som skickas till API:et, se CreateCommandDto.cs
 export type NewCommand = {
   title: string

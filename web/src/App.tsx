@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AddCommand } from './components/AddCommand'
+import { FlagCard } from './components/FlagCard'
 import { HowToCard } from './components/HowToCard'
 import { Practice } from './components/Practice'
 import { RecipeCard } from './components/RecipeCard'
 import { SearchBar } from './components/SearchBar'
 import { TechnologyFilter } from './components/TechnologyFilter'
 import { deleteCommand, fetchData, type Data } from './lib/api'
+import { searchFlags } from './lib/flags'
 import {
   createSearch,
   filterByTechnology,
@@ -15,9 +17,9 @@ import {
 } from './lib/search'
 import type { HowTo, Technology } from './types'
 
-type View = 'commands' | 'recipes' | 'practice' | 'add'
+type View = 'commands' | 'flags' | 'recipes' | 'practice' | 'add'
 
-const EMPTY: Data = { howTos: [], recipes: [] }
+const EMPTY: Data = { howTos: [], recipes: [], flagGroups: [] }
 const MAX_HINTS = 2
 
 export function App() {
@@ -37,7 +39,7 @@ export function App() {
       .catch(() => setFailed(true))
   }, [])
 
-  const { howTos, recipes } = data ?? EMPTY
+  const { howTos, recipes, flagGroups } = data ?? EMPTY
   const technologies = useMemo(() => listTechnologies(howTos), [howTos])
   const searchHowTos = useMemo(() => createSearch(howTos, HOW_TO_KEYS), [howTos])
   const searchRecipes = useMemo(() => createSearch(recipes, RECIPE_KEYS), [recipes])
@@ -51,14 +53,23 @@ export function App() {
     [searchRecipes, search, technology],
   )
 
+  const foundFlagGroups = useMemo(
+    () => searchFlags(flagGroups, search).filter(g => technology === null || g.technology.name === technology),
+    [flagGroups, search, technology],
+  )
+
   // Övningen följer teknikfiltret men inte sökningen
   const practiceHowTos = useMemo(() => filterByTechnology(howTos, technology), [howTos, technology])
 
   const isEmpty =
     data !== null &&
-    ((view === 'commands' && foundHowTos.length === 0) || (view === 'recipes' && foundRecipes.length === 0))
+    ((view === 'commands' && foundHowTos.length === 0) ||
+      (view === 'flags' && foundFlagGroups.length === 0) ||
+      (view === 'recipes' && foundRecipes.length === 0))
   // Tipsa bara om flöden när man har sökt på något
   const hints = view === 'commands' && search.trim() !== '' ? foundRecipes.slice(0, MAX_HINTS) : []
+  // Söker man på en flagga, till exempel -p, är det oftast förklaringen man vill åt
+  const showFlagHint = view === 'commands' && /(^|\s)-/.test(search) && foundFlagGroups.length > 0
 
   function openRecipe(id: number) {
     setView('recipes')
@@ -92,11 +103,23 @@ export function App() {
   return (
     <main>
       <h1>Command Vault</h1>
-      {(view === 'commands' || view === 'recipes') && <SearchBar search={search} setSearch={setSearch} onSubmit={submitSearch} />}
+      {(view === 'commands' || view === 'flags' || view === 'recipes') && (
+        <SearchBar
+          search={search}
+          setSearch={setSearch}
+          onSubmit={submitSearch}
+          placeholder={
+            view === 'flags' ? 'Sök flagga eller kommando. Till exempel -p' : 'Vad vill du göra? Till exempel ångra commit'
+          }
+        />
+      )}
 
       <div className="views" role="group" aria-label="Visa">
         <button type="button" aria-pressed={view === 'commands'} onClick={() => setView('commands')}>
           Kommandon
+        </button>
+        <button type="button" aria-pressed={view === 'flags'} onClick={() => setView('flags')}>
+          Flaggor
         </button>
         <button type="button" aria-pressed={view === 'recipes'} onClick={() => setView('recipes')}>
           Flöden
@@ -120,8 +143,13 @@ export function App() {
       )}
       {!failed && data === null && <p className="message">Hämtar kommandon …</p>}
 
-      {hints.length > 0 && (
+      {(showFlagHint || hints.length > 0) && (
         <div className="hints">
+          {showFlagHint && (
+            <button type="button" onClick={() => setView('flags')}>
+              Vad betyder {search.trim()}? →
+            </button>
+          )}
           {hints.map(recipe => (
             <button key={recipe.id} type="button" onClick={() => openRecipe(recipe.id)}>
               Flöde: {recipe.title} →
@@ -133,12 +161,17 @@ export function App() {
       {isEmpty && <p className="message">Inga träffar. Prova ett annat ord eller ta bort filtret.</p>}
 
       <section ref={resultsRef} aria-label="Resultat">
-        {view === 'commands' && foundHowTos.map(howTo => <HowToCard key={howTo.id} howTo={howTo} onDelete={removeCommand} />)}
+        {view === 'commands' &&
+          foundHowTos.map(howTo => (
+            <HowToCard key={howTo.id} howTo={howTo} flagGroups={flagGroups} onDelete={removeCommand} />
+          ))}
+        {view === 'flags' && foundFlagGroups.map(group => <FlagCard key={group.command} group={group} />)}
         {view === 'recipes' &&
           foundRecipes.map(recipe => (
             <RecipeCard
               key={recipe.id}
               recipe={recipe}
+              flagGroups={flagGroups}
               open={recipe.id === openRecipeId}
               onToggle={() => setOpenRecipeId(recipe.id === openRecipeId ? null : recipe.id)}
             />

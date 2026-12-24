@@ -1,14 +1,16 @@
+import { explainFlags } from '../lib/flags'
 import { useFieldValues } from '../lib/useFieldValues'
-import type { Recipe } from '../types'
+import type { FlagGroup, Recipe } from '../types'
 import { CommandRow } from './CommandRow'
 
 type Props = {
   recipe: Recipe
+  flagGroups: FlagGroup[]
   open: boolean
   onToggle: () => void
 }
 
-export function RecipeCard({ recipe, open, onToggle }: Props) {
+export function RecipeCard({ recipe, flagGroups, open, onToggle }: Props) {
   // Alla steg delar på fälten. Skriver du containernamnet i ett steg fylls det i överallt.
   const fields = useFieldValues(recipe.steps.flatMap(step => step.command ?? []))
 
@@ -27,7 +29,9 @@ export function RecipeCard({ recipe, open, onToggle }: Props) {
           {recipe.steps.map(step => (
             <li key={step.order}>
               <p>{step.text}</p>
-              {step.command && <CommandRow command={step.command} {...fields} />}
+              {step.command && (
+                <CommandRow command={step.command} flags={explainFlags(step.command.template, flagGroups)} {...fields} />
+              )}
             </li>
           ))}
         </ol>

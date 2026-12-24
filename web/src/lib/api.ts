@@ -1,10 +1,11 @@
-import type { HowTo, NewCommand, Recipe } from '../types'
+import type { FlagGroup, HowTo, NewCommand, Recipe } from '../types'
 
-export type Data = { howTos: HowTo[]; recipes: Recipe[] }
+export type Data = { howTos: HowTo[]; recipes: Recipe[]; flagGroups: FlagGroup[] }
 
 export async function fetchData(): Promise<Data> {
-  const [howTos, recipes] = await Promise.all([send('/api/howtos'), send('/api/recipes')])
-  return { howTos: (await howTos.json()) as HowTo[], recipes: (await recipes.json()) as Recipe[] }
+  const responses = await Promise.all([send('/api/howtos'), send('/api/recipes'), send('/api/flags')])
+  const [howTos, recipes, flagGroups] = (await Promise.all(responses.map(r => r.json()))) as [HowTo[], Recipe[], FlagGroup[]]
+  return { howTos, recipes, flagGroups }
 }
 
 export async function addCommand(command: NewCommand): Promise<void> {

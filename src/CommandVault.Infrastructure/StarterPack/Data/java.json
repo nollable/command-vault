@@ -243,5 +243,78 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "mvn",
+      "flags": [
+        { "flag": "-D", "meaning": "Sätter ett värde. Skrivs ihop med namnet, till exempel -Dnamn=värde" },
+        { "flag": "-DskipTests", "meaning": "Bygger testerna men kör dem inte" },
+        { "flag": "-Dtest", "meaning": "Kör bara en viss testklass, eller en metod med #" },
+        { "flag": "-Dspring-boot.run.profiles", "meaning": "Vilken Spring-profil som används" },
+        { "flag": "-DgroupId", "meaning": "Gruppen i pom.xml, oftast som ett paketnamn: se.exempel" },
+        { "flag": "-DartifactId", "meaning": "Namnet på projektet" },
+        { "flag": "-DarchetypeArtifactId", "meaning": "Vilken mall som används" },
+        { "flag": "-DarchetypeVersion", "meaning": "Vilken version av mallen" },
+        { "flag": "-DinteractiveMode", "meaning": "false betyder att Maven inte ställer frågor" },
+        { "flag": "-q", "long": "--quiet", "meaning": "Visar bara fel" },
+        { "flag": "-U", "long": "--update-snapshots", "meaning": "Letar efter nyare versioner på nätet" },
+        { "flag": "-o", "long": "--offline", "meaning": "Använder bara det som redan är nedladdat" },
+        { "flag": "-X", "long": "--debug", "meaning": "Visar allt, bra när du felsöker" },
+        { "flag": "-e", "long": "--errors", "meaning": "Visar hela felet" },
+        { "flag": "-pl", "long": "--projects", "meaning": "Bara vissa moduler" },
+        { "flag": "-am", "long": "--also-make", "meaning": "Bygger även modulerna som de behöver" },
+        { "flag": "-P", "long": "--activate-profiles", "meaning": "Slår på en Maven-profil" },
+        { "flag": "-version", "meaning": "Visar versionen" }
+      ],
+      "combinations": [
+        {
+          "flags": "-pl -am",
+          "meaning": "Bygg en modul och det den behöver",
+          "template": "mvn clean package -pl {{modul}} -am"
+        }
+      ]
+    },
+    {
+      "command": "java",
+      "flags": [
+        { "flag": "-jar", "meaning": "Startar en jar-fil" },
+        { "flag": "-cp", "long": "--class-path", "meaning": "Var Java letar efter klasser" },
+        { "flag": "-version", "meaning": "Visar versionen" },
+        { "flag": "-Xmx", "meaning": "Hur mycket minne programmet får använda som mest, till exempel -Xmx512m" },
+        { "flag": "--spring.profiles.active", "meaning": "Spring Boot: vilken profil som används" },
+        { "flag": "--server.port", "meaning": "Spring Boot: vilken port appen lyssnar på" }
+      ]
+    },
+    {
+      "command": "javac",
+      "flags": [
+        { "flag": "-d", "meaning": "Vilken mapp klassfilerna hamnar i" },
+        { "flag": "-cp", "long": "--class-path", "meaning": "Var Java letar efter klasser" }
+      ]
+    },
+    {
+      "command": "jar",
+      "flags": [
+        { "flag": "-t", "long": "--list", "meaning": "Visar vad som finns i filen" },
+        { "flag": "-f", "long": "--file", "meaning": "Vilken jar-fil det gäller" },
+        { "flag": "-x", "long": "--extract", "meaning": "Packar upp filen" },
+        { "flag": "-c", "long": "--create", "meaning": "Skapar en jar-fil" }
+      ],
+      "combinations": [
+        {
+          "flags": "tf",
+          "meaning": "Titta i en jar-fil. Samma som -tf, streck behövs inte",
+          "template": "jar tf {{fil}}"
+        }
+      ]
+    },
+    {
+      "command": "jps",
+      "flags": [
+        { "flag": "-l", "meaning": "Visar hela namnet på klassen" },
+        { "flag": "-v", "meaning": "Visar flaggorna som programmet startades med" }
+      ]
+    }
   ]
 }

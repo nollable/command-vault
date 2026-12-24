@@ -291,5 +291,85 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "npm install",
+      "flags": [
+        { "flag": "-D", "long": "--save-dev", "meaning": "Sparar som utvecklingspaket, alltså sådant som bara behövs när du bygger" },
+        { "flag": "-g", "long": "--global", "meaning": "Installerar för hela datorn, inte bara projektet" },
+        { "flag": "-E", "long": "--save-exact", "meaning": "Sparar exakt den versionen" },
+        { "flag": "--legacy-peer-deps", "meaning": "Struntar i krockar mellan paketens krav" }
+      ]
+    },
+    {
+      "command": "npm init",
+      "flags": [
+        { "flag": "-y", "long": "--yes", "meaning": "Svarar ja på alla frågor" }
+      ]
+    },
+    {
+      "command": "npm ls",
+      "flags": [
+        { "flag": "--depth", "meaning": "Hur många nivåer av paketens egna paket som visas" },
+        { "flag": "-g", "long": "--global", "meaning": "Visar det som är installerat för hela datorn" }
+      ]
+    },
+    {
+      "command": "npm create",
+      "flags": [
+        { "flag": "--", "meaning": "Allt efter -- skickas vidare till verktyget i stället för till npm" },
+        { "flag": "--template", "meaning": "Vilken mall Vite använder, till exempel react-ts" }
+      ]
+    },
+    {
+      "command": "npm run",
+      "flags": [
+        { "flag": "--", "meaning": "Allt efter -- skickas vidare till skriptet i stället för till npm" }
+      ]
+    },
+    {
+      "command": "npm audit",
+      "flags": [
+        { "flag": "--omit", "meaning": "Hoppar över en sorts paket, till exempel --omit=dev" }
+      ]
+    },
+    {
+      "command": "npx",
+      "flags": [
+        { "flag": "-y", "long": "--yes", "meaning": "Installerar paketet utan att fråga" }
+      ]
+    },
+    {
+      "command": "npx tsc",
+      "flags": [
+        { "flag": "--noEmit", "meaning": "Kollar bara typerna, skapar inga filer" },
+        { "flag": "--init", "meaning": "Skapar en tsconfig.json" },
+        { "flag": "-w", "long": "--watch", "meaning": "Kollar igen varje gång du sparar" },
+        { "flag": "-p", "long": "--project", "meaning": "Vilken tsconfig.json som används" }
+      ]
+    },
+    {
+      "command": "npx eslint",
+      "flags": [
+        { "flag": "--fix", "meaning": "Rättar det som går att rätta automatiskt" },
+        { "flag": "--max-warnings", "meaning": "Misslyckas om det finns fler varningar än så, ofta 0" }
+      ]
+    },
+    {
+      "command": "npx prettier",
+      "flags": [
+        { "flag": "-w", "long": "--write", "meaning": "Skriver ändringarna till filerna" },
+        { "flag": "-c", "long": "--check", "meaning": "Kollar bara om filerna är formaterade" }
+      ]
+    },
+    {
+      "command": "node",
+      "flags": [
+        { "flag": "-v", "long": "--version", "meaning": "Visar versionen" },
+        { "flag": "-e", "long": "--eval", "meaning": "Kör koden du skriver direkt i kommandot" },
+        { "flag": "--watch", "meaning": "Startar om varje gång du sparar" }
+      ]
+    }
   ]
 }
