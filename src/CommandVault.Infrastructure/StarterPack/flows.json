@@ -1309,11 +1309,11 @@
         "command": { "technology": "PowerShell", "template": "Get-Process -Id (Get-NetTCPConnection -LocalPort {{port}} -State Listen).OwningProcess" }
       },
       {
-        "text": "Stoppa programmet. Spara ditt arbete i det först.",
+        "text": "Stoppa programmet. Det stängs direkt, så spara ditt arbete i det först.",
         "command": { "technology": "PowerShell", "template": "Stop-Process -Id {{pid}}" }
       },
       {
-        "text": "Bara om det inte försvinner: tvinga det.",
+        "text": "Får du \"Access is denied\"? Öppna PowerShell som administratör och kör så här.",
         "command": { "technology": "PowerShell", "template": "Stop-Process -Id {{pid}} -Force" }
       },
       {
@@ -1339,7 +1339,7 @@
         "command": { "technology": "PowerShell", "template": ".\\{{fil}}" }
       },
       {
-        "text": "Får du \"running scripts is disabled\"? Tillåt egna skript. Behövs en gång per dator. Kör sedan skriptet igen.",
+        "text": "Får du \"running scripts is disabled\"? Tillåt egna skript och kör sedan skriptet igen. Behövs en gång per användare. På en jobbdator kan inställningen vara låst.",
         "command": { "technology": "PowerShell", "template": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned" }
       },
       {
