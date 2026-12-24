@@ -722,7 +722,7 @@
     "tags": ["mysql", "ubuntu", "testa databas", "installera databas", "sql"],
     "steps": [
       {
-        "text": "På din dator: skapa en container och gå in i den.",
+        "text": "På din dator: skapa en container och gå in i den. Byt namnet, till exempel till mysql-test, om test1 redan finns.",
         "command": { "technology": "Docker", "template": "docker run -it --name {{container}} {{image}} bash" }
       },
       {

@@ -555,7 +555,7 @@
           "template": "mysql -u {{användare}} -p {{databas}}",
           "whenToUse": "Som en viss användare. Lösenordet skriver du på nästa rad.",
           "parameters": {
-            "användare": "root",
+            "användare": null,
             "databas": null
           }
         }
