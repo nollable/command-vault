@@ -39,6 +39,26 @@
             "b": null,
             "nyckel": null
           }
+        },
+        {
+          "template": "SELECT * FROM {{a}} INNER JOIN {{b}} ON {{a}}.{{nyckel_a}} = {{b}}.{{nyckel_b}};",
+          "whenToUse": "Kolumnerna heter olika, till exempel Id och KundId",
+          "parameters": {
+            "a": null,
+            "b": null,
+            "nyckel_a": null,
+            "nyckel_b": null
+          }
+        },
+        {
+          "template": "SELECT * FROM {{a}} LEFT JOIN {{b}} ON {{a}}.{{nyckel_a}} = {{b}}.{{nyckel_b}};",
+          "whenToUse": "Samma sak, men alla från första tabellen, även utan träff",
+          "parameters": {
+            "a": null,
+            "b": null,
+            "nyckel_a": null,
+            "nyckel_b": null
+          }
         }
       ]
     },
@@ -189,6 +209,14 @@
             "tabell": null,
             "kolumn": null
           }
+        },
+        {
+          "template": "CREATE TABLE {{tabell}} (Id INT AUTO_INCREMENT PRIMARY KEY, {{kolumn}} VARCHAR(100) NOT NULL);",
+          "whenToUse": "MySQL, med ett id som räknas upp av sig självt",
+          "parameters": {
+            "tabell": null,
+            "kolumn": null
+          }
         }
       ]
     },
@@ -224,7 +252,11 @@
       "commands": [
         {
           "template": "BEGIN TRANSACTION;",
-          "whenToUse": "Kör före ändringen"
+          "whenToUse": "Kör före ändringen. SQL Server, Postgres och SQLite."
+        },
+        {
+          "template": "START TRANSACTION;",
+          "whenToUse": "Kör före ändringen. MySQL och Postgres."
         },
         {
           "template": "ROLLBACK;",
@@ -474,6 +506,14 @@
         {
           "template": ".tables",
           "whenToUse": "I sqlite3"
+        },
+        {
+          "template": "mysql -u {{användare}} -p -e \"SHOW TABLES IN {{måldatabas}};\"",
+          "whenToUse": "MySQL, från terminalen utan att gå in i databasen",
+          "parameters": {
+            "användare": "root",
+            "måldatabas": null
+          }
         }
       ]
     },
@@ -487,6 +527,190 @@
             "fil": null
           }
         }
+      ]
+    },
+    {
+      "title": "Installera MySQL i en container",
+      "tags": ["mysql", "apt", "ubuntu", "starta"],
+      "commands": [
+        {
+          "template": "apt update && apt install -y mysql-server",
+          "whenToUse": "I en container med Ubuntu, där du redan är root"
+        },
+        {
+          "template": "service mysql start",
+          "whenToUse": "Starta. Behövs varje gång containern har startats om."
+        }
+      ]
+    },
+    {
+      "title": "Logga in i MySQL",
+      "tags": ["mysql", "login", "öppna", "ansluta"],
+      "commands": [
+        {
+          "template": "mysql",
+          "whenToUse": "Som root på samma dator eller i samma container. På en vanlig Ubuntu-dator behövs sudo före."
+        },
+        {
+          "template": "mysql -u {{användare}} -p {{databas}}",
+          "whenToUse": "Som en viss användare. Lösenordet skriver du på nästa rad.",
+          "parameters": {
+            "användare": "root",
+            "databas": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Se vilken MySQL-version du har",
+      "tags": ["version", "mysql"],
+      "commands": [
+        {
+          "template": "SELECT VERSION();",
+          "whenToUse": "Fungerar även i Postgres"
+        }
+      ]
+    },
+    {
+      "title": "Skapa en databas",
+      "tags": ["create database", "ny"],
+      "commands": [
+        {
+          "template": "CREATE DATABASE {{databas}};",
+          "whenToUse": "Inne i databasen",
+          "parameters": {
+            "databas": null
+          }
+        },
+        {
+          "template": "mysql -u {{användare}} -p -e \"CREATE DATABASE {{måldatabas}};\"",
+          "whenToUse": "MySQL, från terminalen",
+          "parameters": {
+            "användare": "root",
+            "måldatabas": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Välja databas",
+      "tags": ["use", "byta databas"],
+      "commands": [
+        {
+          "template": "USE {{databas}};",
+          "whenToUse": "MySQL och SQL Server",
+          "parameters": {
+            "databas": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Skapa en användare i MySQL",
+      "tags": ["create user", "konto", "lösenord"],
+      "commands": [
+        {
+          "template": "CREATE USER '{{användare}}'@'localhost' IDENTIFIED BY '{{lösenord}}';",
+          "whenToUse": "Får logga in från samma dator. Byt localhost mot % om användaren ansluter från en annan dator eller container.",
+          "parameters": {
+            "användare": null,
+            "lösenord": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Hantera rättigheter i MySQL",
+      "tags": ["grant", "behörighet", "rättigheter", "show grants"],
+      "commands": [
+        {
+          "template": "GRANT SELECT, INSERT ON {{databas}}.* TO '{{användare}}'@'localhost';",
+          "whenToUse": "Ge rätt att läsa och lägga till rader, men inte ändra eller ta bort",
+          "parameters": {
+            "databas": null,
+            "användare": null
+          }
+        },
+        {
+          "template": "SHOW GRANTS FOR '{{användare}}'@'localhost';",
+          "whenToUse": "Se vad användaren får göra",
+          "parameters": {
+            "användare": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ta bort en användare i MySQL",
+      "tags": ["drop user", "radera", "konto"],
+      "commands": [
+        {
+          "template": "DROP USER '{{användare}}'@'localhost';",
+          "warning": "Kontot försvinner direkt. Appar som använder det kan inte logga in längre.",
+          "parameters": {
+            "användare": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Säkerhetskopiera en MySQL-databas",
+      "tags": ["mysqldump", "backup", "kopia", "export"],
+      "commands": [
+        {
+          "template": "mysqldump -u {{användare}} -p {{databas}} > {{fil}}",
+          "whenToUse": "Kör i Bash, inte inne i MySQL",
+          "warning": "Skriver över filen om den redan finns.",
+          "parameters": {
+            "användare": "root",
+            "databas": null,
+            "fil": "backup.sql"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Återställa en MySQL-databas",
+      "tags": ["restore", "backup", "import"],
+      "commands": [
+        {
+          "template": "mysql -u {{användare}} -p {{måldatabas}} < {{fil}}",
+          "whenToUse": "Kör i Bash, inte inne i MySQL. Databasen måste finnas.",
+          "warning": "Tabeller med samma namn raderas och ersätts med kopian.",
+          "parameters": {
+            "användare": "root",
+            "måldatabas": null,
+            "fil": "backup.sql"
+          }
+        }
+      ]
+    }
+  ],
+  "flagGroups": [
+    {
+      "command": "mysql",
+      "flags": [
+        { "flag": "-u", "long": "--user", "meaning": "Vilken användare du loggar in som" },
+        { "flag": "-p", "long": "--password", "meaning": "Frågar efter lösenordet. Ordet efter -p är databasen, inte lösenordet" },
+        { "flag": "-e", "long": "--execute", "meaning": "Kör SQL-satsen och avslutar, i stället för att öppna MySQL" },
+        { "flag": "-h", "long": "--host", "meaning": "Vilken server databasen finns på. Utan den menas samma dator" },
+        { "flag": "-P", "long": "--port", "meaning": "Vilken port databasen har, om det inte är 3306" }
+      ],
+      "combinations": [
+        {
+          "flags": "-h -P -u -p",
+          "meaning": "Logga in på en databas som finns på en annan server",
+          "template": "mysql -h {{server}} -P {{port}} -u {{användare}} -p"
+        }
+      ]
+    },
+    {
+      "command": "mysqldump",
+      "flags": [
+        { "flag": "-u", "long": "--user", "meaning": "Vilken användare du loggar in som" },
+        { "flag": "-p", "long": "--password", "meaning": "Frågar efter lösenordet. Ordet efter -p är databasen, inte lösenordet" },
+        { "flag": "--databases", "meaning": "Tar med flera databaser i samma fil" },
+        { "flag": "-d", "long": "--no-data", "meaning": "Tar bara med tabellernas utseende, inte raderna" }
       ]
     }
   ]

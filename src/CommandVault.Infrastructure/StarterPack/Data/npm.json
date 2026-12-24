@@ -215,6 +215,10 @@
       "tags": ["eslint", "lint"],
       "commands": [
         {
+          "template": "npm run lint",
+          "whenToUse": "Projektets eget kommando, om det finns i package.json"
+        },
+        {
           "template": "npx eslint .",
           "whenToUse": "Visa fel"
         },

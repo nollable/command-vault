@@ -197,6 +197,13 @@
         {
           "template": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned",
           "whenToUse": "När du får \"running scripts is disabled\""
+        },
+        {
+          "template": "Unblock-File {{fil}}",
+          "whenToUse": "Bara ett skript, som du har laddat ner och litar på",
+          "parameters": {
+            "fil": null
+          }
         }
       ]
     },

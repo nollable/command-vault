@@ -74,6 +74,6 @@ test('alla flaggor i startpaketet har en förklaring', () => {
       .map(word => `${word} i ${template}`)
   })
 
-  // Två undantag: --help finns för alla kommandon, och tar körs här inne i en container
-  expect(unexplained.filter(text => !/^--help|alpine tar/.test(text))).toEqual([])
+  // Två undantag: --help finns för alla kommandon, och tar och sh körs här inne i en container
+  expect(unexplained.filter(text => !/^--help|alpine (tar|sh)/.test(text))).toEqual([])
 })

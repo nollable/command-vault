@@ -240,6 +240,10 @@
         {
           "template": "sudo apt update && sudo apt upgrade",
           "whenToUse": "Debian, Ubuntu och Raspberry Pi OS"
+        },
+        {
+          "template": "sudo apt update",
+          "whenToUse": "Hämta bara den senaste listan över program. Inget installeras."
         }
       ]
     },
@@ -448,6 +452,32 @@
         {
           "template": "sudo apt install {{paket}}",
           "whenToUse": "Debian, Ubuntu och Raspberry Pi OS",
+          "parameters": {
+            "paket": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Söka efter ett program att installera",
+      "tags": ["apt", "search", "paket"],
+      "commands": [
+        {
+          "template": "apt search {{text}}",
+          "whenToUse": "Debian, Ubuntu och Raspberry Pi OS",
+          "parameters": {
+            "text": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Avinstallera ett program",
+      "tags": ["apt", "remove", "ta bort", "paket"],
+      "commands": [
+        {
+          "template": "sudo apt remove {{paket}}",
+          "whenToUse": "Debian, Ubuntu och Raspberry Pi OS. Inställningarna blir kvar.",
           "parameters": {
             "paket": null
           }

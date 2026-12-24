@@ -456,15 +456,19 @@
   },
   {
     "title": "Ändra rader i en databas utan att förstöra något",
-    "description": "Med en transaktion kan du ångra om det blev fel. Skrivet för SQL Server.",
-    "tags": ["update", "delete", "transaction", "sql"],
+    "description": "Med en transaktion kan du ångra om det blev fel.",
+    "tags": ["update", "delete", "transaction", "sql", "mysql"],
     "steps": [
       {
         "text": "Kör en SELECT med samma WHERE som du tänker använda. Stämmer raderna?"
       },
       {
-        "text": "Starta en transaktion.",
+        "text": "Starta en transaktion i SQL Server, Postgres eller SQLite.",
         "command": { "technology": "SQL", "template": "BEGIN TRANSACTION;" }
+      },
+      {
+        "text": "Använder du MySQL startar du den så här i stället.",
+        "command": { "technology": "SQL", "template": "START TRANSACTION;" }
       },
       {
         "text": "Gör ändringen. Kontrollera att antalet ändrade rader är det du väntade dig.",
@@ -527,6 +531,890 @@
       {
         "text": "Starta den, till exempel target/app.jar.",
         "command": { "technology": "Java och Maven", "template": "java -jar {{fil}} --spring.profiles.active={{profil}}" }
+      }
+    ]
+  },
+  {
+    "title": "Skapa en testcontainer med Ubuntu",
+    "description": "När du vill prova något i Linux utan att påverka din egen dator.",
+    "tags": ["skapa container", "testa i ubuntu", "testcontainer", "linux", "docker run"],
+    "steps": [
+      {
+        "text": "På din dator: skapa containern och gå in i den. Prompten byts till något som root@3f2a, och då är du inne.",
+        "command": { "technology": "Docker", "template": "docker run -it --name {{container}} {{image}} bash" }
+      },
+      {
+        "text": "I containern: se att det verkligen är Ubuntu. Här kan du prova vad du vill.",
+        "command": { "technology": "Bash", "template": "cat /etc/os-release" }
+      },
+      {
+        "text": "I containern: gå ut. Containern stoppas men finns kvar.",
+        "command": { "technology": "Docker", "template": "exit" }
+      },
+      {
+        "text": "På din dator: se att den finns kvar. Det ska stå Exited.",
+        "command": { "technology": "Docker", "template": "docker ps -a" }
+      },
+      {
+        "text": "På din dator: gå in igen. Det du gjorde förut är kvar.",
+        "command": { "technology": "Docker", "template": "docker start -ai {{container}}" }
+      },
+      {
+        "text": "På din dator: skriv exit och ta bort containern när du är klar. Allt du gjorde i den försvinner.",
+        "command": { "technology": "Docker", "template": "docker rm -f {{container}}" }
+      }
+    ]
+  },
+  {
+    "title": "Gå in i en container som redan kör",
+    "description": "När du vill titta på filer eller inställningar i en container som är igång.",
+    "tags": ["öppna container", "docker exec", "terminal i container", "shell", "felsök"],
+    "steps": [
+      {
+        "text": "På din dator: se vad containern heter. Namnet står längst till höger.",
+        "command": { "technology": "Docker", "template": "docker ps" }
+      },
+      {
+        "text": "På din dator: gå in i den.",
+        "command": { "technology": "Docker", "template": "docker exec -it {{container}} bash" }
+      },
+      {
+        "text": "Får du \"executable file not found\"? Då saknas bash i imagen. Använd sh i stället.",
+        "command": { "technology": "Docker", "template": "docker exec -it {{container}} sh" }
+      },
+      {
+        "text": "I containern: se miljövariablerna, till exempel vilken databas appen använder. Här kan även lösenord synas.",
+        "command": { "technology": "Bash", "template": "printenv" }
+      },
+      {
+        "text": "I containern: gå ut. Containern fortsätter att köra.",
+        "command": { "technology": "Docker", "template": "exit" }
+      }
+    ]
+  },
+  {
+    "title": "Spara data med en volym",
+    "description": "När datan ska finnas kvar även om containern tas bort.",
+    "tags": ["volym", "volume", "spara data", "data försvinner", "databas"],
+    "steps": [
+      {
+        "text": "På din dator: starta en container med en volym. Finns inte volymen skapas den. Allt i mappen /data sparas i volymen.",
+        "command": { "technology": "Docker", "template": "docker run --rm -it -v {{volym}}:{{mapp}} {{image}} bash" }
+      },
+      {
+        "text": "I containern: skapa en fil i mappen, till exempel /data/test.txt.",
+        "command": { "technology": "Bash", "template": "echo \"{{text}}\" > {{fil}}" }
+      },
+      {
+        "text": "I containern: gå ut. Containern tas bort direkt, eftersom den startades med --rm.",
+        "command": { "technology": "Docker", "template": "exit" }
+      },
+      {
+        "text": "På din dator: starta en ny container med samma volym.",
+        "command": { "technology": "Docker", "template": "docker run --rm -it -v {{volym}}:{{mapp}} {{image}} bash" }
+      },
+      {
+        "text": "I containern: läs filen. Texten ska finnas kvar, fast containern är ny.",
+        "command": { "technology": "Bash", "template": "cat {{fil}}" }
+      },
+      {
+        "text": "På din dator: skriv exit och se att volymen finns i listan.",
+        "command": { "technology": "Docker", "template": "docker volume ls" }
+      },
+      {
+        "text": "På din dator: ta bort volymen om det bara var ett test. Datan går inte att få tillbaka.",
+        "command": { "technology": "Docker", "template": "docker volume rm {{volym}}" }
+      }
+    ]
+  },
+  {
+    "title": "Kopiera filer till och från en container",
+    "description": "När du vill hämta en logg eller lägga in en testfil.",
+    "tags": ["docker cp", "flytta fil", "hämta fil", "ladda upp fil"],
+    "steps": [
+      {
+        "text": "På din dator: se vad containern heter. Den får gärna vara stoppad.",
+        "command": { "technology": "Docker", "template": "docker ps -a" }
+      },
+      {
+        "text": "På din dator: kopiera in en fil. I fältet mål skriver du mappen i containern, till exempel /tmp/. En fil med samma namn skrivs över.",
+        "command": { "technology": "Docker", "template": "docker cp {{fil}} {{container}}:{{mål}}" }
+      },
+      {
+        "text": "På din dator: gå in och kontrollera att filen kom fram, till exempel med ls /tmp. Skriv exit när du är klar.",
+        "command": { "technology": "Docker", "template": "docker exec -it {{container}} sh" }
+      },
+      {
+        "text": "På din dator: kopiera ut en fil. Skriv om fälten först: fil är nu sökvägen i containern och mål är en mapp hos dig. En punkt betyder mappen du står i.",
+        "command": { "technology": "Docker", "template": "docker cp {{container}}:{{fil}} {{mål}}" }
+      }
+    ]
+  },
+  {
+    "title": "Koppla ihop två containrar i ett nätverk",
+    "description": "När en app i en container ska nå till exempel en databas i en annan.",
+    "tags": ["network", "nätverk", "containrar pratar med varandra", "ansluta", "databas"],
+    "steps": [
+      {
+        "text": "På din dator: skapa ett nätverk.",
+        "command": { "technology": "Docker", "template": "docker network create {{nätverk}}" }
+      },
+      {
+        "text": "På din dator: starta den första containern i nätverket. Prova med imagen nginx, som är en webbserver.",
+        "command": { "technology": "Docker", "template": "docker run -d --name {{container}} --network {{nätverk}} {{image}}" }
+      },
+      {
+        "text": "På din dator: anropa den från en annan container. Containerns namn är adressen. Med nginx ska du få HTML med texten \"Welcome to nginx!\".",
+        "command": { "technology": "Docker", "template": "docker run --rm --network {{nätverk}} curlimages/curl http://{{container}}:{{containerport}}" }
+      },
+      {
+        "text": "På din dator: se vilka som är anslutna. De står under Containers.",
+        "command": { "technology": "Docker", "template": "docker network inspect {{nätverk}}" }
+      },
+      {
+        "text": "På din dator: var det bara ett test tar du bort testcontainern. Kontrollera först att det är rätt namn i fältet.",
+        "command": { "technology": "Docker", "template": "docker rm -f {{container}}" }
+      },
+      {
+        "text": "På din dator: ta sedan bort nätverket.",
+        "command": { "technology": "Docker", "template": "docker network rm {{nätverk}}" }
+      },
+      {
+        "text": "Har du redan en container som ska med i ett nätverk? Skriv dess namn i fältet container. Den behöver inte startas om.",
+        "command": { "technology": "Docker", "template": "docker network connect {{nätverk}} {{container}}" }
+      }
+    ]
+  },
+  {
+    "title": "Säkerhetskopiera och återställa en volym",
+    "description": "När du vill kunna gå tillbaka om något går fel med datan.",
+    "tags": ["backup", "volym", "volume", "restore", "kopia"],
+    "steps": [
+      {
+        "text": "På din dator: stoppa containern som använder volymen, så att inget ändras under tiden.",
+        "command": { "technology": "Docker", "template": "docker stop {{container}}" }
+      },
+      {
+        "text": "På din dator: kopiera volymen till mappen du står i. Filen får samma namn som volymen och slutar på .tar.gz.",
+        "command": { "technology": "Docker", "template": "docker run --rm -v {{volym}}:/data -v \"$(pwd)\":/backup alpine tar -czf /backup/{{volym}}.tar.gz -C /data ." }
+      },
+      {
+        "text": "På din dator: starta containern igen. Nu är kopian klar.",
+        "command": { "technology": "Docker", "template": "docker start {{container}}" }
+      },
+      {
+        "text": "Behöver du återställa? Stoppa containern först.",
+        "command": { "technology": "Docker", "template": "docker stop {{container}}" }
+      },
+      {
+        "text": "På din dator: ersätt innehållet i volymen med kopian. Allt som ändrats sedan kopian togs försvinner.",
+        "command": { "technology": "Docker", "template": "docker run --rm -v {{volym}}:/data -v \"$(pwd)\":/backup alpine sh -c \"tar -tzf /backup/{{volym}}.tar.gz > /dev/null && find /data -mindepth 1 -delete && tar -xzf /backup/{{volym}}.tar.gz -C /data\"" }
+      },
+      {
+        "text": "På din dator: starta containern och kontrollera att datan är tillbaka.",
+        "command": { "technology": "Docker", "template": "docker start {{container}}" }
+      }
+    ]
+  },
+  {
+    "title": "Installera MySQL i en Ubuntu-container",
+    "description": "När du vill öva på MySQL utan att installera något på din egen dator.",
+    "tags": ["mysql", "ubuntu", "testa databas", "installera databas", "sql"],
+    "steps": [
+      {
+        "text": "På din dator: skapa en container och gå in i den.",
+        "command": { "technology": "Docker", "template": "docker run -it --name {{container}} {{image}} bash" }
+      },
+      {
+        "text": "I containern: installera MySQL. Det tar någon minut.",
+        "command": { "technology": "SQL", "template": "apt update && apt install -y mysql-server" }
+      },
+      {
+        "text": "I containern: starta MySQL. Det ska stå OK. En varning om /nonexistent gör inget.",
+        "command": { "technology": "SQL", "template": "service mysql start" }
+      },
+      {
+        "text": "I containern: öppna MySQL. Prompten byts till mysql>.",
+        "command": { "technology": "SQL", "template": "mysql" }
+      },
+      {
+        "text": "I MySQL: kontrollera att det svarar. Glöm inte semikolonet på slutet.",
+        "command": { "technology": "SQL", "template": "SELECT VERSION();" }
+      },
+      {
+        "text": "Skriv exit för att lämna MySQL och exit en gång till för att lämna containern. Så här kommer du tillbaka. Starta sedan MySQL igen som i steg 3.",
+        "command": { "technology": "Docker", "template": "docker start -ai {{container}}" }
+      }
+    ]
+  },
+  {
+    "title": "Skapa en databas och ändra rader i MySQL",
+    "description": "När du vill öva på grunderna: skapa, lägga till, hämta, ändra och ta bort.",
+    "tags": ["skapa databas", "skapa tabell", "mysql", "insert", "select", "update", "delete", "crud"],
+    "steps": [
+      {
+        "text": "I containern: öppna MySQL.",
+        "command": { "technology": "SQL", "template": "mysql" }
+      },
+      {
+        "text": "I MySQL: skapa en databas, till exempel ovning.",
+        "command": { "technology": "SQL", "template": "CREATE DATABASE {{databas}};" }
+      },
+      {
+        "text": "I MySQL: välj den. Det ska stå \"Database changed\".",
+        "command": { "technology": "SQL", "template": "USE {{databas}};" }
+      },
+      {
+        "text": "I MySQL: skapa en tabell, till exempel bocker med kolumnen titel.",
+        "command": { "technology": "SQL", "template": "CREATE TABLE {{tabell}} (Id INT AUTO_INCREMENT PRIMARY KEY, {{kolumn}} VARCHAR(100) NOT NULL);" }
+      },
+      {
+        "text": "I MySQL: lägg till en rad. Id fylls i av sig självt.",
+        "command": { "technology": "SQL", "template": "INSERT INTO {{tabell}} ({{kolumn}}) VALUES ('{{värde}}');" }
+      },
+      {
+        "text": "I MySQL: hämta alla rader. Kör det här igen efter varje ändring.",
+        "command": { "technology": "SQL", "template": "SELECT * FROM {{tabell}};" }
+      },
+      {
+        "text": "I MySQL: skriv ett nytt värde i fältet och ändra raden. Det ska stå \"Changed: 1\".",
+        "command": { "technology": "SQL", "template": "UPDATE {{tabell}} SET {{kolumn}} = '{{värde}}' WHERE {{id_kolumn}} = {{id}};" }
+      },
+      {
+        "text": "I MySQL: ta bort raden. Det ska stå \"1 row affected\".",
+        "command": { "technology": "SQL", "template": "DELETE FROM {{tabell}} WHERE {{id_kolumn}} = {{id}};" }
+      }
+    ]
+  },
+  {
+    "title": "Skapa en MySQL-användare med begränsade rättigheter",
+    "description": "När en app ska nå databasen men inte få göra allt.",
+    "tags": ["mysql", "behörighet", "rättigheter", "grant", "konto", "lösenord"],
+    "steps": [
+      {
+        "text": "I MySQL, som root: skapa användaren.",
+        "command": { "technology": "SQL", "template": "CREATE USER '{{användare}}'@'localhost' IDENTIFIED BY '{{lösenord}}';" }
+      },
+      {
+        "text": "I MySQL: låt användaren läsa och lägga till rader i en databas, men inget mer.",
+        "command": { "technology": "SQL", "template": "GRANT SELECT, INSERT ON {{databas}}.* TO '{{användare}}'@'localhost';" }
+      },
+      {
+        "text": "I MySQL: kontrollera rättigheterna. Raden med USAGE betyder bara att användaren får logga in.",
+        "command": { "technology": "SQL", "template": "SHOW GRANTS FOR '{{användare}}'@'localhost';" }
+      },
+      {
+        "text": "I containern: skriv exit och logga in som den nya användaren.",
+        "command": { "technology": "SQL", "template": "mysql -u {{användare}} -p {{databas}}" }
+      },
+      {
+        "text": "I MySQL: hämta rader ur en tabell som finns. Det ska fungera.",
+        "command": { "technology": "SQL", "template": "SELECT * FROM {{tabell}};" }
+      },
+      {
+        "text": "I MySQL: försök skapa en tabell. Du ska få \"CREATE command denied\", och då fungerar begränsningen.",
+        "command": { "technology": "SQL", "template": "CREATE TABLE {{tabell}} (Id INT AUTO_INCREMENT PRIMARY KEY, {{kolumn}} VARCHAR(100) NOT NULL);" }
+      },
+      {
+        "text": "Var det bara ett test? Skriv exit, öppna MySQL som root och ta bort användaren.",
+        "command": { "technology": "SQL", "template": "DROP USER '{{användare}}'@'localhost';" }
+      }
+    ]
+  },
+  {
+    "title": "Säkerhetskopiera och återställa en MySQL-databas",
+    "description": "Före en riskabel ändring, eller när datan ska flyttas.",
+    "tags": ["backup", "mysqldump", "restore", "kopia", "mysql"],
+    "steps": [
+      {
+        "text": "I containern, inte i MySQL: spara databasen i en fil. Är du root i en container utan lösenord trycker du bara Enter.",
+        "command": { "technology": "SQL", "template": "mysqldump -u {{användare}} -p {{databas}} > {{fil}}" }
+      },
+      {
+        "text": "I containern: titta på början av filen. Det ska stå \"MySQL dump\" på första raden.",
+        "command": { "technology": "Bash", "template": "head -n {{rader}} {{fil}}" }
+      },
+      {
+        "text": "I containern: skapa en ny, tom databas att prova kopian i. Välj ett annat namn än den riktiga har.",
+        "command": { "technology": "SQL", "template": "mysql -u {{användare}} -p -e \"CREATE DATABASE {{måldatabas}};\"" }
+      },
+      {
+        "text": "I containern: läs in kopian i den nya databasen. Det kommer inget svar när det går bra.",
+        "command": { "technology": "SQL", "template": "mysql -u {{användare}} -p {{måldatabas}} < {{fil}}" }
+      },
+      {
+        "text": "I containern: kontrollera att tabellerna kom med. Först när det stämmer vet du att kopian fungerar.",
+        "command": { "technology": "SQL", "template": "mysql -u {{användare}} -p -e \"SHOW TABLES IN {{måldatabas}};\"" }
+      }
+    ]
+  },
+  {
+    "title": "Hämta data ur två tabeller",
+    "description": "När det du söker är uppdelat, till exempel kunder i en tabell och deras ordrar i en annan.",
+    "tags": ["join", "inner join", "left join", "slå ihop tabeller", "koppla"],
+    "steps": [
+      {
+        "text": "Titta på båda tabellerna, en i taget. Leta efter kolumnerna som hör ihop, till exempel Id i kunder och KundId i ordrar.",
+        "command": { "technology": "SQL", "template": "SELECT * FROM {{tabell}};" }
+      },
+      {
+        "text": "Hämta raderna som finns i båda. Fältet a är första tabellen och nyckel_a dess kolumn, b och nyckel_b hör till den andra.",
+        "command": { "technology": "SQL", "template": "SELECT * FROM {{a}} INNER JOIN {{b}} ON {{a}}.{{nyckel_a}} = {{b}}.{{nyckel_b}};" }
+      },
+      {
+        "text": "Vill du ha med alla från första tabellen, även kunder utan ordrar? Det som saknas visas som NULL.",
+        "command": { "technology": "SQL", "template": "SELECT * FROM {{a}} LEFT JOIN {{b}} ON {{a}}.{{nyckel_a}} = {{b}}.{{nyckel_b}};" }
+      },
+      {
+        "text": "Vill du bara se dem som saknar träff, till exempel kunder utan ordrar?",
+        "command": { "technology": "SQL", "template": "SELECT a.* FROM {{a}} a LEFT JOIN {{b}} b ON a.{{nyckel_a}} = b.{{nyckel_b}} WHERE b.{{nyckel_b}} IS NULL;" }
+      }
+    ]
+  },
+  {
+    "title": "Ångra en ändring eller en commit",
+    "description": "När något blev fel. Vilket steg du behöver beror på hur långt ändringen har kommit.",
+    "tags": ["ångra", "undo", "ångra commit", "fel commit", "återställ", "reset", "revert"],
+    "steps": [
+      {
+        "text": "Se hur långt ändringen har kommit.",
+        "command": { "technology": "Git", "template": "git status" }
+      },
+      {
+        "text": "Du har kört git add men inte git commit: ta bort filen från det som ska med. Ändringen ligger kvar i filen.",
+        "command": { "technology": "Git", "template": "git restore --staged {{fil}}" }
+      },
+      {
+        "text": "Du vill kasta ändringen i filen helt. Den går inte att få tillbaka.",
+        "command": { "technology": "Git", "template": "git restore {{fil}}" }
+      },
+      {
+        "text": "Du har gjort en commit men inte pushat: ta bort commiten. Ändringarna ligger kvar, redo för en ny commit.",
+        "command": { "technology": "Git", "template": "git reset --soft HEAD~1" }
+      },
+      {
+        "text": "Du har pushat: gör en ny commit som tar bort ändringen. HEAD är den senaste commiten. En editor öppnas, och i vi sparar du med :wq.",
+        "command": { "technology": "Git", "template": "git revert {{commit}}" }
+      },
+      {
+        "text": "Skicka upp den nya commiten. Behövs bara efter git revert.",
+        "command": { "technology": "Git", "template": "git push" }
+      }
+    ]
+  },
+  {
+    "title": "Uppdatera din branch med det senaste från main",
+    "description": "När main har ändrats medan du har jobbat i din branch.",
+    "tags": ["uppdatera branch", "synka", "merge", "rebase", "main"],
+    "steps": [
+      {
+        "text": "Se att allt är sparat i en commit. Det ska stå \"nothing to commit\".",
+        "command": { "technology": "Git", "template": "git status" }
+      },
+      {
+        "text": "Hämta main och slå ihop den med din branch.",
+        "command": { "technology": "Git", "template": "git fetch origin && git merge origin/{{huvudbranch}}" }
+      },
+      {
+        "text": "Står det CONFLICT? Följ flödet \"Lösa en mergekonflikt\" och kom sedan tillbaka hit."
+      },
+      {
+        "text": "Bygg och kör testerna. Ändringarna kan krocka även om Git inte säger något."
+      },
+      {
+        "text": "Skicka upp branchen.",
+        "command": { "technology": "Git", "template": "git push" }
+      },
+      {
+        "text": "Vill du ha en rak historik, och är ensam om branchen? Kör det här i stället för merge.",
+        "command": { "technology": "Git", "template": "git fetch origin && git rebase origin/{{huvudbranch}}" }
+      },
+      {
+        "text": "Efter en rebase räcker inte vanlig push. Kör det här, men aldrig på main.",
+        "command": { "technology": "Git", "template": "git push --force-with-lease" }
+      }
+    ]
+  },
+  {
+    "title": "Sluta spåra en fil som kom med av misstag",
+    "description": "När en .env-fil, byggfiler eller något annat onödigt har hamnat i repot.",
+    "tags": ["gitignore", "ta bort fil från git", "env", "hemlighet", "node_modules"],
+    "steps": [
+      {
+        "text": "Skriv filens namn på en egen rad i filen .gitignore, så att den inte kommer med igen."
+      },
+      {
+        "text": "Ta bort filen från Git. Den ligger kvar på din dator. För en hel mapp skriver du git rm -r --cached och mappens namn.",
+        "command": { "technology": "Git", "template": "git rm --cached {{fil}}" }
+      },
+      {
+        "text": "Lägg till ändringen i .gitignore.",
+        "command": { "technology": "Git", "template": "git add ." }
+      },
+      {
+        "text": "Kontrollera. Filen ska stå som deleted, och .gitignore ska vara med.",
+        "command": { "technology": "Git", "template": "git status" }
+      },
+      {
+        "text": "Spara i en commit.",
+        "command": { "technology": "Git", "template": "git commit -m \"{{meddelande}}\"" }
+      },
+      {
+        "text": "Skicka upp. När andra hämtar ändringen försvinner filen hos dem.",
+        "command": { "technology": "Git", "template": "git push" }
+      },
+      {
+        "text": "Fanns det lösenord eller nycklar i filen? Byt dem direkt. De går fortfarande att läsa i historiken."
+      }
+    ]
+  },
+  {
+    "title": "Hitta tillbaka till en försvunnen commit",
+    "description": "När du har kört reset eller tagit bort en branch och saknar ditt arbete.",
+    "tags": ["reflog", "försvunnen", "rädda", "tappat commit", "återställ"],
+    "steps": [
+      {
+        "text": "Se allt du har gjort, senast först. Leta efter raden med rätt meddelande och kopiera koden längst till vänster.",
+        "command": { "technology": "Git", "template": "git reflog" }
+      },
+      {
+        "text": "Kontrollera att det är rätt commit. Byt ut HEAD mot koden du kopierade.",
+        "command": { "technology": "Git", "template": "git show {{commit}}" }
+      },
+      {
+        "text": "Skapa en ny branch från den. Nu är arbetet räddat.",
+        "command": { "technology": "Git", "template": "git switch -c {{branch}} {{commit}}" }
+      },
+      {
+        "text": "Se att commiten finns med i historiken.",
+        "command": { "technology": "Git", "template": "git log --oneline --graph --all" }
+      }
+    ]
+  },
+  {
+    "title": "Städa gamla branches",
+    "description": "När pull requests är ihopslagna och listan över branches har blivit lång.",
+    "tags": ["städa branch", "ta bort branch", "gren", "prune"],
+    "steps": [
+      {
+        "text": "Gå till main: git switch main"
+      },
+      {
+        "text": "Hämta det senaste.",
+        "command": { "technology": "Git", "template": "git pull" }
+      },
+      {
+        "text": "Ta bort minnet av branches som inte längre finns på GitHub. Dina egna branches ligger kvar.",
+        "command": { "technology": "Git", "template": "git fetch --prune" }
+      },
+      {
+        "text": "Se vilka som är ihopslagna. Ta inte bort main. Branches som slogs ihop med \"Squash and merge\" kommer inte med här.",
+        "command": { "technology": "Git", "template": "git branch --merged" }
+      },
+      {
+        "text": "Ta bort en i taget. Git säger nej om något inte är ihopslaget.",
+        "command": { "technology": "Git", "template": "git branch -d {{branch}}" }
+      }
+    ]
+  },
+  {
+    "title": "Starta ett .NET-projekt från GitHub",
+    "description": "När du har fått ett projekt som ska köras på din dator för första gången.",
+    "tags": ["dotnet", "klona", "kör projekt", "user-secrets", "komma igång"],
+    "steps": [
+      {
+        "text": "Hämta projektet.",
+        "command": { "technology": "Git", "template": "git clone {{url}}" }
+      },
+      {
+        "text": "Gå till mappen där projektets .csproj-fil ligger.",
+        "command": { "technology": "Bash", "template": "cd {{mapp}}" }
+      },
+      {
+        "text": "Bygg. Paketen hämtas samtidigt. Klagar den på versionen saknar du rätt .NET SDK.",
+        "command": { "technology": ".NET", "template": "dotnet build" }
+      },
+      {
+        "text": "Lägg in hemligheter som inte finns i repot, till exempel ConnectionStrings:Default. Läs i README vilka som behövs.",
+        "command": { "technology": ".NET", "template": "dotnet user-secrets set \"{{nyckel}}\" \"{{värde}}\"" }
+      },
+      {
+        "text": "Använder projektet EF Core? Skapa databasen. Saknas kommandot kör du dotnet tool install --global dotnet-ef först.",
+        "command": { "technology": ".NET", "template": "dotnet ef database update" }
+      },
+      {
+        "text": "Starta. Adressen står efter \"Now listening on\".",
+        "command": { "technology": ".NET", "template": "dotnet run" }
+      }
+    ]
+  },
+  {
+    "title": "Uppdatera NuGet-paket och hitta sårbara",
+    "description": "När projektet har legat ett tag, eller när GitHub varnar för ett paket.",
+    "tags": ["nuget", "uppdatera paket", "sårbarhet", "säkerhet", "outdated"],
+    "steps": [
+      {
+        "text": "Leta efter kända säkerhetshål. Börja med dem.",
+        "command": { "technology": ".NET", "template": "dotnet list package --vulnerable --include-transitive" }
+      },
+      {
+        "text": "Se vilka paket som har en nyare version. Ändras första siffran kan något sluta fungera.",
+        "command": { "technology": ".NET", "template": "dotnet list package --outdated" }
+      },
+      {
+        "text": "Stå i projektets mapp och uppdatera ett paket i taget. Du får den senaste versionen. EF Core bör ha samma första siffra som din .NET-version, så lägg till till exempel --version 10.0.0 där.",
+        "command": { "technology": ".NET", "template": "dotnet add package {{paket}}" }
+      },
+      {
+        "text": "Kontrollera att det bygger.",
+        "command": { "technology": ".NET", "template": "dotnet build" }
+      },
+      {
+        "text": "Kör testerna innan du tar nästa paket.",
+        "command": { "technology": ".NET", "template": "dotnet test" }
+      }
+    ]
+  },
+  {
+    "title": "Skapa ett nytt React-projekt",
+    "description": "När du vill börja på en ny webbsida med React och TypeScript.",
+    "tags": ["react", "vite", "nytt projekt", "typescript", "frontend"],
+    "steps": [
+      {
+        "text": "Se att du har Node 22 eller senare.",
+        "command": { "technology": "npm och TypeScript", "template": "node -v" }
+      },
+      {
+        "text": "Skapa projektet. Det hamnar i en ny mapp med samma namn. Tryck Enter på frågorna, men svara nej om den vill installera och starta. Det gör du i nästa steg.",
+        "command": { "technology": "npm och TypeScript", "template": "npm create vite@latest {{namn}} -- --template react-ts" }
+      },
+      {
+        "text": "Gå in i mappen.",
+        "command": { "technology": "Bash", "template": "cd {{mapp}}" }
+      },
+      {
+        "text": "Installera paketen.",
+        "command": { "technology": "npm och TypeScript", "template": "npm install" }
+      },
+      {
+        "text": "Starta och öppna adressen som visas, oftast http://localhost:5173. Sidan ändras direkt när du sparar i src/App.tsx.",
+        "command": { "technology": "npm och TypeScript", "template": "npm run {{skript}}" }
+      },
+      {
+        "text": "Tryck Ctrl+C för att stoppa. Kontrollera sedan att projektet går att bygga.",
+        "command": { "technology": "npm och TypeScript", "template": "npm run build" }
+      }
+    ]
+  },
+  {
+    "title": "Kontrollera frontend-koden före push",
+    "description": "När du vill hitta felen själv innan GitHub gör det.",
+    "tags": ["lint", "test", "bygg", "ci", "före push", "eslint"],
+    "steps": [
+      {
+        "text": "Leta efter fel och slarv i koden.",
+        "command": { "technology": "npm och TypeScript", "template": "npm run lint" }
+      },
+      {
+        "text": "Använder projektet ESLint? Då kan en del rättas av sig självt.",
+        "command": { "technology": "npm och TypeScript", "template": "npx eslint . --fix" }
+      },
+      {
+        "text": "Kör testerna. Står det \"Missing script\" har projektet inga.",
+        "command": { "technology": "npm och TypeScript", "template": "npm test" }
+      },
+      {
+        "text": "Bygg. I ett projekt från Vite kontrolleras även typerna här.",
+        "command": { "technology": "npm och TypeScript", "template": "npm run build" }
+      },
+      {
+        "text": "Se vilka filer som har ändrats innan du gör en commit.",
+        "command": { "technology": "Git", "template": "git status -sb" }
+      }
+    ]
+  },
+  {
+    "title": "Laga trasiga npm-paket",
+    "description": "När projektet slutar fungera efter ett branchbyte eller en uppdatering.",
+    "tags": ["node_modules", "npm fel", "module not found", "installera om"],
+    "steps": [
+      {
+        "text": "Stoppa utvecklingsservern med Ctrl+C. Installera sedan om exakt det som står i package-lock.json. Mappen node_modules tas bort och skapas på nytt.",
+        "command": { "technology": "npm och TypeScript", "template": "npm ci" }
+      },
+      {
+        "text": "Säger npm ci att filerna inte stämmer överens? Installera om så här i Bash.",
+        "command": { "technology": "npm och TypeScript", "template": "rm -rf node_modules && npm install" }
+      },
+      {
+        "text": "Eller så här i PowerShell.",
+        "command": { "technology": "npm och TypeScript", "template": "Remove-Item node_modules -Recurse -Force; npm install" }
+      },
+      {
+        "text": "Se vad som är installerat. Fel visas som missing eller invalid.",
+        "command": { "technology": "npm och TypeScript", "template": "npm ls --depth=0" }
+      },
+      {
+        "text": "Fungerar det fortfarande inte? Kontrollera att du har den Node-version som projektet kräver.",
+        "command": { "technology": "npm och TypeScript", "template": "node -v" }
+      },
+      {
+        "text": "Starta igen.",
+        "command": { "technology": "npm och TypeScript", "template": "npm run {{skript}}" }
+      }
+    ]
+  },
+  {
+    "title": "Skapa ett nytt Maven-projekt",
+    "description": "När du vill börja på ett nytt Java-program med tester.",
+    "tags": ["java", "maven", "nytt projekt", "mvn", "archetype"],
+    "steps": [
+      {
+        "text": "Kontrollera att du har Java 17 eller senare.",
+        "command": { "technology": "Java och Maven", "template": "java -version" }
+      },
+      {
+        "text": "Skapa projektet. Grupp är till exempel com.example. I PowerShell måste varje del som börjar med -D stå inom citattecken.",
+        "command": { "technology": "Java och Maven", "template": "mvn archetype:generate -DgroupId={{grupp}} -DartifactId={{namn}} -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.5 -DinteractiveMode=false" }
+      },
+      {
+        "text": "Gå in i mappen, som heter som projektet.",
+        "command": { "technology": "Bash", "template": "cd {{mapp}}" }
+      },
+      {
+        "text": "Bygg och kör testerna. Det ska stå BUILD SUCCESS.",
+        "command": { "technology": "Java och Maven", "template": "mvn clean package" }
+      },
+      {
+        "text": "Kör programmet. Fil är jar-filen i mappen target och klass är till exempel com.example.App. Du ska se \"Hello World!\".",
+        "command": { "technology": "Java och Maven", "template": "java -cp {{fil}} {{klass}}" }
+      }
+    ]
+  },
+  {
+    "title": "Kopiera filer till och från en server",
+    "description": "När du ska lägga upp filer på en server eller hämta hem en logg.",
+    "tags": ["scp", "rsync", "ladda upp", "ladda ner", "server", "flytta filer"],
+    "steps": [
+      {
+        "text": "På din dator: kopiera en mapp till servern. Mål är mappen på servern, och en punkt betyder din hemmapp där.",
+        "command": { "technology": "SSH och nätverk", "template": "scp -r {{mapp}} {{användare}}@{{server}}:{{mål}}" }
+      },
+      {
+        "text": "På din dator: kontrollera att filerna kom fram. Skriv till exempel ls som kommando.",
+        "command": { "technology": "SSH och nätverk", "template": "ssh {{användare}}@{{server}} \"{{kommando}}\"" }
+      },
+      {
+        "text": "På din dator: hämta en fil från servern. Skriv om mål först, det är nu en mapp hos dig. En punkt betyder mappen du står i.",
+        "command": { "technology": "SSH och nätverk", "template": "scp {{användare}}@{{server}}:{{fil}} {{mål}}" }
+      },
+      {
+        "text": "Ska du kopiera samma mapp ofta? Det här skickar bara det som har ändrats. Mål är mappen på servern igen. Finns inte i Windows utan WSL.",
+        "command": { "technology": "SSH och nätverk", "template": "rsync -avz {{mapp}}/ {{användare}}@{{server}}:{{mål}}/" }
+      }
+    ]
+  },
+  {
+    "title": "Ta reda på varför en server inte svarar",
+    "description": "När du inte kommer in med SSH eller en sida inte laddas.",
+    "tags": ["felsök", "anslutning", "timeout", "connection refused", "ssh fungerar inte", "ping"],
+    "steps": [
+      {
+        "text": "Kontrollera att namnet leder till en adress. Skriver du en IP-adress hoppar du över det här.",
+        "command": { "technology": "SSH och nätverk", "template": "nslookup {{domän}}" }
+      },
+      {
+        "text": "Se om servern svarar. Vissa servrar svarar aldrig på ping, så fortsätt även om det är tyst.",
+        "command": { "technology": "SSH och nätverk", "template": "ping {{server}}" }
+      },
+      {
+        "text": "Testa porten: 22 för SSH, 443 för https. \"Refused\" betyder att servern nås men att inget lyssnar på porten. Händer inget alls är det oftast en brandvägg.",
+        "command": { "technology": "SSH och nätverk", "template": "nc -zv {{server}} {{port}}" }
+      },
+      {
+        "text": "Är porten öppen men du kommer inte in? Se var inloggningen tar stopp.",
+        "command": { "technology": "SSH och nätverk", "template": "ssh -v {{användare}}@{{server}}" }
+      },
+      {
+        "text": "Kommer du åt servern på något annat sätt? Kontrollera där om brandväggen släpper in porten.",
+        "command": { "technology": "SSH och nätverk", "template": "sudo ufw status" }
+      }
+    ]
+  },
+  {
+    "title": "Installera ett program på Linux",
+    "description": "När du behöver ett nytt program på Ubuntu, Debian eller Raspberry Pi OS.",
+    "tags": ["apt", "installera", "program", "paket", "ubuntu"],
+    "steps": [
+      {
+        "text": "Hämta den senaste listan över program. Annars kan du få \"Unable to locate package\".",
+        "command": { "technology": "Bash", "template": "sudo apt update" }
+      },
+      {
+        "text": "Sök om du inte vet vad paketet heter.",
+        "command": { "technology": "Bash", "template": "apt search {{text}}" }
+      },
+      {
+        "text": "Installera det.",
+        "command": { "technology": "Bash", "template": "sudo apt install {{paket}}" }
+      },
+      {
+        "text": "Kontrollera att det finns. Du ska få en sökväg, till exempel /usr/bin/git. Programmet kan heta något annat än paketet.",
+        "command": { "technology": "Bash", "template": "which {{program}}" }
+      },
+      {
+        "text": "Behöver du det inte längre? Avinstallera det.",
+        "command": { "technology": "Bash", "template": "sudo apt remove {{paket}}" }
+      }
+    ]
+  },
+  {
+    "title": "Köra ett skript automatiskt med cron",
+    "description": "När något ska göras varje natt, till exempel en säkerhetskopia.",
+    "tags": ["cron", "crontab", "schemalägg", "automatiskt", "varje dag"],
+    "steps": [
+      {
+        "text": "Gör skriptet körbart.",
+        "command": { "technology": "Bash", "template": "chmod +x {{fil}}" }
+      },
+      {
+        "text": "Kör det själv en gång, så att du vet att det fungerar.",
+        "command": { "technology": "Bash", "template": "./{{fil}}" }
+      },
+      {
+        "text": "Se vilken mapp du står i. Cron behöver hela sökvägen till skriptet.",
+        "command": { "technology": "Bash", "template": "pwd" }
+      },
+      {
+        "text": "Öppna schemat och lägg till en rad sist. Den här kör varje natt klockan 03:00 och sparar det som skrivs ut: 0 3 * * * /hela/sökvägen/backup.sh >> /hela/sökvägen/backup.log 2>&1",
+        "command": { "technology": "Bash", "template": "crontab -e" }
+      },
+      {
+        "text": "Kontrollera att raden sparades.",
+        "command": { "technology": "Bash", "template": "crontab -l" }
+      },
+      {
+        "text": "Titta i loggen nästa dag. Tjänsten heter cron på Ubuntu och Debian.",
+        "command": { "technology": "Bash", "template": "journalctl -u {{tjänst}} -n {{rader}} -f" }
+      }
+    ]
+  },
+  {
+    "title": "Frigöra en upptagen port i Windows",
+    "description": "När du får \"address already in use\" i Windows.",
+    "tags": ["port", "address already in use", "upptagen", "windows", "döda process"],
+    "steps": [
+      {
+        "text": "Se vilket program som har porten. Siffran i kolumnen Id behöver du i nästa steg. Heter det något med docker eller wsl är det en container du ska stoppa i stället.",
+        "command": { "technology": "PowerShell", "template": "Get-Process -Id (Get-NetTCPConnection -LocalPort {{port}} -State Listen).OwningProcess" }
+      },
+      {
+        "text": "Stoppa programmet. Spara ditt arbete i det först.",
+        "command": { "technology": "PowerShell", "template": "Stop-Process -Id {{pid}}" }
+      },
+      {
+        "text": "Bara om det inte försvinner: tvinga det.",
+        "command": { "technology": "PowerShell", "template": "Stop-Process -Id {{pid}} -Force" }
+      },
+      {
+        "text": "Kör det första steget igen. Får du ett rött fel om att inget hittades är porten ledig.",
+        "command": { "technology": "PowerShell", "template": "Get-Process -Id (Get-NetTCPConnection -LocalPort {{port}} -State Listen).OwningProcess" }
+      }
+    ]
+  },
+  {
+    "title": "Skapa och köra ett PowerShell-skript",
+    "description": "När du vill spara flera kommandon i en fil och köra dem i ett svep.",
+    "tags": ["ps1", "skript", "script", "running scripts is disabled", "execution policy"],
+    "steps": [
+      {
+        "text": "Skapa en tom fil, till exempel stada.ps1.",
+        "command": { "technology": "PowerShell", "template": "New-Item -ItemType File {{fil}}" }
+      },
+      {
+        "text": "Öppna filen i en editor, till exempel med notepad och filnamnet. Skriv dina kommandon, ett per rad, och spara."
+      },
+      {
+        "text": "Kör skriptet.",
+        "command": { "technology": "PowerShell", "template": ".\\{{fil}}" }
+      },
+      {
+        "text": "Får du \"running scripts is disabled\"? Tillåt egna skript. Behövs en gång per dator. Kör sedan skriptet igen.",
+        "command": { "technology": "PowerShell", "template": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned" }
+      },
+      {
+        "text": "Har du laddat ner skriptet och får \"is not digitally signed\"? Läs igenom det först. Litar du på det häver du spärren.",
+        "command": { "technology": "PowerShell", "template": "Unblock-File {{fil}}" }
+      }
+    ]
+  },
+  {
+    "title": "Redigera en fil med nano",
+    "description": "När du ska ändra något i en fil på en server och vill ha en enkel editor.",
+    "tags": ["nano", "redigera", "ändra fil", "editor", "spara"],
+    "steps": [
+      {
+        "text": "Öppna filen. Finns den inte skapas den när du sparar.",
+        "command": { "technology": "nano", "template": "nano {{fil}}" }
+      },
+      {
+        "text": "Sök dig fram till rätt ställe. Skriv ordet och tryck Enter.",
+        "command": { "technology": "nano", "template": "Ctrl+W" }
+      },
+      {
+        "text": "Skriv din ändring direkt, precis som i Anteckningar. En hel rad klipper du ut så här.",
+        "command": { "technology": "nano", "template": "Ctrl+K" }
+      },
+      {
+        "text": "Flytta markören och klistra in raden.",
+        "command": { "technology": "nano", "template": "Ctrl+U" }
+      },
+      {
+        "text": "Blev det fel? Ångra.",
+        "command": { "technology": "nano", "template": "Alt+U" }
+      },
+      {
+        "text": "Spara. Tryck Enter för att behålla filnamnet.",
+        "command": { "technology": "nano", "template": "Ctrl+O, Enter" }
+      },
+      {
+        "text": "Avsluta. Frågar nano om du vill spara trycker du Y för ja eller N för nej.",
+        "command": { "technology": "nano", "template": "Ctrl+X" }
+      }
+    ]
+  },
+  {
+    "title": "Flytta, kopiera och ersätta text i vi",
+    "description": "När du ska ändra mer än ett ord i en fil med vi.",
+    "tags": ["vi", "vim", "kopiera rad", "flytta rad", "sök och ersätt"],
+    "steps": [
+      {
+        "text": "Öppna filen. Tryck Esc före varje steg om du är osäker på vilket läge du är i.",
+        "command": { "technology": "vi och Vim", "template": "vi {{fil}}" }
+      },
+      {
+        "text": "Flytta en rad: ställ dig på den och klipp ut den.",
+        "command": { "technology": "vi och Vim", "template": "dd" }
+      },
+      {
+        "text": "Gå till raden ovanför den nya platsen och klistra in.",
+        "command": { "technology": "vi och Vim", "template": "p" }
+      },
+      {
+        "text": "Kopiera en rad: ställ dig på den, kör det här och klistra sedan in med p.",
+        "command": { "technology": "vi och Vim", "template": "yy" }
+      },
+      {
+        "text": "Ersätt ett ord i hela filen. Vim frågar för varje träff: y för ja, n för nej.",
+        "command": { "technology": "vi och Vim", "template": ":%s/{{gammal}}/{{ny}}/gc" }
+      },
+      {
+        "text": "Blev det fel? Ångra. Tryck flera gånger för att backa längre.",
+        "command": { "technology": "vi och Vim", "template": "u" }
+      },
+      {
+        "text": "Spara och avsluta.",
+        "command": { "technology": "vi och Vim", "template": ":wq" }
       }
     ]
   }
