@@ -539,5 +539,222 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "docker run",
+      "flags": [
+        { "flag": "-d", "long": "--detach", "meaning": "Kör i bakgrunden, så att du får tillbaka terminalen" },
+        { "flag": "-i", "long": "--interactive", "meaning": "Håller inmatningen öppen, så att det du skriver når programmet i containern" },
+        { "flag": "-t", "long": "--tty", "meaning": "Ger containern en terminal, så att du får en prompt och färger" },
+        { "flag": "-p", "long": "--publish", "meaning": "Öppnar en port. Skrivs dator:container, till exempel 8080:80" },
+        { "flag": "-P", "long": "--publish-all", "meaning": "Öppnar alla portar som imagen har angett, på slumpade portar på datorn" },
+        { "flag": "-v", "long": "--volume", "meaning": "Kopplar en volym eller mapp till containern. Skrivs källa:mapp i containern" },
+        { "flag": "-e", "long": "--env", "meaning": "Sätter en miljövariabel i containern" },
+        { "flag": "--env-file", "meaning": "Läser miljövariabler från en fil" },
+        { "flag": "--name", "meaning": "Ger containern ett namn du väljer själv" },
+        { "flag": "--rm", "meaning": "Tar bort containern när den stoppas" },
+        { "flag": "--network", "meaning": "Ansluter containern till ett nätverk" },
+        { "flag": "--restart", "meaning": "När containern ska startas om av sig själv, till exempel unless-stopped" },
+        { "flag": "-w", "long": "--workdir", "meaning": "Mappen som kommandot körs i inne i containern" },
+        { "flag": "-u", "long": "--user", "meaning": "Vilken användare kommandot körs som" }
+      ],
+      "combinations": [
+        {
+          "flags": "-it",
+          "meaning": "Jobba inne i containern. -i låter dig skriva, -t ger dig en prompt",
+          "template": "docker run -it {{image}} sh"
+        },
+        {
+          "flags": "--rm -it",
+          "meaning": "Prova något snabbt utan att lämna en container efter dig",
+          "template": "docker run --rm -it {{image}} sh"
+        },
+        {
+          "flags": "-d -p",
+          "meaning": "Starta en webbserver i bakgrunden och nå den i webbläsaren",
+          "template": "docker run -d -p {{port}}:{{containerport}} {{image}}"
+        }
+      ]
+    },
+    {
+      "command": "docker exec",
+      "flags": [
+        { "flag": "-i", "long": "--interactive", "meaning": "Håller inmatningen öppen, så att det du skriver når programmet i containern" },
+        { "flag": "-t", "long": "--tty", "meaning": "Ger dig en terminal med prompt" },
+        { "flag": "-e", "long": "--env", "meaning": "Sätter en miljövariabel för just det här kommandot" },
+        { "flag": "-u", "long": "--user", "meaning": "Vilken användare kommandot körs som, till exempel root" },
+        { "flag": "-w", "long": "--workdir", "meaning": "Mappen som kommandot körs i inne i containern" },
+        { "flag": "-d", "long": "--detach", "meaning": "Kör kommandot i bakgrunden" }
+      ],
+      "combinations": [
+        {
+          "flags": "-it",
+          "meaning": "Öppna en terminal i en container som redan körs",
+          "template": "docker exec -it {{container}} sh"
+        },
+        {
+          "flags": "-it -u",
+          "meaning": "Samma sak, men som root",
+          "template": "docker exec -it -u root {{container}} sh"
+        }
+      ]
+    },
+    {
+      "command": "docker ps",
+      "flags": [
+        { "flag": "-a", "long": "--all", "meaning": "Visar även stoppade containrar" },
+        { "flag": "-q", "long": "--quiet", "meaning": "Visar bara id, bra att skicka vidare till ett annat kommando" },
+        { "flag": "-f", "long": "--filter", "meaning": "Visar bara de som stämmer med ett villkor, till exempel status=exited" },
+        { "flag": "-n", "long": "--last", "meaning": "Visar de senast skapade, så många du anger" },
+        { "flag": "-s", "long": "--size", "meaning": "Visar hur mycket plats varje container tar" },
+        { "flag": "--format", "meaning": "Väljer vilka kolumner som visas" }
+      ],
+      "combinations": [
+        {
+          "flags": "-aq",
+          "meaning": "Id på alla containrar, även stoppade",
+          "template": "docker ps -aq"
+        }
+      ]
+    },
+    {
+      "command": "docker logs",
+      "flags": [
+        { "flag": "-f", "long": "--follow", "meaning": "Fortsätter visa nya rader tills du trycker Ctrl+C" },
+        { "flag": "-n", "long": "--tail", "meaning": "Visar bara så många rader från slutet" },
+        { "flag": "-t", "long": "--timestamps", "meaning": "Visar tiden för varje rad" },
+        { "flag": "--since", "meaning": "Visar bara det som hänt sedan en tid, till exempel 10m" }
+      ],
+      "combinations": [
+        {
+          "flags": "-f --tail",
+          "meaning": "Börja med de senaste raderna och följ sedan loggen",
+          "template": "docker logs -f --tail 100 {{container}}"
+        }
+      ]
+    },
+    {
+      "command": "docker build",
+      "flags": [
+        { "flag": "-t", "long": "--tag", "meaning": "Ger imagen ett namn, och en tagg efter kolon" },
+        { "flag": "-f", "long": "--file", "meaning": "Vilken Dockerfile som används, om den inte heter Dockerfile" },
+        { "flag": "--no-cache", "meaning": "Bygger om allt från början" },
+        { "flag": "--build-arg", "meaning": "Skickar in ett värde till ARG i Dockerfile" },
+        { "flag": "--target", "meaning": "Stannar vid ett visst steg i en Dockerfile med flera steg" },
+        { "flag": "--pull", "meaning": "Hämtar alltid den senaste bas-imagen" }
+      ],
+      "combinations": [
+        {
+          "flags": "-t -f",
+          "meaning": "Bygg med en Dockerfile som ligger någon annanstans",
+          "template": "docker build -t {{namn}} -f {{dockerfile}} ."
+        }
+      ]
+    },
+    {
+      "command": "docker rm",
+      "flags": [
+        { "flag": "-f", "long": "--force", "meaning": "Stoppar containern direkt om den körs och tar sedan bort den" },
+        { "flag": "-v", "long": "--volumes", "meaning": "Tar även bort containerns namnlösa volymer" }
+      ]
+    },
+    {
+      "command": "docker rmi",
+      "flags": [
+        { "flag": "-f", "long": "--force", "meaning": "Tar bort imagen även om en stoppad container använder den" }
+      ]
+    },
+    {
+      "command": "docker images",
+      "flags": [
+        { "flag": "-a", "long": "--all", "meaning": "Visar även mellansteg från byggen" },
+        { "flag": "-q", "long": "--quiet", "meaning": "Visar bara id" }
+      ]
+    },
+    {
+      "command": "docker system prune",
+      "flags": [
+        { "flag": "-a", "long": "--all", "meaning": "Tar bort alla images som ingen container använder, inte bara de utan namn" },
+        { "flag": "-f", "long": "--force", "meaning": "Frågar inte innan" },
+        { "flag": "--volumes", "meaning": "Tar även bort namnlösa volymer som inte används" }
+      ]
+    },
+    {
+      "command": "docker image prune",
+      "flags": [
+        { "flag": "-a", "long": "--all", "meaning": "Tar bort alla images som ingen container använder, inte bara de utan namn" },
+        { "flag": "-f", "long": "--force", "meaning": "Frågar inte innan" }
+      ]
+    },
+    {
+      "command": "docker inspect",
+      "flags": [
+        { "flag": "-f", "long": "--format", "meaning": "Plockar ut ett enda värde i stället för allt" },
+        { "flag": "-s", "long": "--size", "meaning": "Visar även storleken, om det är en container" }
+      ]
+    },
+    {
+      "command": "docker compose",
+      "flags": [
+        { "flag": "-f", "long": "--file", "meaning": "Vilken compose-fil som används" },
+        { "flag": "-p", "long": "--project-name", "meaning": "Namnet på projektet, som annars blir mappens namn" },
+        { "flag": "--profile", "meaning": "Tar även med tjänster som hör till en profil" },
+        { "flag": "--env-file", "meaning": "Läser miljövariabler från en annan fil än .env" }
+      ]
+    },
+    {
+      "command": "docker compose up",
+      "flags": [
+        { "flag": "-d", "long": "--detach", "meaning": "Kör i bakgrunden, så att du får tillbaka terminalen" },
+        { "flag": "--build", "meaning": "Bygger om images innan de startas" },
+        { "flag": "--force-recreate", "meaning": "Skapar om containrarna även om inget har ändrats" },
+        { "flag": "--remove-orphans", "meaning": "Tar bort containrar för tjänster som inte längre finns i filen" }
+      ],
+      "combinations": [
+        {
+          "flags": "-d --build",
+          "meaning": "Starta om med din senaste kod",
+          "template": "docker compose up -d --build"
+        }
+      ]
+    },
+    {
+      "command": "docker compose down",
+      "flags": [
+        { "flag": "-v", "long": "--volumes", "meaning": "Tar även bort volymerna, alltså all sparad data" },
+        { "flag": "--rmi", "meaning": "Tar även bort images, till exempel --rmi local" },
+        { "flag": "--remove-orphans", "meaning": "Tar bort containrar för tjänster som inte längre finns i filen" }
+      ]
+    },
+    {
+      "command": "docker compose logs",
+      "flags": [
+        { "flag": "-f", "long": "--follow", "meaning": "Fortsätter visa nya rader tills du trycker Ctrl+C" },
+        { "flag": "-n", "long": "--tail", "meaning": "Visar bara så många rader från slutet per tjänst" },
+        { "flag": "-t", "long": "--timestamps", "meaning": "Visar tiden för varje rad" }
+      ]
+    },
+    {
+      "command": "docker compose build",
+      "flags": [
+        { "flag": "--no-cache", "meaning": "Bygger om allt från början" },
+        { "flag": "--pull", "meaning": "Hämtar alltid den senaste bas-imagen" }
+      ]
+    },
+    {
+      "command": "docker compose run",
+      "flags": [
+        { "flag": "--rm", "meaning": "Tar bort containern när kommandot är klart" },
+        { "flag": "-e", "long": "--env", "meaning": "Sätter en miljövariabel" }
+      ]
+    },
+    {
+      "command": "docker compose exec",
+      "flags": [
+        { "flag": "-u", "long": "--user", "meaning": "Vilken användare kommandot körs som" },
+        { "flag": "-T", "long": "--no-tty", "meaning": "Ingen terminal. Behövs i skript och när du skickar in en fil med <" }
+      ]
+    }
   ]
 }

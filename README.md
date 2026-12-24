@@ -18,6 +18,8 @@ docker compose up --build
 | `Enter` | Kopierar första träffen, eller hoppar till ett fält som behöver fyllas i |
 | `Esc` | Tömmer sökfältet |
 
+Under fliken **Flaggor** står vad `-p`, `-it` och andra flaggor betyder, sorterat per kommando, med vanliga kombinationer att kopiera. Samma flagga kan betyda olika saker i olika kommandon. Sök på `-p` för att se alla. Under varje kommando finns också **Vad betyder …?**, som förklarar just de flaggor som används där.
+
 Under fliken **Flöden** finns vanliga arbetssätt steg för steg, till exempel att lösa en mergekonflikt. Söker du på ett kommando och det finns ett flöde som passar visas en länk överst.
 
 Under fliken **Öva** får du en uppgift och skriver kommandot ur minnet. Välj en teknik för att bara öva på den. Det du svarar fel på kommer oftare, och ett kommando räknas som att du kan det efter tre rätt i rad. Resultatet sparas i webbläsaren, inte i databasen.
@@ -34,6 +36,8 @@ Lägg till `?q=docker` i adressen för att länka direkt till en sökning, till 
 ## Startpaketet
 
 Kommandona ligger i `src/CommandVault.Infrastructure/StarterPack/Data`, en JSON-fil per teknik. Flödena ligger i `StarterPack/flows.json` och pekar på kommandon i de filerna. Varje gång API:et startar uppdateras databasen så att den stämmer med filerna. Kommandon du har lagt in själv på sidan ändras aldrig.
+
+Flaggorna ligger i samma filer, under `flagGroups`. Lägger du till ett kommando med en flagga som saknar förklaring går ett test sönder och säger vilken.
 
 Ändrar du i filerna räcker det alltså med `docker compose up --build`. Databasen behöver inte tömmas. Vill du ändå börja om från början: `docker compose down -v`.
 

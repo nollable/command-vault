@@ -1,4 +1,4 @@
-import type { Command, HowTo, Recipe } from './types'
+import type { Command, FlagGroup, HowTo, Recipe } from './types'
 
 let nextId = 1
 
@@ -13,6 +13,15 @@ export function command(technology: string, template: string, extra: Partial<Com
     copyCount: 0,
     parameters: [],
     ...extra,
+  }
+}
+
+export function flagGroup(command: string, flags: [flag: string, long: string | null, meaning: string][]): FlagGroup {
+  return {
+    technology: { name: 'Test', color: null },
+    command,
+    flags: flags.map(([flag, long, meaning]) => ({ flag, long, meaning })),
+    combinations: [],
   }
 }
 

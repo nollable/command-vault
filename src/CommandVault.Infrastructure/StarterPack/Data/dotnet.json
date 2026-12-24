@@ -402,5 +402,120 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "dotnet new",
+      "flags": [
+        { "flag": "-n", "long": "--name", "meaning": "Namnet på projektet, blir även mappens namn" },
+        { "flag": "-o", "long": "--output", "meaning": "Vilken mapp det hamnar i" },
+        { "flag": "-f", "long": "--framework", "meaning": "Vilken version av .NET, till exempel net10.0" },
+        { "flag": "--use-controllers", "meaning": "Webapi med controllers i stället för minimal API" },
+        { "flag": "--force", "meaning": "Skriver över filer som redan finns" },
+        { "flag": "--dry-run", "meaning": "Visar vad som skulle skapas utan att göra det" }
+      ]
+    },
+    {
+      "command": "dotnet run",
+      "flags": [
+        { "flag": "--project", "meaning": "Vilket projekt som startas" },
+        { "flag": "-c", "long": "--configuration", "meaning": "Debug eller Release" },
+        { "flag": "-lp", "long": "--launch-profile", "meaning": "Vilken profil i launchSettings.json som används" },
+        { "flag": "--no-build", "meaning": "Startar utan att bygga först" }
+      ]
+    },
+    {
+      "command": "dotnet watch",
+      "flags": [
+        { "flag": "--project", "meaning": "Vilket projekt som startas" },
+        { "flag": "--no-hot-reload", "meaning": "Startar om helt vid varje ändring" }
+      ]
+    },
+    {
+      "command": "dotnet build",
+      "flags": [
+        { "flag": "-c", "long": "--configuration", "meaning": "Debug eller Release" },
+        { "flag": "-o", "long": "--output", "meaning": "Vilken mapp resultatet hamnar i" },
+        { "flag": "--no-restore", "meaning": "Hämtar inte paketen först" }
+      ]
+    },
+    {
+      "command": "dotnet test",
+      "flags": [
+        { "flag": "--filter", "meaning": "Kör bara tester som passar" },
+        { "flag": "--no-build", "meaning": "Kör utan att bygga först" },
+        { "flag": "-c", "long": "--configuration", "meaning": "Debug eller Release" }
+      ]
+    },
+    {
+      "command": "dotnet publish",
+      "flags": [
+        { "flag": "-c", "long": "--configuration", "meaning": "Debug eller Release. Release är det vanliga här" },
+        { "flag": "-o", "long": "--output", "meaning": "Vilken mapp resultatet hamnar i" },
+        { "flag": "-r", "long": "--runtime", "meaning": "Vilket system det är till, till exempel linux-arm64" },
+        { "flag": "--self-contained", "meaning": "Tar med .NET, så att det inte behöver vara installerat" }
+      ],
+      "combinations": [
+        {
+          "flags": "-c Release -o",
+          "meaning": "Gör en färdig version att lägga på en server",
+          "template": "dotnet publish -c Release -o {{mapp}}"
+        }
+      ]
+    },
+    {
+      "command": "dotnet add package",
+      "flags": [
+        { "flag": "-v", "long": "--version", "meaning": "Vilken version av paketet" }
+      ]
+    },
+    {
+      "command": "dotnet list package",
+      "flags": [
+        { "flag": "--outdated", "meaning": "Visar paket som det finns nyare versioner av" },
+        { "flag": "--vulnerable", "meaning": "Visar paket med kända säkerhetshål" },
+        { "flag": "--include-transitive", "meaning": "Tar även med paket som dina paket använder" }
+      ]
+    },
+    {
+      "command": "dotnet tool install",
+      "flags": [
+        { "flag": "-g", "long": "--global", "meaning": "Installerar för hela datorn, inte bara projektet" }
+      ]
+    },
+    {
+      "command": "dotnet",
+      "flags": [
+        { "flag": "--list-sdks", "meaning": "Visar vilka SDK:er som är installerade" },
+        { "flag": "--list-runtimes", "meaning": "Visar vilka runtimes som är installerade" },
+        { "flag": "--info", "meaning": "Visar allt om installationen" },
+        { "flag": "--version", "meaning": "Visar versionen" }
+      ]
+    },
+    {
+      "command": "dotnet ef",
+      "flags": [
+        { "flag": "-p", "long": "--project", "meaning": "Projektet där migrationerna ligger" },
+        { "flag": "-s", "long": "--startup-project", "meaning": "Projektet som startas, det med anslutningen till databasen" },
+        { "flag": "-c", "long": "--context", "meaning": "Vilken DbContext, om du har flera" },
+        { "flag": "-o", "long": "--output", "meaning": "Var resultatet sparas: en fil för migrations script, en mapp för migrations add" },
+        { "flag": "-i", "long": "--idempotent", "meaning": "Skriptet går att köra flera gånger, används med migrations script" },
+        { "flag": "-f", "long": "--force", "meaning": "Frågar inte innan" }
+      ],
+      "combinations": [
+        {
+          "flags": "-p -s",
+          "meaning": "När migrationerna ligger i ett annat projekt än API:et",
+          "template": "dotnet ef database update -p {{dataprojekt}} -s {{startprojekt}}"
+        }
+      ]
+    },
+    {
+      "command": "dotnet dev-certs https",
+      "flags": [
+        { "flag": "-t", "long": "--trust", "meaning": "Gör att webbläsaren litar på certifikatet" },
+        { "flag": "-c", "long": "--check", "meaning": "Kollar om det finns ett certifikat" }
+      ]
+    }
   ]
 }

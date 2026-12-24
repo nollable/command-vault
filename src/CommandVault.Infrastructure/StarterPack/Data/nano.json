@@ -176,5 +176,17 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "nano",
+      "flags": [
+        { "flag": "-l", "long": "--linenumbers", "meaning": "Visar radnummer" },
+        { "flag": "-m", "long": "--mouse", "meaning": "Gör att du kan klicka med musen" },
+        { "flag": "-B", "long": "--backup", "meaning": "Sparar en kopia av den gamla filen, med ~ sist i namnet" },
+        { "flag": "-v", "long": "--view", "meaning": "Bara läsa, inte ändra" },
+        { "flag": "-w", "long": "--nowrap", "meaning": "Bryter inte långa rader" }
+      ]
+    }
   ]
 }

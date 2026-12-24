@@ -360,5 +360,145 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "ssh",
+      "flags": [
+        { "flag": "-p", "meaning": "Porten, om den inte är 22" },
+        { "flag": "-i", "meaning": "Vilken nyckelfil som används" },
+        { "flag": "-v", "meaning": "Visar vad som händer, bra när det inte går att ansluta" },
+        { "flag": "-L", "meaning": "Tunnel från din dator till servern. Skrivs port:mål:port" },
+        { "flag": "-R", "meaning": "Tunnel åt andra hållet, från servern till din dator" },
+        { "flag": "-N", "meaning": "Kör inget kommando, håll bara tunneln öppen" },
+        { "flag": "-f", "meaning": "Lägger sig i bakgrunden" },
+        { "flag": "-t", "meaning": "Ger dig en terminal, behövs för program som vim och top" },
+        { "flag": "-J", "meaning": "Hoppar via en annan server" },
+        { "flag": "-A", "meaning": "Låter servern använda dina nycklar vidare. Bara mot servrar du litar på" }
+      ],
+      "combinations": [
+        {
+          "flags": "-N -L",
+          "meaning": "Nå en databas på servern som om den kördes på din dator",
+          "template": "ssh -N -L {{lokal_port}}:localhost:{{port}} {{användare}}@{{server}}"
+        },
+        {
+          "flags": "-i -p",
+          "meaning": "Egen nyckel och egen port",
+          "template": "ssh -i {{nyckelfil}} -p {{port}} {{användare}}@{{server}}"
+        }
+      ]
+    },
+    {
+      "command": "scp",
+      "flags": [
+        { "flag": "-r", "meaning": "Kopierar mappar med allt i dem" },
+        { "flag": "-P", "meaning": "Porten, med stort P. Lilla p behåller datum och rättigheter" },
+        { "flag": "-p", "meaning": "Behåller datum och rättigheter" },
+        { "flag": "-i", "meaning": "Vilken nyckelfil som används" }
+      ],
+      "combinations": [
+        {
+          "flags": "-r -P",
+          "meaning": "Kopiera en mapp till en server med egen port",
+          "template": "scp -r -P {{port}} {{mapp}} {{användare}}@{{server}}:{{mål}}"
+        }
+      ]
+    },
+    {
+      "command": "rsync",
+      "flags": [
+        { "flag": "-a", "long": "--archive", "meaning": "Tar med undermappar och behåller rättigheter och datum" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar varje fil" },
+        { "flag": "-z", "long": "--compress", "meaning": "Komprimerar under överföringen" },
+        { "flag": "-h", "long": "--human-readable", "meaning": "Visar storlek som 4K och 2M" },
+        { "flag": "-P", "meaning": "Visar förloppet och kan fortsätta om det bryts" },
+        { "flag": "-n", "long": "--dry-run", "meaning": "Visar vad som skulle hända utan att göra det" },
+        { "flag": "--delete", "meaning": "Tar bort filer hos mottagaren som inte finns hos dig" },
+        { "flag": "--exclude", "meaning": "Hoppar över filer som passar" }
+      ],
+      "combinations": [
+        {
+          "flags": "-avz",
+          "meaning": "Vanligast: kopiera allt, visa filerna och komprimera",
+          "template": "rsync -avz {{mapp}}/ {{användare}}@{{server}}:{{mål}}/"
+        },
+        {
+          "flags": "-avn --delete",
+          "meaning": "Se vad en spegling skulle ändra och ta bort, utan att göra det",
+          "template": "rsync -avn --delete {{mapp}}/ {{användare}}@{{server}}:{{mål}}/"
+        }
+      ]
+    },
+    {
+      "command": "ssh-keygen",
+      "flags": [
+        { "flag": "-t", "meaning": "Typ av nyckel, till exempel ed25519" },
+        { "flag": "-C", "meaning": "En kommentar, så att du känner igen nyckeln" },
+        { "flag": "-f", "meaning": "Vilken fil nyckeln sparas i" },
+        { "flag": "-R", "meaning": "Tar bort en server ur known_hosts" },
+        { "flag": "-b", "meaning": "Hur många bitar nyckeln har" }
+      ]
+    },
+    {
+      "command": "curl",
+      "flags": [
+        { "flag": "-X", "long": "--request", "meaning": "Metoden, till exempel POST, PUT eller DELETE" },
+        { "flag": "-H", "long": "--header", "meaning": "Lägger till en header" },
+        { "flag": "-d", "long": "--data", "meaning": "Det som skickas med. Gör anropet till en POST om du inte säger annat" },
+        { "flag": "-i", "long": "--include", "meaning": "Visar även headers i svaret" },
+        { "flag": "-I", "long": "--head", "meaning": "Hämtar bara headers" },
+        { "flag": "-o", "long": "--output", "meaning": "Sparar svaret i en fil med det namn du väljer" },
+        { "flag": "-O", "long": "--remote-name", "meaning": "Sparar filen med samma namn som i adressen" },
+        { "flag": "-L", "long": "--location", "meaning": "Följer med om sidan har flyttat" },
+        { "flag": "-s", "long": "--silent", "meaning": "Visar inte förloppet" },
+        { "flag": "-S", "long": "--show-error", "meaning": "Visar ändå fel, används med -s" },
+        { "flag": "-f", "long": "--fail", "meaning": "Räknar 404 och 500 som fel, bra i skript" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar allt som skickas och tas emot" },
+        { "flag": "-u", "long": "--user", "meaning": "Användarnamn och lösenord, namn:lösenord" },
+        { "flag": "-k", "long": "--insecure", "meaning": "Struntar i om certifikatet är fel. Bara för test" }
+      ],
+      "combinations": [
+        {
+          "flags": "-LO",
+          "meaning": "Ladda ner en fil och följ med om adressen har flyttat",
+          "template": "curl -LO {{url}}"
+        },
+        {
+          "flags": "-fsSL",
+          "meaning": "Vanlig i installationsskript: tyst, men visar fel och följer med vid flytt",
+          "template": "curl -fsSL {{url}}"
+        }
+      ]
+    },
+    {
+      "command": "nc",
+      "flags": [
+        { "flag": "-z", "meaning": "Kollar bara om porten är öppen, skickar inget" },
+        { "flag": "-v", "meaning": "Visar resultatet" },
+        { "flag": "-l", "meaning": "Lyssnar på en port i stället för att ansluta" },
+        { "flag": "-u", "meaning": "UDP i stället för TCP" },
+        { "flag": "-w", "meaning": "Ger upp efter så många sekunder" }
+      ],
+      "combinations": [
+        {
+          "flags": "-zv",
+          "meaning": "Är porten öppen?",
+          "template": "nc -zv {{server}} {{port}}"
+        }
+      ]
+    },
+    {
+      "command": "ping",
+      "flags": [
+        { "flag": "-c", "meaning": "Hur många försök. På Windows heter den -n" }
+      ]
+    },
+    {
+      "command": "nslookup",
+      "flags": [
+        { "flag": "-type", "meaning": "Vilken sorts post du frågar efter, till exempel -type=MX" }
+      ]
+    }
   ]
 }

@@ -2,7 +2,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import { App } from './App'
-import { command, howTo, recipe } from './testData'
+import { command, flagGroup, howTo, recipe } from './testData'
 
 const howTos = [
   howTo('Följ loggar', ['logs'], [
@@ -27,9 +27,23 @@ const recipes = [
   ]),
 ]
 
+const flagGroups = [
+  {
+    ...flagGroup('docker logs', [['-n', '--tail', 'Så många rader från slutet'], ['-f', '--follow', 'Följer loggen']]),
+    combinations: [{ flags: '-f --tail', meaning: 'Följ de senaste', template: 'docker logs -f --tail 5 {{container}}' }],
+  },
+  flagGroup('mkdir', [['-p', '--parents', 'Skapar mapparna ovanför']]),
+]
+
+function answer(url: string, savedHowTos = howTos) {
+  if (url === '/api/recipes') return Response.json(recipes)
+  if (url === '/api/flags') return Response.json(flagGroups)
+  return Response.json(savedHowTos)
+}
+
 beforeEach(() => {
   history.replaceState(null, '', '/')
-  vi.stubGlobal('fetch', vi.fn(async (url: string) => Response.json(url === '/api/recipes' ? recipes : howTos)))
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => answer(url)))
 })
 
 afterEach(() => {
@@ -91,6 +105,37 @@ test('flöden visas bara som en länk när man söker på kommandon', async () =
   expect(screen.getByText('Fundera en stund')).toBeTruthy()
 })
 
+test('förklarar flaggorna under kommandot, men bara de som används', async () => {
+  render(<App />)
+
+  expect(await screen.findByText('Vad betyder -n?')).toBeTruthy()
+  expect(screen.getByText('Så många rader från slutet')).toBeTruthy()
+  expect(screen.queryByText('Följer loggen')).toBeNull()
+})
+
+test('en sökning på en flagga leder till fliken Flaggor', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await screen.findByText('Följ loggar')
+
+  await user.type(screen.getByRole('searchbox'), '-p')
+  await user.click(screen.getByRole('button', { name: /Vad betyder -p/ }))
+
+  expect(screen.getByText('Skapar mapparna ovanför')).toBeTruthy()
+  expect(screen.queryByText('Följer loggen')).toBeNull()
+})
+
+test('kombinationer går att fylla i och kopiera', async () => {
+  const user = userEvent.setup()
+  render(<App />)
+  await screen.findByText('Följ loggar')
+  await user.click(screen.getByRole('button', { name: 'Flaggor' }))
+
+  await user.type(screen.getByLabelText('container'), 'api{Enter}')
+
+  expect(await navigator.clipboard.readText()).toBe('docker logs -f --tail 5 api')
+})
+
 test('stegen i ett flöde delar på fält med samma namn', async () => {
   const user = userEvent.setup()
   render(<App />)
@@ -111,7 +156,7 @@ test('egna kommandon går att ta bort, men först efter en extra fråga', async 
       saved = howTos
       return new Response(null, { status: 204 })
     }
-    return Response.json(url === '/api/recipes' ? recipes : saved)
+    return answer(url, saved)
   })
   vi.stubGlobal('fetch', fetchMock)
   const user = userEvent.setup()

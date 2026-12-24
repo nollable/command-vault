@@ -607,5 +607,245 @@
         }
       ]
     }
+  ],
+  "flagGroups": [
+    {
+      "command": "git status",
+      "flags": [
+        { "flag": "-s", "long": "--short", "meaning": "Kort lista, en rad per fil" },
+        { "flag": "-b", "long": "--branch", "meaning": "Visar vilken branch du står på, även i den korta listan" }
+      ],
+      "combinations": [
+        {
+          "flags": "-sb",
+          "meaning": "Kort status med branchen överst",
+          "template": "git status -sb"
+        }
+      ]
+    },
+    {
+      "command": "git add",
+      "flags": [
+        { "flag": "-A", "long": "--all", "meaning": "Tar med allt: nya, ändrade och borttagna filer" },
+        { "flag": "-p", "long": "--patch", "meaning": "Går igenom ändringarna bit för bit och frågar om varje" },
+        { "flag": "-u", "long": "--update", "meaning": "Bara filer som Git redan känner till, inte nya" },
+        { "flag": "-n", "long": "--dry-run", "meaning": "Visar vad som skulle hända utan att göra det" }
+      ]
+    },
+    {
+      "command": "git commit",
+      "flags": [
+        { "flag": "-m", "long": "--message", "meaning": "Skriv meddelandet direkt i kommandot" },
+        { "flag": "-a", "long": "--all", "meaning": "Tar med alla ändrade filer som Git redan känner till, men inte nya filer" },
+        { "flag": "--amend", "meaning": "Ändrar den senaste commiten i stället för att göra en ny" },
+        { "flag": "--no-edit", "meaning": "Behåller meddelandet som det är, används med --amend" }
+      ],
+      "combinations": [
+        {
+          "flags": "-am",
+          "meaning": "Ta med alla ändringar och skriv meddelandet i ett svep",
+          "template": "git commit -am \"{{meddelande}}\""
+        },
+        {
+          "flags": "--amend --no-edit",
+          "meaning": "Lägg till det du glömde i senaste commiten",
+          "template": "git commit --amend --no-edit"
+        }
+      ]
+    },
+    {
+      "command": "git diff",
+      "flags": [
+        { "flag": "--staged", "meaning": "Visar det som är tillagt med git add och kommer med i nästa commit" },
+        { "flag": "--stat", "meaning": "Visar bara vilka filer som ändrats och hur mycket" },
+        { "flag": "--name-only", "meaning": "Visar bara filnamnen" },
+        { "flag": "-w", "long": "--ignore-all-space", "meaning": "Bortser från mellanslag" }
+      ]
+    },
+    {
+      "command": "git log",
+      "flags": [
+        { "flag": "-p", "long": "--patch", "meaning": "Visar ändringarna i varje commit" },
+        { "flag": "-n", "long": "--max-count", "meaning": "Visar bara så många commits" },
+        { "flag": "--oneline", "meaning": "En rad per commit" },
+        { "flag": "--graph", "meaning": "Ritar hur brancherna hänger ihop" },
+        { "flag": "--all", "meaning": "Visar alla brancher, inte bara den du står på" },
+        { "flag": "--stat", "meaning": "Visar vilka filer som ändrats i varje commit" },
+        { "flag": "--grep", "meaning": "Söker i meddelandena" },
+        { "flag": "-S", "meaning": "Hittar commits där en text lades till eller togs bort i koden" },
+        { "flag": "--author", "meaning": "Visar bara commits av en viss person" }
+      ],
+      "combinations": [
+        {
+          "flags": "--oneline --graph --all",
+          "meaning": "Se hela historiken som ett träd",
+          "template": "git log --oneline --graph --all"
+        }
+      ]
+    },
+    {
+      "command": "git branch",
+      "flags": [
+        { "flag": "-a", "long": "--all", "meaning": "Visar även brancherna på servern" },
+        { "flag": "-d", "long": "--delete", "meaning": "Tar bort en branch som redan är ihopslagen" },
+        { "flag": "-D", "meaning": "Tar bort en branch även om den inte är ihopslagen" },
+        { "flag": "-m", "long": "--move", "meaning": "Byter namn på branchen" },
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar senaste commiten för varje branch" }
+      ],
+      "combinations": [
+        {
+          "flags": "-vv",
+          "meaning": "Se vilken branch på servern varje branch följer",
+          "template": "git branch -vv"
+        }
+      ]
+    },
+    {
+      "command": "git switch",
+      "flags": [
+        { "flag": "-c", "long": "--create", "meaning": "Skapar branchen och byter till den" }
+      ]
+    },
+    {
+      "command": "git checkout",
+      "flags": [
+        { "flag": "-b", "meaning": "Skapar en branch och byter till den. git switch -c gör samma sak" }
+      ]
+    },
+    {
+      "command": "git push",
+      "flags": [
+        { "flag": "-u", "long": "--set-upstream", "meaning": "Kopplar ihop branchen med servern, så att det sedan räcker med git push" },
+        { "flag": "-f", "long": "--force", "meaning": "Skriver över branchen på servern, även andras commits" },
+        { "flag": "--force-with-lease", "meaning": "Skriver över, men stoppar om någon annan har pushat sedan du senast hämtade" },
+        { "flag": "--delete", "meaning": "Tar bort branchen på servern" },
+        { "flag": "--tags", "meaning": "Skickar även upp dina taggar" }
+      ]
+    },
+    {
+      "command": "git pull",
+      "flags": [
+        { "flag": "--rebase", "meaning": "Lägger dina commits ovanpå de hämtade, i stället för att göra en merge" },
+        { "flag": "--ff-only", "meaning": "Hämtar bara om det går utan merge, annars stannar det" }
+      ]
+    },
+    {
+      "command": "git fetch",
+      "flags": [
+        { "flag": "-p", "long": "--prune", "meaning": "Glömmer brancher som har tagits bort på servern" },
+        { "flag": "--all", "meaning": "Hämtar från alla servrar, inte bara origin" }
+      ]
+    },
+    {
+      "command": "git clone",
+      "flags": [
+        { "flag": "-b", "long": "--branch", "meaning": "Hämtar och byter till en viss branch" },
+        { "flag": "--depth", "meaning": "Hämtar bara de senaste commitsen, till exempel --depth 1" }
+      ]
+    },
+    {
+      "command": "git init",
+      "flags": [
+        { "flag": "-b", "long": "--initial-branch", "meaning": "Namnet på den första branchen" }
+      ]
+    },
+    {
+      "command": "git remote",
+      "flags": [
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar även adresserna" }
+      ]
+    },
+    {
+      "command": "git reset",
+      "flags": [
+        { "flag": "--soft", "meaning": "Ångrar commiten men behåller ändringarna, redo för en ny commit" },
+        { "flag": "--mixed", "meaning": "Ångrar commiten och git add, men behåller ändringarna i filerna. Det vanliga om du inte anger något" },
+        { "flag": "--hard", "meaning": "Ångrar commiten och kastar ändringarna i filerna" }
+      ]
+    },
+    {
+      "command": "git restore",
+      "flags": [
+        { "flag": "-S", "long": "--staged", "meaning": "Ångrar git add, men behåller ändringarna i filen" },
+        { "flag": "-s", "long": "--source", "meaning": "Hämtar filen från en viss commit" }
+      ]
+    },
+    {
+      "command": "git rm",
+      "flags": [
+        { "flag": "-r", "meaning": "Tar även med mappar och allt i dem" },
+        { "flag": "--cached", "meaning": "Slutar spåra filen men låter den ligga kvar på disken" }
+      ]
+    },
+    {
+      "command": "git stash push",
+      "flags": [
+        { "flag": "-u", "long": "--include-untracked", "meaning": "Tar även med nya filer som Git inte känner till" },
+        { "flag": "-m", "long": "--message", "meaning": "Ger det undanlagda ett namn" }
+      ]
+    },
+    {
+      "command": "git stash show",
+      "flags": [
+        { "flag": "-p", "long": "--patch", "meaning": "Visar själva ändringarna" }
+      ]
+    },
+    {
+      "command": "git merge",
+      "flags": [
+        { "flag": "--abort", "meaning": "Avbryter och går tillbaka till läget före" },
+        { "flag": "--continue", "meaning": "Fortsätter när konflikterna är lösta" },
+        { "flag": "--no-ff", "meaning": "Gör alltid en merge-commit" },
+        { "flag": "--squash", "meaning": "Lägger ihop allt till en enda ändring som du sedan committar själv" }
+      ]
+    },
+    {
+      "command": "git rebase",
+      "flags": [
+        { "flag": "--abort", "meaning": "Avbryter och går tillbaka till läget före" },
+        { "flag": "--continue", "meaning": "Fortsätter när konflikterna är lösta" },
+        { "flag": "--skip", "meaning": "Hoppar över commiten som krockar" },
+        { "flag": "-i", "long": "--interactive", "meaning": "Låter dig slå ihop, ändra och ta bort commits" }
+      ]
+    },
+    {
+      "command": "git clean",
+      "flags": [
+        { "flag": "-n", "long": "--dry-run", "meaning": "Visar vad som skulle tas bort utan att göra det" },
+        { "flag": "-f", "long": "--force", "meaning": "Tar bort filerna på riktigt. Git kräver den som en säkerhetsspärr" },
+        { "flag": "-d", "meaning": "Tar även med mappar" },
+        { "flag": "-x", "meaning": "Tar även med filer i .gitignore, till exempel .env" }
+      ],
+      "combinations": [
+        {
+          "flags": "-nd",
+          "meaning": "Se vad som skulle försvinna, kör den här först",
+          "template": "git clean -nd"
+        }
+      ]
+    },
+    {
+      "command": "git config",
+      "flags": [
+        { "flag": "--global", "meaning": "Gäller alla dina repon, inte bara det här" },
+        { "flag": "--list", "meaning": "Visar alla inställningar" },
+        { "flag": "--show-origin", "meaning": "Visar vilken fil varje inställning kommer från" }
+      ]
+    },
+    {
+      "command": "git tag",
+      "flags": [
+        { "flag": "-a", "long": "--annotate", "meaning": "Gör en tagg med namn, datum och meddelande" },
+        { "flag": "-m", "long": "--message", "meaning": "Taggens meddelande" },
+        { "flag": "-d", "long": "--delete", "meaning": "Tar bort taggen" }
+      ],
+      "combinations": [
+        {
+          "flags": "-a -m",
+          "meaning": "Märk en version med ett meddelande",
+          "template": "git tag -a {{version}} -m \"{{meddelande}}\""
+        }
+      ]
+    }
   ]
 }
