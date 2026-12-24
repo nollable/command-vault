@@ -67,7 +67,12 @@
       "tags": ["tsc", "typescript", "typfel"],
       "commands": [
         {
-          "template": "npx tsc --noEmit"
+          "template": "npx tsc --noEmit",
+          "whenToUse": "Projekt med en enda tsconfig.json. I nya projekt från Vite hittar det inga fel."
+        },
+        {
+          "template": "npx tsc -b",
+          "whenToUse": "Projekt från Vite, där tsconfig.json pekar på flera andra filer"
         }
       ]
     },
@@ -189,7 +194,12 @@
       "tags": ["tsc", "watch"],
       "commands": [
         {
-          "template": "npx tsc --watch"
+          "template": "npx tsc --watch",
+          "whenToUse": "Projekt med en enda tsconfig.json"
+        },
+        {
+          "template": "npx tsc -b --watch",
+          "whenToUse": "Projekt från Vite"
         }
       ]
     },
@@ -214,6 +224,10 @@
       "title": "Kontrollera kodstilen",
       "tags": ["eslint", "lint"],
       "commands": [
+        {
+          "template": "npm run lint",
+          "whenToUse": "Projektets eget kommando, om det finns i package.json"
+        },
         {
           "template": "npx eslint .",
           "whenToUse": "Visa fel"
@@ -346,7 +360,8 @@
         { "flag": "--noEmit", "meaning": "Kollar bara typerna, skapar inga filer" },
         { "flag": "--init", "meaning": "Skapar en tsconfig.json" },
         { "flag": "-w", "long": "--watch", "meaning": "Kollar igen varje gång du sparar" },
-        { "flag": "-p", "long": "--project", "meaning": "Vilken tsconfig.json som används" }
+        { "flag": "-p", "long": "--project", "meaning": "Vilken tsconfig.json som används" },
+        { "flag": "-b", "long": "--build", "meaning": "Bygger alla projekt som tsconfig.json pekar på. I projekt från Vite kollas bara typerna" }
       ]
     },
     {

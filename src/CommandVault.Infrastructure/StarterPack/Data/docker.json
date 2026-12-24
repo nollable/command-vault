@@ -65,6 +65,16 @@
       ]
     },
     {
+      "title": "Gå ut ur en container",
+      "tags": ["exit", "lämna", "stänga"],
+      "commands": [
+        {
+          "template": "exit",
+          "whenToUse": "Startade du containern med bash stoppas den. Gick du in med docker exec fortsätter den."
+        }
+      ]
+    },
+    {
       "title": "Starta med Compose",
       "tags": ["up", "starta", "compose"],
       "commands": [
@@ -186,7 +196,7 @@
     },
     {
       "title": "Starta en container",
-      "tags": ["run", "starta", "köra", "image", "volume", "volym", "env"],
+      "tags": ["run", "starta", "köra", "image", "volume", "volym", "env", "skapa container", "testcontainer"],
       "commands": [
         {
           "template": "docker run -d --name {{namn}} -p {{port}}:{{containerport}} {{image}}",
@@ -221,6 +231,39 @@
             "mapp": null,
             "variabel": null,
             "värde": null,
+            "image": null
+          }
+        },
+        {
+          "template": "docker run -it --name {{container}} {{image}} bash",
+          "whenToUse": "Jobba inne i en ny container som finns kvar efteråt. Kräver att bash finns i imagen.",
+          "parameters": {
+            "container": "test1",
+            "image": "ubuntu:24.04"
+          }
+        },
+        {
+          "template": "docker start -ai {{container}}",
+          "whenToUse": "Gå tillbaka in i en stoppad container som du startade med -it",
+          "parameters": {
+            "container": null
+          }
+        },
+        {
+          "template": "docker run --rm -it -v {{volym}}:{{mapp}} {{image}} bash",
+          "whenToUse": "Prova en volym i en container som tas bort när du går ut",
+          "parameters": {
+            "volym": null,
+            "mapp": "/data",
+            "image": "ubuntu:24.04"
+          }
+        },
+        {
+          "template": "docker run -d --name {{container}} --network {{nätverk}} {{image}}",
+          "whenToUse": "I ett nätverk, så att andra containrar där når den med namnet",
+          "parameters": {
+            "container": null,
+            "nätverk": null,
             "image": null
           }
         }
@@ -343,6 +386,13 @@
           "parameters": {
             "nätverk": null
           }
+        },
+        {
+          "template": "docker network rm {{nätverk}}",
+          "whenToUse": "Ta bort. Går bara när inga containrar är anslutna.",
+          "parameters": {
+            "nätverk": null
+          }
         }
       ]
     },
@@ -427,6 +477,20 @@
       ]
     },
     {
+      "title": "Återställa en volym",
+      "tags": ["restore", "backup", "volume", "tar"],
+      "commands": [
+        {
+          "template": "docker run --rm -v {{volym}}:/data -v \"$(pwd)\":/backup alpine sh -c \"tar -tzf /backup/{{volym}}.tar.gz > /dev/null && find /data -mindepth 1 -delete && tar -xzf /backup/{{volym}}.tar.gz -C /data\"",
+          "whenToUse": "Stå i mappen där kopian ligger och stoppa containern först",
+          "warning": "Allt i volymen raderas och ersätts med kopian. Går kopian inte att läsa raderas inget.",
+          "parameters": {
+            "volym": null
+          }
+        }
+      ]
+    },
+    {
       "title": "Koppla en container till ett nätverk",
       "tags": ["network", "connect"],
       "commands": [
@@ -435,6 +499,21 @@
           "parameters": {
             "nätverk": null,
             "container": null
+          }
+        }
+      ]
+    },
+    {
+      "title": "Testa om en container når en annan",
+      "tags": ["network", "curl", "anslutning", "nätverk"],
+      "commands": [
+        {
+          "template": "docker run --rm --network {{nätverk}} curlimages/curl http://{{container}}:{{containerport}}",
+          "whenToUse": "Skickar ett anrop från en tillfällig container i samma nätverk",
+          "parameters": {
+            "nätverk": null,
+            "container": null,
+            "containerport": "80"
           }
         }
       ]
@@ -574,6 +653,20 @@
           "flags": "-d -p",
           "meaning": "Starta en webbserver i bakgrunden och nå den i webbläsaren",
           "template": "docker run -d -p {{port}}:{{containerport}} {{image}}"
+        }
+      ]
+    },
+    {
+      "command": "docker start",
+      "flags": [
+        { "flag": "-a", "long": "--attach", "meaning": "Visar det som containern skriver i din terminal" },
+        { "flag": "-i", "long": "--interactive", "meaning": "Håller inmatningen öppen, så att det du skriver når programmet i containern" }
+      ],
+      "combinations": [
+        {
+          "flags": "-ai",
+          "meaning": "Gå tillbaka in i en container som du har stoppat",
+          "template": "docker start -ai {{container}}"
         }
       ]
     },

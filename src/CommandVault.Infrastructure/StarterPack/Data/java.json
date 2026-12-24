@@ -204,6 +204,20 @@
       ]
     },
     {
+      "title": "Köra en klass ur en jar-fil",
+      "tags": ["jar", "main", "classpath", "manifest"],
+      "commands": [
+        {
+          "template": "java -cp {{fil}} {{klass}}",
+          "whenToUse": "När java -jar säger \"no main manifest attribute\"",
+          "parameters": {
+            "fil": null,
+            "klass": null
+          }
+        }
+      ]
+    },
+    {
       "title": "Starta en jar på en annan port",
       "tags": ["spring", "port", "server.port"],
       "commands": [

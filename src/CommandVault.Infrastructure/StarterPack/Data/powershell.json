@@ -103,14 +103,16 @@
       "commands": [
         {
           "template": "Stop-Process -Id {{pid}}",
+          "whenToUse": "Dina egna program",
+          "warning": "Programmet stängs direkt och hinner inte spara.",
           "parameters": {
             "pid": null
           }
         },
         {
           "template": "Stop-Process -Id {{pid}} -Force",
-          "whenToUse": "Processen svarar inte",
-          "warning": "Processen hinner inte spara eller städa efter sig.",
+          "whenToUse": "Utan att fråga. Andras program kräver att PowerShell körs som administratör.",
+          "warning": "Programmet stängs direkt och hinner inte spara.",
           "parameters": {
             "pid": null
           }
@@ -197,6 +199,13 @@
         {
           "template": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned",
           "whenToUse": "När du får \"running scripts is disabled\""
+        },
+        {
+          "template": "Unblock-File {{fil}}",
+          "whenToUse": "Bara ett skript, som du har laddat ner och litar på",
+          "parameters": {
+            "fil": null
+          }
         }
       ]
     },

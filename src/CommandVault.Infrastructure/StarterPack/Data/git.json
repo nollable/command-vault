@@ -89,6 +89,14 @@
           }
         },
         {
+          "template": "git switch -c {{branch}} {{commit}}",
+          "whenToUse": "Ny branch från en viss commit",
+          "parameters": {
+            "branch": null,
+            "commit": null
+          }
+        },
+        {
           "template": "git switch {{branch}}",
           "whenToUse": "Branchen finns redan",
           "parameters": {
@@ -330,6 +338,10 @@
         {
           "template": "git branch -a",
           "whenToUse": "Även de på GitHub"
+        },
+        {
+          "template": "git branch --merged",
+          "whenToUse": "Bara de som redan är ihopslagna med branchen du står på"
         }
       ]
     },
@@ -690,7 +702,8 @@
         { "flag": "-d", "long": "--delete", "meaning": "Tar bort en branch som redan är ihopslagen" },
         { "flag": "-D", "meaning": "Tar bort en branch även om den inte är ihopslagen" },
         { "flag": "-m", "long": "--move", "meaning": "Byter namn på branchen" },
-        { "flag": "-v", "long": "--verbose", "meaning": "Visar senaste commiten för varje branch" }
+        { "flag": "-v", "long": "--verbose", "meaning": "Visar senaste commiten för varje branch" },
+        { "flag": "--merged", "meaning": "Visar bara branches som redan är ihopslagna med den du står på" }
       ],
       "combinations": [
         {
