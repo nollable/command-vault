@@ -290,6 +290,26 @@
       ]
     },
     {
+      "title": "Se vad som är nytt på GitHub innan du hämtar",
+      "tags": ["fetch", "diff", "origin", "före pull", "server"],
+      "commands": [
+        {
+          "template": "git log --oneline HEAD..origin/{{huvudbranch}}",
+          "whenToUse": "Vilka commits som väntar. Kör git fetch först.",
+          "parameters": {
+            "huvudbranch": "main"
+          }
+        },
+        {
+          "template": "git diff HEAD origin/{{huvudbranch}}",
+          "whenToUse": "Rad för rad. Kör git fetch först.",
+          "parameters": {
+            "huvudbranch": "main"
+          }
+        }
+      ]
+    },
+    {
       "title": "Klona ett repo",
       "tags": ["clone", "ladda ner", "github"],
       "commands": [

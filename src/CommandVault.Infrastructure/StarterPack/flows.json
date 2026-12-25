@@ -64,6 +64,64 @@
     ]
   },
   {
+    "title": "Kontrollera ändringar innan git pull på en server",
+    "description": "Se vad som är ändrat på servern och vad som väntar på GitHub, innan du hämtar något.",
+    "tags": ["pull", "fetch", "diff", "server", "deploy", "raspberry pi", "stash", "overwritten by merge"],
+    "steps": [
+      {
+        "text": "Ställ dig i projektets mapp på servern.",
+        "command": { "technology": "Bash", "template": "cd {{mapp}}" }
+      },
+      {
+        "text": "Fråga GitHub vad som är nytt. Inga av dina filer ändras.",
+        "command": { "technology": "Git", "template": "git fetch" }
+      },
+      {
+        "text": "Se läget. \"behind\" är hur många commits du ligger efter, och M är en fil som är ändrad här på servern.",
+        "command": { "technology": "Git", "template": "git status -sb" }
+      },
+      {
+        "text": "Se vad som är ändrat här på servern. Tryck q för att gå ur. Är svaret tomt och ingen fil hade M hoppar du till git pull.",
+        "command": { "technology": "Git", "template": "git diff" }
+      },
+      {
+        "text": "Se vilka commits som väntar på GitHub.",
+        "command": { "technology": "Git", "template": "git log --oneline HEAD..origin/{{huvudbranch}}" }
+      },
+      {
+        "text": "Se vad de ändrar, rad för rad. Plus kommer till och minus försvinner.",
+        "command": { "technology": "Git", "template": "git diff HEAD origin/{{huvudbranch}}" }
+      },
+      {
+        "text": "Jämför de två. Finns din ändring redan på GitHub, eller behövs den inte längre, slänger du den i nästa steg. Ska den vara kvar hoppar du över det steget och lägger undan den i stället."
+      },
+      {
+        "text": "Slänga: filen blir som i senaste commiten. Det går inte att ångra.",
+        "command": { "technology": "Git", "template": "git restore {{fil}}" }
+      },
+      {
+        "text": "Behålla: lägg undan ändringen så länge.",
+        "command": { "technology": "Git", "template": "git stash push -u -m \"{{beskrivning}}\"" }
+      },
+      {
+        "text": "Hämta. Nu är inget i vägen.",
+        "command": { "technology": "Git", "template": "git pull" }
+      },
+      {
+        "text": "Bara om du la undan något: ta tillbaka det. Säger Git conflict följer du flödet Lösa en mergekonflikt.",
+        "command": { "technology": "Git", "template": "git stash pop" }
+      },
+      {
+        "text": "Bara om compose-filen har ändrats: gå till mappen där den ligger och starta om det som är nytt.",
+        "command": { "technology": "Docker", "template": "docker compose up -d" }
+      },
+      {
+        "text": "Kontrollera att allt är igång.",
+        "command": { "technology": "Docker", "template": "docker compose ps" }
+      }
+    ]
+  },
+  {
     "title": "Lösa en mergekonflikt",
     "description": "När Git inte vet vilken av två ändringar som ska gälla.",
     "tags": ["konflikt", "merge", "conflict"],
