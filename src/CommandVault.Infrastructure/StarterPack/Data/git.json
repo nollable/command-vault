@@ -726,6 +726,8 @@
     {
       "command": "git branch",
       "flags": [
+        { "flag": "-r", "meaning": "Bara de på GitHub (remote)" },
+        { "flag": "--sort", "meaning": "Välj ordning. -committerdate ger senast ändrad först" },
         { "flag": "-a", "long": "--all", "meaning": "Visar även brancherna på servern" },
         { "flag": "-d", "long": "--delete", "meaning": "Tar bort en branch som redan är ihopslagen" },
         { "flag": "-D", "meaning": "Tar bort en branch även om den inte är ihopslagen" },
