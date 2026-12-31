@@ -98,10 +98,14 @@
         },
         {
           "template": "git switch {{branch}}",
-          "whenToUse": "Branchen finns redan",
+          "whenToUse": "Branchen finns redan, här eller på GitHub. Kör git fetch först om den bara finns på GitHub.",
           "parameters": {
             "branch": null
           }
+        },
+        {
+          "template": "git switch -",
+          "whenToUse": "Tillbaka till branchen du stod på nyss"
         }
       ]
     },
@@ -358,6 +362,10 @@
         {
           "template": "git branch -a",
           "whenToUse": "Även de på GitHub"
+        },
+        {
+          "template": "git branch -r --sort=-committerdate",
+          "whenToUse": "Bara de på GitHub, senast ändrad först. Kör git fetch först."
         },
         {
           "template": "git branch --merged",

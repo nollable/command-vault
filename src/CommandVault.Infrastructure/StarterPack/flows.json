@@ -64,6 +64,102 @@
     ]
   },
   {
+    "title": "Hämta en branch från GitHub och köra den",
+    "description": "När branchen finns på GitHub och du vill testa den på din dator.",
+    "tags": ["branch", "gren", "hämta branch", "testa branch", "fetch", "switch", "checkout", "github", "pull request"],
+    "steps": [
+      {
+        "text": "Ställ dig i projektets mapp. Har du inte projektet på datorn hämtar du det först med git clone.",
+        "command": { "technology": "Bash", "template": "cd {{mapp}}" }
+      },
+      {
+        "text": "Se om du har ändringar som inte är sparade. Står det M eller ?? framför en fil: committa, eller lägg undan med git stash push -u.",
+        "command": { "technology": "Git", "template": "git status -sb" }
+      },
+      {
+        "text": "Fråga GitHub vilka branches som finns. Inga av dina filer ändras.",
+        "command": { "technology": "Git", "template": "git fetch" }
+      },
+      {
+        "text": "Välj branch i listan. Den som ändrades senast står överst. Tryck q för att gå ur.",
+        "command": { "technology": "Git", "template": "git branch -r --sort=-committerdate" }
+      },
+      {
+        "text": "Byt till den. Skriv namnet utan origin/ framför, till exempel feature/mc. Första gången skapas den på din dator.",
+        "command": { "technology": "Git", "template": "git switch {{branch}}" }
+      },
+      {
+        "text": "Har du haft branchen på datorn förut? Hämta det som är nytt sedan dess.",
+        "command": { "technology": "Git", "template": "git pull" }
+      },
+      {
+        "text": "Starta projektet. Välj det av stegen nedan som passar. Spring Boot startar du med ./mvnw spring-boot:run, eller .\\mvnw.cmd spring-boot:run i PowerShell."
+      },
+      {
+        "text": "Frontend: stå i mappen där package.json ligger och installera paketen, eftersom branchen kan ha andra än du har.",
+        "command": { "technology": "npm och TypeScript", "template": "npm install" }
+      },
+      {
+        "text": "Frontend: starta. Skriptet heter oftast dev.",
+        "command": { "technology": "npm och TypeScript", "template": "npm run {{skript}}" }
+      },
+      {
+        "text": ".NET: starta från projektets mapp.",
+        "command": { "technology": ".NET", "template": "dotnet run" }
+      },
+      {
+        "text": "Docker: bygg om och starta. Utan --build kan du få den förra branchens kod.",
+        "command": { "technology": "Docker", "template": "docker compose up -d --build" }
+      }
+    ]
+  },
+  {
+    "title": "Byta tillbaka till en annan branch",
+    "description": "När du har testat klart och vill till main eller den branch du hade innan.",
+    "tags": ["branch", "gren", "byta tillbaka", "switch", "checkout", "main", "tillbaka"],
+    "steps": [
+      {
+        "text": "Stoppa det som körs. Tryck Ctrl+C i terminalen där du startade det."
+      },
+      {
+        "text": "Körde du med Docker stänger du av så här. Datan i volymerna finns kvar.",
+        "command": { "technology": "Docker", "template": "docker compose down" }
+      },
+      {
+        "text": "Se om du har ändrat något. Står det inget under första raden kan du byta direkt.",
+        "command": { "technology": "Git", "template": "git status -sb" }
+      },
+      {
+        "text": "Bara om du har ändringar du vill ha kvar men inte committa: lägg undan dem.",
+        "command": { "technology": "Git", "template": "git stash push -u -m \"{{beskrivning}}\"" }
+      },
+      {
+        "text": "Gå tillbaka till branchen du stod på nyss.",
+        "command": { "technology": "Git", "template": "git switch -" }
+      },
+      {
+        "text": "Vill du till en annan, till exempel main? Skriv namnet i stället.",
+        "command": { "technology": "Git", "template": "git switch {{branch}}" }
+      },
+      {
+        "text": "Hämta det senaste.",
+        "command": { "technology": "Git", "template": "git pull" }
+      },
+      {
+        "text": "Kontrollera att du står rätt. Branchen står på första raden.",
+        "command": { "technology": "Git", "template": "git status -sb" }
+      },
+      {
+        "text": "Starta projektet igen på samma sätt som förut. Är det en frontend installerar du paketen först, så att de passar den här branchen.",
+        "command": { "technology": "npm och TypeScript", "template": "npm install" }
+      },
+      {
+        "text": "La du undan något? Byt till branchen där du gjorde det innan du tar fram det igen.",
+        "command": { "technology": "Git", "template": "git stash pop" }
+      }
+    ]
+  },
+  {
     "title": "Kontrollera ändringar innan git pull på en server",
     "description": "Se vad som är ändrat på servern och vad som väntar på GitHub, innan du hämtar något.",
     "tags": ["pull", "fetch", "diff", "server", "deploy", "raspberry pi", "stash", "overwritten by merge"],
